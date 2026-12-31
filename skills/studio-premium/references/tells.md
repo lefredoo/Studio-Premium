@@ -59,4 +59,4 @@ Un signe isolé prouve peu ; leur accumulation compte. Le brief ou le `DESIGN.md
 
 ---
 
-Liste : inspiré de unslop, @heydamir, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), reformulée et adaptée. Conserver ce crédit dans les copies. Idées complémentaires : impeccable (Apache-2.0).
+Liste : inspiré de unslop, par Damir Sokolovsky (@heydamir), https://heydamir.design/unslop, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), reformulée et adaptée. Conserver ce crédit dans les copies. Idées complémentaires : impeccable (Apache-2.0).

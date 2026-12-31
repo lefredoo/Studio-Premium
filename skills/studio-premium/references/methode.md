@@ -42,7 +42,7 @@ Avant de déclarer un site ou un dashboard terminé, passe `checklist-mise-en-li
 - **Tour** : un passage des contrôles sur une version des pages ou des dérogations qui a changé. **3 tours au plus** ; corrige entre deux tours.
 - **Dérogation** : un écart assumé ou un faux positif, écrit avec le point visé, où il se trouve et un motif d'au moins 12 caractères. **5 au plus** ; au-delà, corrige au lieu de déroger.
 - **Statut** :
-  - `PASS` : chaque point est conforme, sans objet ou dérogé ;
+  - `PASS` : chaque point est conforme, sans objet, dérogé, « à faire par l'utilisateur » ou « à mesurer après la mise en ligne » (par exemple l'INP terrain). Ces deux derniers cas sont listés à part, avec leur raison, et ne comptent ni comme écart ni comme dérogation ;
   - `OPEN` : il reste des écarts ou des points non vérifiés et au moins un tour ;
   - `FAIL` : des écarts restent après le 3e tour, ou il y a plus de 5 dérogations.
 - Sur `FAIL`, arrête de corriger, liste ce qui reste et demande à l'utilisateur. Ne présente jamais un `OPEN` ou un `FAIL` comme terminé.

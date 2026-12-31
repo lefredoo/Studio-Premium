@@ -1,6 +1,6 @@
 # Check-list avant mise en ligne
 
-Note chaque point : fait (avec la preuve), à faire par l'utilisateur, ou sans objet (avec la raison).
+Note chaque point : fait (avec la preuve), à faire par l'utilisateur, à mesurer après la mise en ligne (par exemple l'INP terrain), ou sans objet (avec la raison). Les points « à faire par l'utilisateur » et « à mesurer après la mise en ligne » sont listés à part, avec leur raison : ils ne comptent ni comme écart ni comme dérogation.
 
 Consigne les tours, les dérogations et le statut `PASS`, `FAIL` ou `OPEN` dans `docs/design/gate.md` (`methode.md`, « Gate de fin » : 3 tours au plus, 5 dérogations au plus, motif d'au moins 12 caractères).
 

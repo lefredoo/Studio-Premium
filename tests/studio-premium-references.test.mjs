@@ -11,8 +11,8 @@ const contient = (texte, attendus) => { for (const a of attendus) assert.ok(text
 
 test('tells.md : sections, forme signe → correction et crédit', () => {
   contient(ref('tells.md'), ['## Couleurs et surfaces', '## Typographie', '## Mise en page', '## Visuels', '## Mouvement',
-    '| Signe observable | Correction |', 'inspiré de unslop, @heydamir, CC BY 4.0']);
-  contient(lire('NOTICE'), ['inspiré de unslop, @heydamir, CC BY 4.0']);
+    '| Signe observable | Correction |', 'inspiré de unslop, par Damir Sokolovsky (@heydamir), https://heydamir.design/unslop, CC BY 4.0']);
+  contient(lire('NOTICE'), ['inspiré de unslop, par Damir Sokolovsky (@heydamir), https://heydamir.design/unslop, CC BY 4.0']);
 });
 
 test('copy.md : tics, titres et alternative positive', () => {
@@ -28,6 +28,11 @@ test('tells et copy sont listés et obligatoires (home, audit, check-list)', () 
 test('motion.md : valeurs de départ sourcées et anti-patterns', () => {
   contient(ref('motion.md'), ['cubic-bezier(.2,.8,.2,1)', 'design-taste-frontend', 'fluid-functionalism',
     '## Anti-patterns de mouvement', 'transition: all', 'hover:scale', 'WCAG 2.2.2']);
+});
+
+test('gate : PASS admet les points hors gate, listés à part', () => {
+  contient(ref('methode.md'), ["`PASS` : chaque point est conforme, sans objet, dérogé, « à faire par l'utilisateur » ou « à mesurer après la mise en ligne » (par exemple l'INP terrain)", 'ne comptent ni comme écart ni comme dérogation']);
+  contient(ref('checklist-mise-en-ligne.md'), ["Note chaque point : fait (avec la preuve), à faire par l'utilisateur, à mesurer après la mise en ligne (par exemple l'INP terrain), ou sans objet (avec la raison).", "« à faire par l'utilisateur » et « à mesurer après la mise en ligne » sont listés à part", 'ne comptent ni comme écart ni comme dérogation']);
 });
 
 test('gate, budgets, surfaces, états, React et accessibilité', () => {
