@@ -268,7 +268,7 @@ test('contenu du skill : frontmatter, 6 modes, règles clés, références prés
   for (const phrase of [/inspiration obligatoire/i, /home seule/i, /media\.mjs remplace le générateur de médias de scroll-craft/, /Mobbin\*{0,2} est exclu/, /rends la main à l'agent principal/, /Aucun script lancé sans le dire/]) assert.match(md, phrase);
   const cited = [...new Set(md.match(/references\/[\w-]+\.md/g))].sort();
   assert.deepEqual(cited, readdirSync(join(SKILL, 'references')).map(f => `references/${f}`).sort());
-  assert.equal(cited.length, 11);
+  assert.equal(cited.length, 13);
   const medias = readFileSync(join(SKILL, 'references/medias.md'), 'utf8');
   for (const phrase of [/Image détourée requise/, /couleurs par sommet, \*\*sans textures PBR/, /RMBG-2\.0/, /nvdiffrast/, /DINOv3/, /limite de dépense dans le tableau de bord Modal/]) assert.match(medias, phrase);
 });
