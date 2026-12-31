@@ -14,7 +14,18 @@ Repère NN/g (https://www.nngroup.com/articles/data-tables/). Un tableau doit pe
 - Sur mobile : colonnes prioritaires ou défilement horizontal explicite.
 
 ## États
-Chaque vue a son état vide (avec l'action suivante), de chargement (squelette à la forme du contenu) et d'erreur (cause et reprise). Conçois-les avec la vue, pas après.
+Chaque vue a son état vide (avec l'action suivante), de chargement (squelette à la forme du contenu) et d'erreur (cause et reprise). Conçois-les avec la vue, pas après. Formulaires et messages : `vitrine.md`, « États ».
+
+## Détails de surface
+Les règles de `vitrine.md`, « Détails de surface », s'appliquent : rayon imbriqué (extérieur = intérieur + padding + bordure), contour fin des photos, survol sous `@media (hover: hover)`, `overscroll-behavior: contain` dans les fenêtres, tiroirs et menus.
+
+## Si la pile est React ou Next.js
+- Importer depuis le module précis, sans fichiers « barrel » (`index`) qui embarquent tout.
+- Charger les graphes à la demande (`next/dynamic` ou `React.lazy`).
+- Différer les scripts tiers (mesure, chat) après l'hydratation.
+- `content-visibility: auto` avec `contain-intrinsic-size` sur les longues listes.
+
+Détail : skill `vercel-react-best-practices` (MIT).
 
 ## Interface
 - Navigation latérale ; densité adaptée au rôle, admin plus dense.

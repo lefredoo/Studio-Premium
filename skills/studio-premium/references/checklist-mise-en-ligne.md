@@ -2,6 +2,8 @@
 
 Note chaque point : fait (avec la preuve), à faire par l'utilisateur, ou sans objet (avec la raison).
 
+Consigne les tours, les dérogations et le statut `PASS`, `FAIL` ou `OPEN` dans `docs/design/gate.md` (`methode.md`, « Gate de fin » : 3 tours au plus, 5 dérogations au plus, motif d'au moins 12 caractères).
+
 ## Sécurité
 - [ ] En-têtes : `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`.
 - [ ] Formulaires en POST vers une fonction serveur du site, avec validation côté serveur, anti-spam et limite de débit.
@@ -23,10 +25,15 @@ Note chaque point : fait (avec la preuve), à faire par l'utilisateur, ou sans o
 - [ ] Contraste, navigation au clavier, focus visible.
 - [ ] Lien d'évitement, un seul H1, textes alternatifs.
 - [ ] Mouvement réduit respecté.
+- [ ] `:focus-visible` sur chaque élément interactif, jamais de `outline: none` sans remplacement (WCAG 2.4.7).
+- [ ] Messages d'état (envoi, résultats, erreurs) annoncés sans déplacer le focus : `role="status"` ou `aria-live` (WCAG 4.1.3).
+- [ ] Chiffres comparés ou qui changent en `font-variant-numeric: tabular-nums` ; titres en `text-wrap: balance`.
+- [ ] Formulaires : `vitrine.md`, « États ».
 
 ## Performance
 - [ ] Lighthouse (skill `web-perf`), mobile et bureau.
 - [ ] LCP ≤ 2,5 s ; INP ≤ 200 ms ; CLS ≤ 0,1.
+- [ ] Budgets de poids, polices, requêtes, FCP, TBT et TTFB de `vitrine.md`.
 - [ ] Images AVIF ou WebP ; vidéo avec `preload="metadata"`, affiche et source mobile.
 
 ## Licences

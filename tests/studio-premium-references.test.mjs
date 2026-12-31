@@ -24,3 +24,15 @@ test('tells et copy sont listés et obligatoires (home, audit, check-list)', () 
   contient(skill, ['- `references/tells.md`', '- `references/copy.md`', '**Avant de demander la validation**']);
   for (const f of ['audit.md', 'checklist-mise-en-ligne.md']) contient(ref(f), ['tells.md', 'copy.md']);
 });
+
+test('motion.md : valeurs de départ sourcées et anti-patterns', () => {
+  contient(ref('motion.md'), ['cubic-bezier(.2,.8,.2,1)', 'design-taste-frontend', 'fluid-functionalism',
+    '## Anti-patterns de mouvement', 'transition: all', 'hover:scale', 'WCAG 2.2.2']);
+});
+
+test('gate, budgets, surfaces, états, React et accessibilité', () => {
+  contient(ref('methode.md'), ['docs/design/gate.md', '3 tours au plus', 'au moins 12 caractères', '5 au plus', '`PASS`', '`FAIL`', '`OPEN`']);
+  contient(ref('vitrine.md'), ['FCP ≤ 1,8 s', 'TBT ≤ 200 ms', 'TTFB ≤ 0,8 s', 'web.dev', '## Détails de surface', '## États', 'premier champ en erreur']);
+  contient(ref('dashboard.md'), ['rayon imbriqué', 'barrel', 'content-visibility', 'vercel-react-best-practices']);
+  contient(ref('checklist-mise-en-ligne.md'), ['docs/design/gate.md', 'WCAG 2.4.7', 'WCAG 4.1.3', 'tabular-nums', 'text-wrap: balance']);
+});
