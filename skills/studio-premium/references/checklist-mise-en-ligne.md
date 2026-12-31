@@ -36,5 +36,6 @@ Note chaque point : fait (avec la preuve), à faire par l'utilisateur, ou sans o
 - [ ] Images d'attente remplacées.
 
 ## Finitions
+- [ ] Tells visuels (`tells.md`) et de copie (`copy.md`) passés ; chaque exception a sa raison.
 - [ ] Liens valides, page 404, URL sans `.html`.
 - [ ] 375, 768 et 1280 px vérifiés page par page.

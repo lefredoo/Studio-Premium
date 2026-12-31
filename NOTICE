@@ -29,6 +29,19 @@ Skills tiers, appelés par leur nom seulement (non inclus)
 - web-perf : Apache-2.0
 - accesslint-audit : MIT
 - improve-animations : MIT
+- better-ui : MIT
+- vercel-react-best-practices : MIT
+
+Idées reprises et reformulées (aucun texte ni code copié)
+- skills/studio-premium/references/tells.md : inspiré de unslop, @heydamir, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), liste reformulée et adaptée.
+- design-taste-frontend (MIT, Leonxlnx/taste-skill) : tells de copie, valeurs de
+  motion, budgets de performance, gate à tours bornés.
+- impeccable (Apache-2.0) : défauts visuels à refuser.
+- fluid-functionalism (MIT) : valeurs de motion.
+- better-ui (MIT, jakubkrehel/skills) : détails de surface.
+- web-perf (Apache-2.0, cloudflare/skills) : métriques de performance.
+- vercel-react-best-practices (MIT, vercel-labs/agent-skills) : règles React.
 
 Consignes d'utilisation du serveur MCP Lazyweb
 La section « Outils Lazyweb » de skills/studio-premium/references/inspiration.md

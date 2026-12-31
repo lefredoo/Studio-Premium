@@ -13,9 +13,13 @@ Une URL (locale ou publique) et, si disponible, le dépôt. Sur un site en servi
 5. **En-têtes de sécurité** : réponse HTTP de la page.
 6. **SEO** : skill `seo-audit`.
 7. **Dashboard**, s'il y en a un : règles de `dashboard.md`.
-8. Le reste de `checklist-mise-en-ligne.md`.
+8. **Tells** : section ci-dessous.
+9. Le reste de `checklist-mise-en-ligne.md`.
 
 Chaque constat a une preuve : capture, mesure ou ligne de code. Ce qui n'a pas pu être contrôlé va dans « Non vérifié ».
+
+## Tells visuels et de copie (obligatoire)
+Passe `tells.md` sur les captures et `copy.md` sur le texte affiché. Chaque signe trouvé devient un constat : où, le signe, la correction. Regroupe les occurrences d'un même signe. Si aucun n'est trouvé, écris-le dans le rapport.
 
 ## Repli quand un outil manque
 Annonce la commande avant de la lancer (elle télécharge depuis npm). Versions exactes, tout sous `.audit/`.
@@ -59,7 +63,7 @@ Sur une capture pleine page, un bloc noir à l'emplacement du film est un artefa
 ## Constats (par gravité)
 ### SP-001 — <titre>
 - Gravité : critique | élevée | moyenne | faible
-- Domaine : design | accessibilité | performance | sécurité | SEO | RGPD | dashboard | licences
+- Domaine : design | copie | accessibilité | performance | sécurité | SEO | RGPD | dashboard | licences
 - Preuve : <capture, mesure ou fichier:ligne>
 - Impact :
 - Recommandation :

@@ -19,7 +19,7 @@ Pas pour : l'hébergement et le déploiement, le back-end sans interface.
 - **Créer** : nouveau site vitrine.
 - **Refaire** : lire d'abord le site existant (texte, structure, couleurs), sans recopier sa mise en page.
 - **Dashboard** : espace user ou admin, seul ou avec une vitrine. Lire `references/dashboard.md`.
-- **Audit** : lecture seule et rapport. Lire `references/audit.md` ; ne rien modifier.
+- **Audit** : lecture seule et rapport. Lire `references/audit.md` ; ne rien modifier. `references/tells.md` et `references/copy.md` sont obligatoires.
 - **Film 3D** : optionnel, pour une vitrine de marque ou de produit qui justifie un film piloté par le défilement, avec l'accord de l'utilisateur sur la dépense Modal. Lire `references/film-3d.md`. Outils : `media.mjs edit` (images clés) et `media.mjs film` (plans), `assets/film/scrub-film.js`, `scripts/film-check.mjs`. Conditions de livraison : défilement libre, page utilisable sans la vidéo, dépense vidéo acceptée par un accord chiffré.
 - **Motion** : vidéo (16:9, 9:16, 1:1), logo animé (SVG et MP4) ou mouvement web. Lire `references/motion.md` : fiche de cadrage et relevé du modèle, planches fixes, essai des plans à risque, maquette sonorisée, export vérifié ; trois portes de validation (cadrage, planches, maquette). Gabarit `assets/motion/remotion/`, contrôle `scripts/motion-check.mjs`.
 
@@ -45,7 +45,7 @@ Pas pour : l'hébergement et le déploiement, le back-end sans interface.
 2. **Inspiration** (`references/inspiration.md`) → `docs/design/inspiration-AAAA-MM-JJ-<kind>.md`, avec 2 ou 3 directions. Choix de la direction.
 3. **Style** : écrire le `DESIGN.md` du projet d'après la direction choisie, avec les tokens de motion (durées, courbes), obligatoires.
 4. **Pile et direction** : skill `ui-stack`, qui choisit la pile et un seul skill de direction (design-taste-frontend, impeccable, fluid-functionalism ou scroll-craft). N'en prends que la recette du livrable : `ui-stack` ne renvoie pas ici.
-5. **Home seule** (`references/methode.md`, `references/vitrine.md`), captures bureau et mobile avec `audit-design`. Validation.
+5. **Home seule** (`references/methode.md`, `references/vitrine.md`), captures bureau et mobile avec `audit-design`. **Avant de demander la validation**, passe `references/tells.md` et `references/copy.md` et corrige. Validation.
 6. **Autres pages**.
 7. **Dashboard**, s'il est prévu (`references/dashboard.md`).
 8. **Mobile et tablette**, page par page.
@@ -72,4 +72,6 @@ Chemins relatifs au dossier de ce skill ; lance-les depuis la racine du projet.
 - `references/audit.md` : mode audit et gabarit du rapport.
 - `references/film-3d.md` : mode Film 3D, devis, contrat du film, pièges.
 - `references/pieges.md` : pièges à éviter.
+- `references/tells.md` : tells visuels « IA » et leurs corrections.
+- `references/copy.md` : tells de copie, formes de titre, micro-textes.
 - `references/motion.md` : mode Motion, licences Remotion et GSAP, mouvement web.
