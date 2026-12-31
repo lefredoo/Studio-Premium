@@ -71,9 +71,9 @@ export function buildReport({ url, dur }, views) {
     if (v.consoleErrors.length) fail(`${v.consoleErrors.length} erreur(s) console`);
     if (v.videoUnplayable) fail('film demandé mais illisible (fichier absent, ou Chromium sans H.264 : installer Google Chrome)');
     if (v.masked) {
-      if (!v.masked.h1 || !v.masked.textLength) fail('film masqué : la page perd son titre ou son texte');
-      if (v.masked.hiddenStatic) fail('film masqué : le contenu statique reste invisible');
-      if (v.masked.overflow) fail('film masqué : débordement horizontal');
+      if (!v.masked.h1 || !v.masked.textLength) fail('page sans vidéo : la page perd son titre ou son texte');
+      if (v.masked.hiddenStatic) fail('page sans vidéo : le contenu statique reste invisible');
+      if (v.masked.overflow) fail('page sans vidéo : débordement horizontal');
     }
     if (v.reducedMotion?.videoRequests.length) fail(`mouvement réduit : ${v.reducedMotion.videoRequests.length} requête(s) vidéo`);
     for (const b of v.autoscroll?.black ?? []) fail(`écran noir pendant ${b.duration} s, à partir de ${b.from} s`);
@@ -156,7 +156,7 @@ async function measure(browser, lab, spec, { url, out, dur }) {
   result.warnings = normal.warnings.slice(0, 10);
   await normal.ctx.close();
 
-  // 2. Film masqué : vidéo refusée et retirée, la page doit rester complète.
+  // 2. Page sans vidéo : vidéo refusée et retirée, la page doit rester complète.
   const masked = await open(browser, url, spec, { blockVideo: true, errors });
   await masked.page.evaluate(() => document.querySelectorAll('video').forEach(v => v.remove()));
   result.masked = await masked.page.evaluate(() => ({
