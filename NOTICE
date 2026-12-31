@@ -1,0 +1,36 @@
+studio-premium
+Copyright (c) 2026 lefredoo
+Licence MIT (voir LICENSE).
+
+Ce dépôt ne redistribue ni poids de modèles ni code des outils listés ci-dessous.
+Chacun reste soumis à sa propre licence, à revérifier à la source avant usage.
+
+Bibliothèques installées par l'utilisateur
+- Remotion : licence Remotion, gratuite jusqu'à 3 personnes ; licence payante au-delà.
+  https://www.remotion.dev/docs/license/pricing
+- GSAP : gratuit, usage commercial inclus, sous la licence standard GSAP.
+  https://gsap.com/community/standard-license/
+- React et React DOM : MIT (dépendances du gabarit Remotion)
+- Playwright : Apache-2.0 (requis par les scripts, non redistribué)
+
+Poids de modèles (téléchargés chez le fournisseur à l'exécution)
+- Wan 2.2 : Apache-2.0
+- TRELLIS.2 : MIT
+- Qwen-Image-Edit : Apache-2.0
+- DINOv3 (utilisé par TRELLIS.2) : licence DINOv3, accès à demander
+- FLUX.1 [schnell] : Apache-2.0
+- z-image-turbo : Apache-2.0
+
+Skills tiers, appelés par leur nom seulement (non inclus)
+- design-taste-frontend : MIT
+- impeccable : Apache-2.0
+- scroll-craft : MIT
+- fluid-functionalism : MIT
+- web-perf : Apache-2.0
+- accesslint-audit : MIT
+- improve-animations : MIT
+
+Consignes d'utilisation du serveur MCP Lazyweb
+La section « Outils Lazyweb » de skills/studio-premium/references/inspiration.md
+s'inspire de LazywebHQ/lazyweb-skill (licence MIT).
+https://github.com/LazywebHQ/lazyweb-skill

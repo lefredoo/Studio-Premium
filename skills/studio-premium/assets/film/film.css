@@ -1,0 +1,65 @@
+/* film.css : habillage de scrub-film.js. Sans JavaScript, aucune de ces règles de film ne s'applique : le contenu statique s'affiche. */
+[data-film-static] figure { margin: 0; }
+[data-film-static] img { display: block; width: 100%; height: auto; }
+
+[data-film="playing"] {
+  position: relative;
+  height: calc(var(--film-screens, 5) * 100vh);
+  background: #000;
+  color: #fff;
+}
+
+/* Contenu statique : masqué à l'écran, gardé pour les lecteurs d'écran et les moteurs. */
+[data-film="playing"] [data-film-static] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Un élément du contenu statique qui reçoit le focus n'est jamais invisible : le bloc entier s'affiche par-dessus la scène. */
+[data-film="playing"] [data-film-static]:focus-within {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: auto;
+  height: auto;
+  overflow: auto;
+  clip-path: none;
+  white-space: normal;
+  background: #000;
+}
+[data-film="playing"] [data-film-static] a { color: inherit; }
+
+/* Scène épinglée sans « sticky » : en haut de la section, fixe pendant, en bas après. */
+.film-stage { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; }
+[data-film-state="during"] .film-stage { position: fixed; }
+[data-film-state="after"] .film-stage { inset: auto 0 0; }
+.film-video { width: 100%; height: 100%; object-fit: cover; }
+
+.film-caption,
+.film-menu { position: fixed; }
+.film-caption { visibility: hidden; }
+[data-film-state="during"] .film-caption { visibility: visible; }
+/* Le menu reste dans l'ordre de tabulation : hors de la section, il est seulement transparent, et le focus le montre. */
+.film-menu { z-index: 1; }
+[data-film="playing"]:not([data-film-state="during"]) .film-menu:not(:focus-within) { opacity: 0; pointer-events: none; }
+.film-menu:focus-within { background: rgb(0 0 0 / 80%); color: #fff; }
+
+.film-caption {
+  left: max(1.5rem, env(safe-area-inset-left));
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  max-width: min(32rem, calc(100vw - 3rem));
+  text-shadow: 0 1px 12px rgb(0 0 0 / 70%);
+}
+.film-caption[hidden] { display: none; }
+.film-caption p { margin: 0.25rem 0; }
+.film-caption-label { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 600; }
+
+.film-menu { right: max(1rem, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; }
+.film-menu-item { min-height: 44px; min-width: 44px; padding: 0 0.5rem; border: 0; background: none; color: inherit; font: inherit; opacity: 0.6; cursor: pointer; }
+.film-menu-item[aria-current="step"] { opacity: 1; text-decoration: underline; text-underline-offset: 0.35em; }
+.film-menu-item:focus-visible { outline: 2px solid currentColor; opacity: 1; }
+@media (max-width: 600px) { .film-menu:not(:focus-within) { opacity: 0; pointer-events: none; } }

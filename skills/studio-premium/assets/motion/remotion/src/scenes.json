@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "couleurs": { "fond": "#f4f1ea", "texte": "#15140f", "accent": "#1f5eff" },
+  "police": null,
+  "logo": "logo.svg",
+  "son": null,
+  "scenes": [
+    { "texte": "Un geste.", "duree": 2.5 },
+    { "texte": "C'est commandé.", "duree": 2.5 },
+    { "texte": "Vous arrivez.", "duree": 2.5 }
+  ]
+}

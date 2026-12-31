@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Logo">
+  <!-- Modèle de logo animé : CSS seul, sans script ; état final lisible sans animation. -->
+  <style>
+    .marque { transform-origin: 60px 60px; animation: entrer .9s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes entrer { from { opacity: 0; transform: scale(.92); } }
+    @keyframes fondu { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .marque { animation-name: fondu; } }
+  </style>
+  <g class="marque">
+    <circle cx="60" cy="60" r="52" fill="#1f5eff"/>
+    <path d="M36 62l16 16 32-36" fill="none" stroke="#f4f1ea" stroke-width="10"/>
+  </g>
+</svg>

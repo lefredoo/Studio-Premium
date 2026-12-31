@@ -1,0 +1,16 @@
+{
+  "name": "motion",
+  "private": true,
+  "scripts": {
+    "textes": "node outils/textes.mjs",
+    "brouillon": "remotion render src/index.jsx motion-16x9 out/brouillon-16x9.mp4 --scale=0.5",
+    "rendu": "remotion render src/index.jsx motion-16x9 out/motion-16x9.mp4 && remotion render src/index.jsx motion-9x16 out/motion-9x16.mp4 && remotion render src/index.jsx motion-1x1 out/motion-1x1.mp4",
+    "logo": "remotion render src/index.jsx logo-16x9 out/logo-16x9.mp4 && remotion render src/index.jsx logo-9x16 out/logo-9x16.mp4 && remotion render src/index.jsx logo-1x1 out/logo-1x1.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553"
+  }
+}

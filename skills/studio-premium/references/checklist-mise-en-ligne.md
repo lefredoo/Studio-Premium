@@ -1,0 +1,40 @@
+# Check-list avant mise en ligne
+
+Note chaque point : fait (avec la preuve), à faire par l'utilisateur, ou sans objet (avec la raison).
+
+## Sécurité
+- [ ] En-têtes : `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`.
+- [ ] Formulaires en POST vers une fonction serveur du site, avec validation côté serveur, anti-spam et limite de débit.
+- [ ] Aucune clé côté navigateur.
+- [ ] Si le JavaScript échoue, le formulaire ne met aucune donnée dans l'URL.
+
+## RGPD
+- [ ] Mentions légales et politique de confidentialité, relues par l'utilisateur.
+- [ ] Consentement si un outil de mesure dépose des cookies.
+- [ ] Finalité et durée de conservation des données des formulaires.
+
+## SEO
+- [ ] `title`, description, canonical, Open Graph, JSON-LD utile.
+- [ ] `sitemap.xml` et `robots.txt`.
+- [ ] `noindex` en préproduction, retiré en production.
+- [ ] Aucun texte d'attente.
+
+## Accessibilité (WCAG 2.2 AA, skill `accesslint-audit`)
+- [ ] Contraste, navigation au clavier, focus visible.
+- [ ] Lien d'évitement, un seul H1, textes alternatifs.
+- [ ] Mouvement réduit respecté.
+
+## Performance
+- [ ] Lighthouse (skill `web-perf`), mobile et bureau.
+- [ ] LCP ≤ 2,5 s ; INP ≤ 200 ms ; CLS ≤ 0,1.
+- [ ] Images AVIF ou WebP ; vidéo avec `preload="metadata"`, affiche et source mobile.
+
+## Licences
+- [ ] Polices (OFL ou licence achetée).
+- [ ] Images, vidéos, modèles et sorties d'IA (`docs/design/medias.md`).
+- [ ] Bibliothèques, dont la licence GSAP du moment.
+- [ ] Images d'attente remplacées.
+
+## Finitions
+- [ ] Liens valides, page 404, URL sans `.html`.
+- [ ] 375, 768 et 1280 px vérifiés page par page.
