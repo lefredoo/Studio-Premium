@@ -97,9 +97,33 @@ Sans `boite`, le script ne mesure ni marge ni débordement : juge-les sur les pl
 ## Mouvement web
 - **Tokens obligatoires dans `DESIGN.md`** : durées (survol, pression, panneau, entrée) et courbes (easings) nommées. Le code n'utilise que ces noms.
 - **Couche motion** : si le skill `design-taste-frontend` est installé, suis `../design-taste-frontend/references/motion.md` (sections Tokens, « The hover layer », « dealt moment »). Ses valeurs sont le point de départ ; le `DESIGN.md` du projet prime. Ne modifie pas ce skill. Finitions : `improve-animations` ; site à défilement animé : `scroll-craft`.
+- **Valeurs de départ** des tokens, à recopier dans le `DESIGN.md` et à ajuster au projet :
+
+  | Token | Entrée | Sortie | Source |
+  |---|---|---|---|
+  | Courbe UI (ease-out) | `cubic-bezier(.2,.8,.2,1)` | la même | design-taste-frontend |
+  | Survol | 150 ms | 120 ms | design-taste-frontend (fluid-functionalism : 80 / 60 ms) |
+  | Pression | 90 ms | 90 ms | design-taste-frontend |
+  | Panneau, menu | 200 ms | 120 ms | design-taste-frontend (fluid-functionalism : 160 / 120 ms ; grande surface 240 / 160 ms) |
+  | Entrée de page | 520 ms par bloc, 700 ms pour le titre, 60 à 80 ms entre éléments | aucune | design-taste-frontend |
+
+  Une sortie ne dure jamais plus que son entrée. Aucun rebond ni dépassement.
 - **View Transitions** entre les pages, en amélioration progressive, avec repli sur une navigation normale :
   - entre documents de même origine : `@view-transition { navigation: auto; }` dans le CSS des deux pages ;
   - dans une application à une page : `if (!document.startViewTransition) { maj(); } else { document.startViewTransition(maj); }`.
   Doc : https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
 - **Mouvement réduit** : sous `@media (prefers-reduced-motion: reduce)`, un fondu à la place du déplacement (opacité seule, ni translation, ni zoom, ni rotation), View Transitions comprises.
 - **GSAP** : gratuit depuis le 30/04/2025, usage commercial inclus (https://gsap.com/community/standard-license/). La licence interdit son usage dans un outil de création d'animations sans code concurrent de Webflow. Version exacte, servie par le site.
+
+## Anti-patterns de mouvement
+À chercher dans le code et à l'écran, avant la validation de la home et en audit.
+
+| À éviter | À faire |
+|---|---|
+| `transition: all` | Nommer les propriétés animées |
+| Animer `width`, `height`, `top` ou `left` | `transform` et `opacity` |
+| Boucle qui tourne hors écran ou dans un onglet masqué | La mettre en pause (`IntersectionObserver`, `visibilitychange`) |
+| `hover:scale` sur une carte | Changer bordure ou fond ; au plus zoomer la photo dans son cadre fixe |
+| Parallaxe sur du texte | Texte fixe par rapport à sa section |
+| Mouvement automatique de plus de 5 s à côté d'autre contenu, sans pause | Bouton pour mettre en pause, arrêter ou masquer (WCAG 2.2.2, niveau A), ou arrêt avant 5 s |
+| Animation qu'on ne peut pas interrompre, ou clic bloqué jusqu'à sa fin | Repartir de l'état courant vers la nouvelle cible |
