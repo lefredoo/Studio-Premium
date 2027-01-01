@@ -1,25 +1,25 @@
 ---
 name: audit-design
-description: Audit design d'une interface qui tourne en local : captures multi-viewports (mobile, tablette, bureau, clair/sombre) et métriques objectives (débordement, alt, h1, cibles tactiles, polices, erreurs console), puis constats. Lecture seule, localhost uniquement.
+description: Design audit of an interface running locally: multi-viewport screenshots (mobile, tablet, desktop, light/dark) and objective metrics (overflow, alt, h1, touch targets, fonts, console errors), then findings. Read-only, localhost only.
 ---
 
 # audit-design
 
-## Quand
-À la demande de l'utilisateur ou de l'agent principal, pour un audit design/UX/accessibilité visuelle. L'application doit déjà tourner sur `localhost` (tu ne la démarres pas, tu n'installes rien).
+## When
+At the request of the user or the main agent, for a design/UX/visual accessibility audit. The application must already be running on `localhost` (you do not start it, you install nothing).
 
-## Étapes
-1. Demande l'URL locale et les pages à couvrir (3 pages maximum par passage).
-2. Lance, depuis la racine du projet :
-   `node <dossier-du-skill>/scripts/shoot.mjs --url http://localhost:PORT/ [--url …/page] --out .audit/screens [--dark]`
-   - Le script refuse toute URL non locale. Il n'écrit que sous `.audit/screens/` (captures et `metrics.json`).
-   - Si Playwright manque : arrête-toi et dis-le (« npm i -D playwright puis npx playwright install chromium »), n'installe rien toi-même.
-3. Lis d'abord `metrics.json` (objectif), puis ouvre les captures **si ton modèle sait lire les images**. Sinon, dis-le dans « Non vérifié » et base-toi uniquement sur les métriques et le code.
-4. Confronte à `DESIGN.md` : le rendu respecte-t-il la direction, la palette, la typo, les espacements ?
-5. Grille de lecture : hiérarchie visuelle ; cohérence typographique (≤ 2 familles, échelle de tailles) ; espacements ; contraste ; états (survol, focus, vide, chargement, erreur) ; adaptation mobile ; mode sombre ; animations (utiles, `prefers-reduced-motion`) ; signaux « IA » (voir skill `ui-stack`) ; accessibilité visible (libellés, focus, cibles ≥ 44 px).
+## Steps
+1. Ask for the local URL and the pages to cover (at most 3 pages per pass).
+2. From the project root, run:
+   `node <skill-folder>/scripts/shoot.mjs --url http://localhost:PORT/ [--url …/page] --out .audit/screens [--dark]`
+   - The script refuses any non-local URL. It only writes under `.audit/screens/` (screenshots and `metrics.json`).
+   - If Playwright is missing: stop and say so ("npm i -D playwright then npx playwright install chromium"); install nothing yourself.
+3. Read `metrics.json` first (objective), then open the screenshots **if your model can read images**. Otherwise, say so under "Not verified" and rely only on the metrics and the code.
+4. Compare with `DESIGN.md`: does the rendering follow the direction, palette, type, spacing?
+5. Reading grid: visual hierarchy; typographic consistency (≤ 2 families, size scale); spacing; contrast; states (hover, focus, empty, loading, error); mobile adaptation; dark mode; animations (useful, `prefers-reduced-motion`); "AI" signals (see the `ui-stack` skill); visible accessibility (labels, focus, targets ≥ 44 px).
 
-## Rapport
-Un constat par ligne : ID, domaine « design », gravité, confiance, emplacement (capture + fichier:ligne si identifiable), preuve (métrique ou capture citée), impact, correction en texte. Une métrique objective (débordement, alt manquant) = confiance haute ; un jugement esthétique = confiance moyenne ou faible.
+## Report
+One finding per line: ID, domain "design", severity, confidence, location (screenshot + file:line if identifiable), evidence (metric or screenshot quoted), impact, fix in words. An objective metric (overflow, missing alt) = high confidence; an aesthetic judgement = medium or low confidence.
 
-## Interdits
-Ne pas remplir de formulaire, ne pas se connecter, ne pas cliquer sur des actions destructrices, ne pas viser un site distant, ne pas modifier le projet.
+## Forbidden
+Do not fill in forms, do not log in, do not click destructive actions, do not target a remote site, do not modify the project.

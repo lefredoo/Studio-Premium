@@ -1,6 +1,6 @@
-# wan_app.py : repli vidéo, Wan 2.2 TI2V-5B (Apache-2.0) sur Modal. Lancé par media.mjs :
-#   modal run wan_app.py::main --image tete.png --prompt "..." --out out.mp4 --dur 5 --seed 0
-# Poids safetensors à une révision figée, aucun code distant. Le timeout borne la dépense : il doit rester égal à ESTIMATES.shot (media-core.mjs).
+# wan_app.py: video fallback, Wan 2.2 TI2V-5B (Apache-2.0) on Modal. Run by media.mjs:
+#   modal run wan_app.py::main --image head.png --prompt "..." --out out.mp4 --dur 5 --seed 0
+# Safetensors weights at a pinned revision, no remote code. The timeout bounds the spend: it must stay equal to ESTIMATES.shot (media-core.mjs).
 from pathlib import Path
 
 import modal
@@ -17,13 +17,13 @@ def download():
     snapshot_download(REPO, revision=REVISION, local_dir=MODEL_DIR, allow_patterns=["*.json", "*.safetensors", "tokenizer/*"])
 
 
-# Les versions sont celles de requirements.lock.txt (parties communes à la vidéo).
+# Versions are those of requirements.lock.txt (the parts shared by video).
 PINNED = (
     "torch", "torchvision", "diffusers", "transformers", "huggingface_hub", "accelerate", "safetensors",
     "ftfy", "sentencepiece", "imageio", "imageio-ffmpeg", "pillow", "numpy",
 )
 LOCK = Path(__file__).with_name("requirements.lock.txt")
-# Dans le conteneur le fichier n'est pas présent : l'image est déjà construite.
+# The file is absent inside the container: the image is already built.
 pins = [l.strip() for l in LOCK.read_text().splitlines() if l.split("==")[0] in PINNED] if LOCK.exists() else []
 
 image = modal.Image.debian_slim(python_version="3.11").pip_install(*pins).run_function(download)

@@ -1,12 +1,12 @@
 {
   "fps": 30,
-  "couleurs": { "fond": "#f4f1ea", "texte": "#15140f", "accent": "#1f5eff" },
-  "police": null,
+  "colors": { "background": "#f4f1ea", "text": "#15140f", "accent": "#1f5eff" },
+  "font": null,
   "logo": "logo.svg",
-  "son": null,
+  "sound": null,
   "scenes": [
-    { "texte": "Un geste.", "duree": 2.5 },
-    { "texte": "C'est commandé.", "duree": 2.5 },
-    { "texte": "Vous arrivez.", "duree": 2.5 }
+    { "text": "One tap.", "duration": 2.5 },
+    { "text": "It's ordered.", "duration": 2.5 },
+    { "text": "Come on in.", "duration": 2.5 }
   ]
 }

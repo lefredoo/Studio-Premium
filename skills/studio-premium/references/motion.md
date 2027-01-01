@@ -1,129 +1,129 @@
 # Motion (mode)
 
-Vidéo de motion design (présentation, annonce, produit), logo animé, et mouvement des pages web. Pour le seul mouvement des pages d'un site, va à « Mouvement web ».
+Motion design video (presentation, announcement, product), animated logo, and web page motion. For page motion on a site only, go to "Web motion".
 
-## Déroulé d'une vidéo
+## How a video proceeds
 
-Le travail avance du moins cher à corriger (des mots) au plus cher (un export complet). Trois portes le découpent :
+Work moves from the cheapest thing to fix (words) to the most expensive (a full export). Three gates split it:
 
-| Porte | Ce que l'utilisateur juge | Fichier de suivi |
+| Gate | What the user judges | Tracking file |
 |---|---|---|
-| validation 1 | la fiche de cadrage et le déroulé | `docs/motion/brief.md` |
-| validation 2 | les planches fixes | `docs/motion/storyboard.md` |
-| validation 3 | la maquette animée et sonorisée | le fichier vidéo |
+| approval 1 | the framing sheet and the outline | `docs/motion/brief.md` |
+| approval 2 | the still frames | `docs/motion/storyboard.md` |
+| approval 3 | the animated mock-up with sound | the video file |
 
-À chaque porte, arrête-toi et demande à l'utilisateur ; si tu es un sous-agent, rends la main à l'agent principal.
+At each gate, stop and ask the user; if you are a sub-agent, hand back to the main agent.
 
-### 1. Cadrage (validation 1)
-Commence par ce que tu peux observer. S'il existe un modèle (fichier, captures ou adresse précise), relève dans `docs/motion/references.md` la durée moyenne d'un plan, la façon de passer au suivant, l'échelle des titres par rapport au cadre, le nombre de teintes et la vitesse des déplacements. Ces mesures guident le registre ; marques, slogans et dessins du modèle restent chez leur auteur.
+### 1. Framing (approval 1)
+Start with what you can observe. If there is a model (file, screenshots or precise address), record in `docs/motion/references.md` the average shot length, how one shot moves to the next, the scale of headings relative to the frame, the number of hues and the speed of movements. These measurements guide the register; the model's brands, slogans and drawings stay with their author.
 
-Complète ensuite la fiche avec l'utilisateur. Une case vide reste une question ouverte, tu ne la remplis pas à sa place.
+Then complete the sheet with the user. An empty box stays an open question; do not fill it in for them.
 
-| Case | Exemple pour une boulangerie |
+| Box | Example for a bakery |
 |---|---|
-| Canal de diffusion et format (16:9, 9:16, 1:1) | story verticale |
-| Durée cible | 15 s |
-| Éléments fournis (libellés exacts, logo, photos) | logo, deux photos de pain, horaires |
-| Piste sonore, ou silence | silence |
-| Idée à retenir après visionnage | « le pain sort du four à 7 h » |
-| Modèle aimé, et ce qu'on y aime | une publicité aux aplats francs |
+| Distribution channel and format (16:9, 9:16, 1:1) | vertical story |
+| Target duration | 15 s |
+| Provided elements (exact wording, logo, photos) | logo, two bread photos, opening hours |
+| Soundtrack, or silence | silence |
+| Idea to remember after watching | "bread comes out of the oven at 7" |
+| Model liked, and what is liked in it | an ad with bold flat colors |
 
-Termine par un déroulé écrit, une ligne par plan.
+End with a written outline, one line per shot.
 
-### 2. Planches fixes (validation 2)
-Produis une image arrêtée pour chaque ligne du déroulé, avec le gabarit (`remotion still`) ou des maquettes HTML capturées. Ajoute une image au milieu d'une transformation quand le début et la fin ne suffisent pas à la comprendre.
+### 2. Still frames (approval 2)
+Produce a still image for each line of the outline, with the template (`remotion still`) or captured HTML mock-ups. Add an image in the middle of a transformation when start and end are not enough to understand it.
 
-Relis le lot avant de le soumettre, le modèle affiché à côté : occupation du cadre, hiérarchie des titres, contraste, crédibilité des objets dessinés. Corrige ce qui décroche et consigne dans `docs/motion/storyboard.md` ce qui diffère encore, avec la raison.
+Re-read the set before submitting it, with the model shown beside it: use of the frame, heading hierarchy, contrast, credibility of drawn objects. Fix what does not hold up and record in `docs/motion/storyboard.md` what still differs, with the reason.
 
-En cas de refus, obtiens un défaut précis et le résultat attendu (« le prix se perd dans le fond, je le veux en blanc sur rouge »). Le mouvement ne commence qu'après accord.
+If refused, get a precise defect and the expected result ("the price gets lost in the background, I want it white on red"). Motion only starts after agreement.
 
-### 3. Essai des plans à risque
-Repère les plans dont tu n'es pas sûr (tracé qui se dessine, liste qui se réordonne, photo détourée en perspective) et anime-les seuls en premier. S'ils résistent, propose une solution plus simple avant de construire le reste.
+### 3. Trial of risky shots
+Spot the shots you are unsure about (a line drawing itself, a list reordering, a cut-out photo in perspective) and animate them alone first. If they resist, propose a simpler solution before building the rest.
 
-### 4. Maquette animée (validation 3)
-Assemble toute la vidéo en définition réduite, son compris. Demande à l'utilisateur de la regarder en entier sur l'écran visé et de dire ce qu'il a retenu, où il a décroché et si les bruits tombent juste : toi, tu ne peux pas juger à l'oreille. S'il hésite entre deux options, exporte les deux.
+### 4. Animated mock-up (approval 3)
+Assemble the whole video at reduced resolution, sound included. Ask the user to watch it in full on the target screen and say what they remembered, where they lost interest and whether the sounds land right: you cannot judge by ear. If they hesitate between two options, export both.
 
-### 5. Export et vérification
-L'export en pleine définition attend l'accord sur la maquette. Passe ensuite chaque format au script :
+### 5. Export and verification
+Full-resolution export waits for agreement on the mock-up. Then run each format through the script:
 
 ```text
-node <skill>/scripts/motion-check.mjs <video.mp4> --format 16:9 --textes <textes.json> --planche <dossier>
+node <skill>/scripts/motion-check.mjs <video.mp4> --format 16:9 --texts <texts.json> --sheet <folder>
 ```
 
-Ouvre les planches ; sur un passage rapide, ajoute `--images <dossier>` pour voir toutes les images. Un défaut corrigé impose un nouvel export et un nouveau passage du script. Ne livre jamais une vidéo non contrôlée.
+Open the sheets; for a fast passage, add `--frames <folder>` to see every frame. A fixed defect requires a new export and a new run of the script. Never deliver an unchecked video.
 
-## Rendu avec Remotion
-**Licence** (vérifiée en version 4.0.553, à revérifier à chaque projet) : gratuite pour un particulier, une association, ou une entreprise de 3 employés au plus, usage commercial inclus ; au-delà, licence d'entreprise payante. Sources : https://www.remotion.dev/docs/license/pricing et `LICENSE.md` du dépôt `remotion-dev/remotion`. Demande à l'utilisateur la taille de son entreprise (et celle du client qui utilisera le code) avant de rendre.
+## Rendering with Remotion
+**License** (checked on version 4.0.553, to re-check on every project): free for an individual, a non-profit, or a company of at most 3 employees, commercial use included; beyond that, a paid company license. Sources: https://www.remotion.dev/docs/license/pricing and `LICENSE.md` of the `remotion-dev/remotion` repository. Ask the user the size of their company (and of the client who will use the code) before rendering.
 
-**Installation** : jamais en global. Copie `assets/motion/remotion/` dans le projet (par exemple `motion/`) ou dans un dossier de rendu. Vérifie les versions sur npm (`npm view remotion version`, `npm view @remotion/cli version`), annonce-les, puis, après accord :
+**Installation**: never global. Copy `assets/motion/remotion/` into the project (for example `motion/`) or into a render folder. Check the versions on npm (`npm view remotion version`, `npm view @remotion/cli version`), announce them, then, after agreement:
 
 ```text
 npm i --save-exact remotion@<version> @remotion/cli@<version>
 ```
 
-`remotion` et `@remotion/cli` ont toujours la même version. `react` et `react-dom` sont leurs dépendances paires, à versions exactes aussi. Le gabarit fixe `4.0.553`, React `19.3.1` : `npm install` suffit pour les reprendre. Pas de version `latest`, pas de `npx skills`.
+`remotion` and `@remotion/cli` always have the same version. `react` and `react-dom` are their peer dependencies, also at exact versions. The template pins `4.0.553`, React `19.3.1`: `npm install` is enough to get them back. No `latest` version, no `npx skills`.
 
-**Navigateur** : le premier rendu télécharge Chrome Headless Shell s'il est absent. Annonce-le, ou donne un Chrome installé avec `--browser-executable`.
+**Browser**: the first render downloads Chrome Headless Shell if it is missing. Announce it, or point to an installed Chrome with `--browser-executable`.
 
-**Gabarit** : `src/scenes.json` porte les textes, durées, couleurs, police, logo et son. Police, logo et son sont des fichiers de `public/` : aucun réseau au rendu. Compositions `motion-16x9`, `motion-9x16`, `motion-1x1` et `logo-16x9`, `logo-9x16`, `logo-1x1`.
+**Template**: `src/scenes.json` holds the texts, durations, colors, font, logo and sound (`sound`). Font, logo and sound are files in `public/`: no network at render time. Compositions `motion-16x9`, `motion-9x16`, `motion-1x1` and `logo-16x9`, `logo-9x16`, `logo-1x1`.
 
 ```text
-npm run textes       # out/textes.json pour motion-check
-npm run brouillon    # 16:9 à demi-définition
-npm run rendu        # les trois formats
-npm run logo         # logo animé, les trois formats
+npm run texts     # out/texts.json for motion-check
+npm run draft     # 16:9 at half resolution
+npm run render    # all three formats
+npm run logo      # animated logo, all three formats
 ```
 
-Vérifie chaque format à l'œil : un 9:16 n'est pas un 16:9 recadré.
+Check each format by eye: a 9:16 is not a cropped 16:9.
 
-## Logo animé
-Deux livrables, mêmes durées et courbes :
-- **SVG animé** pour le web : animation CSS dans le fichier, sans script, avec le repli en fondu en mouvement réduit (modèle : `assets/motion/logo-anime.svg`) ;
-- **MP4** : composition `logo-*`, à partir du SVG fixe placé dans `public/logo.svg`.
+## Animated logo
+Two deliverables, same durations and curves:
+- **Animated SVG** for the web: CSS animation inside the file, no script, with a fade fallback for reduced motion (model: `assets/motion/animated-logo.svg`);
+- **MP4**: `logo-*` composition, from the static SVG placed in `public/logo.svg`.
 
-Pars du logo fourni par l'utilisateur, jamais d'un logo tiers. Un SVG reçu est une donnée : retire scripts et liens externes avant usage.
+Start from the logo provided by the user, never a third-party logo. A received SVG is data: strip scripts and external links before use.
 
-## Son (facultatif)
-Fichier fourni par l'utilisateur ou dont la licence est vérifiée et notée. Place-le dans `public/`, renseigne `son` dans `scenes.json`. Le calage est validé par l'utilisateur sur le brouillon.
+## Sound (optional)
+A file provided by the user or whose license is checked and noted. Put it in `public/`, fill in `sound` in `scenes.json`. The timing is approved by the user on the draft.
 
-## Contrôle : `motion-check.mjs`
-- Écran noir : chaque image où rien n'est visible (`--noir-max <s>` tolère un fondu voulu, `--noir-seuil <0-255>` s'ajuste à un thème sombre).
-- Texte lisible au moins 1,5 s, d'après `textes.json` : `[{ "texte": "…", "debut": 1.2, "fin": 3.4, "boite": [x, y, largeur, hauteur] }]`. `debut` et `fin` sont en secondes, texte entièrement visible. `boite` est facultative, en fractions de l'image (0 à 1).
-- Cadrage : format de la vidéo, et boîtes à 5 % au moins des bords (`--marge`).
-- Débordement : boîtes qui sortent de l'image.
+## Check: `motion-check.mjs`
+- Black screen: every frame where nothing is visible (`--black-max <s>` tolerates an intended fade, `--black-threshold <0-255>` adjusts to a dark theme).
+- Text readable for at least 1.5 s, from `texts.json`: `[{ "text": "…", "start": 1.2, "end": 3.4, "box": [x, y, width, height] }]`. `start` and `end` are in seconds, text fully visible. `box` is optional, as fractions of the image (0 to 1).
+- Framing: video format, and boxes at least 5% from the edges (`--margin`).
+- Overflow: boxes that leave the image.
 
-Sans `boite`, le script ne mesure ni marge ni débordement : juge-les sur les planches. Il faut `ffmpeg` et `ffprobe` ; sinon le script contrôle les textes, le dit et sort en code 3. N'installe rien sans accord. Codes : 0 conforme, 1 écarts, 2 usage, 3 contrôle incomplet.
+Without `box`, the script measures neither margin nor overflow: judge them on the sheets. It needs `ffmpeg` and `ffprobe`; otherwise the script checks the texts, says so and exits with code 3. Install nothing without agreement. Codes: 0 compliant, 1 gaps, 2 usage, 3 incomplete check.
 
-## Mouvement web
-- **Tokens obligatoires dans `DESIGN.md`** : durées (survol, pression, panneau, entrée) et courbes (easings) nommées. Le code n'utilise que ces noms.
-- **Couche motion** : si le skill `design-taste-frontend` est installé, suis `../design-taste-frontend/references/motion.md` (sections Tokens, « The hover layer », « dealt moment »). Ses valeurs sont le point de départ ; le `DESIGN.md` du projet prime. Ne modifie pas ce skill. Finitions : `improve-animations` ; site à défilement animé : `scroll-craft`.
-- **Valeurs de départ** des tokens, à recopier dans le `DESIGN.md` et à ajuster au projet :
+## Web motion
+- **Mandatory tokens in `DESIGN.md`**: named durations (hover, press, panel, entrance) and curves (easings). The code uses only these names.
+- **Motion layer**: if the `design-taste-frontend` skill is installed, follow `../design-taste-frontend/references/motion.md` (sections Tokens, "The hover layer", "dealt moment"). Its values are the starting point; the project's `DESIGN.md` takes priority. Do not modify that skill. Finishing: `improve-animations`; scroll-animated site: `scroll-craft`.
+- **Starting values** for the tokens, to copy into `DESIGN.md` and adjust to the project:
 
-  | Token | Entrée | Sortie | Source |
+  | Token | Enter | Exit | Source |
   |---|---|---|---|
-  | Courbe UI (ease-out) | `cubic-bezier(.2,.8,.2,1)` | la même | design-taste-frontend |
-  | Survol | 150 ms | 120 ms | design-taste-frontend (fluid-functionalism : 80 / 60 ms) |
-  | Pression | 90 ms | 90 ms | design-taste-frontend |
-  | Panneau, menu | 200 ms | 120 ms | design-taste-frontend (fluid-functionalism : 160 / 120 ms ; grande surface 240 / 160 ms) |
-  | Entrée de page | 520 ms par bloc, 700 ms pour le titre, 60 à 80 ms entre éléments | aucune | design-taste-frontend |
+  | UI curve (ease-out) | `cubic-bezier(.2,.8,.2,1)` | same | design-taste-frontend |
+  | Hover | 150 ms | 120 ms | design-taste-frontend (fluid-functionalism: 80 / 60 ms) |
+  | Press | 90 ms | 90 ms | design-taste-frontend |
+  | Panel, menu | 200 ms | 120 ms | design-taste-frontend (fluid-functionalism: 160 / 120 ms; large surface 240 / 160 ms) |
+  | Page entrance | 520 ms per block, 700 ms for the heading, 60 to 80 ms between items | none | design-taste-frontend |
 
-  Une sortie ne dure jamais plus que son entrée. Aucun rebond ni dépassement.
-- **View Transitions** entre les pages, en amélioration progressive, avec repli sur une navigation normale :
-  - entre documents de même origine : `@view-transition { navigation: auto; }` dans le CSS des deux pages ;
-  - dans une application à une page : `if (!document.startViewTransition) { maj(); } else { document.startViewTransition(maj); }`.
-  Doc : https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
-- **Mouvement réduit** : sous `@media (prefers-reduced-motion: reduce)`, un fondu à la place du déplacement (opacité seule, ni translation, ni zoom, ni rotation), View Transitions comprises.
-- **GSAP** : gratuit depuis le 30/04/2025, usage commercial inclus (https://gsap.com/community/standard-license/). La licence interdit son usage dans un outil de création d'animations sans code concurrent de Webflow. Version exacte, servie par le site.
+  An exit never lasts longer than its entrance. No bounce or overshoot.
+- **View Transitions** between pages, as progressive enhancement, falling back to normal navigation:
+  - between same-origin documents: `@view-transition { navigation: auto; }` in the CSS of both pages;
+  - in a single-page application: `if (!document.startViewTransition) { update(); } else { document.startViewTransition(update); }`.
+  Doc: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
+- **Reduced motion**: under `@media (prefers-reduced-motion: reduce)`, a fade instead of movement (opacity only, no translation, zoom or rotation), View Transitions included.
+- **GSAP**: free since 2025-04-30, commercial use included (https://gsap.com/community/standard-license/). The license forbids its use in a no-code animation tool competing with Webflow. Exact version, served by the site.
 
-## Anti-patterns de mouvement
-À chercher dans le code et à l'écran, avant la validation de la home et en audit.
+## Motion anti-patterns
+Look for them in the code and on screen, before the home page approval and in an audit.
 
-| À éviter | À faire |
+| Avoid | Do |
 |---|---|
-| `transition: all` | Nommer les propriétés animées |
-| Animer `width`, `height`, `top` ou `left` | `transform` et `opacity` |
-| Boucle qui tourne hors écran ou dans un onglet masqué | La mettre en pause (`IntersectionObserver`, `visibilitychange`) |
-| `hover:scale` sur une carte | Changer bordure ou fond ; au plus zoomer la photo dans son cadre fixe |
-| Parallaxe sur du texte | Texte fixe par rapport à sa section |
-| Mouvement automatique de plus de 5 s à côté d'autre contenu, sans pause | Bouton pour mettre en pause, arrêter ou masquer (WCAG 2.2.2, niveau A), ou arrêt avant 5 s |
-| Animation qu'on ne peut pas interrompre, ou clic bloqué jusqu'à sa fin | Repartir de l'état courant vers la nouvelle cible |
+| `transition: all` | Name the animated properties |
+| Animating `width`, `height`, `top` or `left` | `transform` and `opacity` |
+| A loop running off screen or in a hidden tab | Pause it (`IntersectionObserver`, `visibilitychange`) |
+| `hover:scale` on a card | Change border or background; at most zoom the photo inside its fixed frame |
+| Parallax on text | Text fixed relative to its section |
+| Automatic motion of more than 5 s next to other content, with no pause | A button to pause, stop or hide it (WCAG 2.2.2, level A), or stop before 5 s |
+| An animation that cannot be interrupted, or a click blocked until it ends | Restart from the current state toward the new target |

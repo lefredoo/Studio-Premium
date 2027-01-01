@@ -1,4 +1,4 @@
-# Versions figées, installées par run.py sur Kaggle (torch est celui de l'image Kaggle).
+# Locked versions, installed by run.py on Kaggle (torch is the one of the Kaggle image).
 diffusers==0.35.1
 transformers==4.57.1
 huggingface_hub==0.36.0

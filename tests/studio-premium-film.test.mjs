@@ -1,4 +1,4 @@
-// studio-premium-film.test.mjs : moteur de film du skill studio-premium (fonctions pures et DOM simulé minimal).
+// studio-premium-film.test.mjs: film engine of the studio-premium skill (pure functions and a minimal simulated DOM).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -12,7 +12,7 @@ const film = await import(pathToFileURL(resolve(DIR, 'scrub-film.js')).href);
 const { timeAtScroll, scrollAtTime, chapterAt, revealPos, shouldLoadVideo, initFilm } = film;
 const MAP = { fps: 16, frames: 6, u: [0, 0.02, 0.3, 0.7, 0.72, 1] };
 
-test('carte de vitesse : timeAtScroll et scrollAtTime sont inverses et bornés', () => {
+test('speed map: timeAtScroll and scrollAtTime are inverse and bounded', () => {
   for (let i = 0; i <= 100; i++) {
     const s = i / 100, t = (i / 100) * 5 / 16;
     assert.ok(Math.abs(scrollAtTime(timeAtScroll(s, MAP), MAP) - s) < 1e-3, `s=${s}`);
@@ -22,13 +22,13 @@ test('carte de vitesse : timeAtScroll et scrollAtTime sont inverses et bornés',
   assert.equal(scrollAtTime(-1, MAP), 0); assert.equal(scrollAtTime(99, MAP), 1);
 });
 
-test('chapterAt : début inclus, fin exclue sauf pour le dernier', () => {
+test('chapterAt: start included, end excluded except for the last one', () => {
   const chapters = [{ from: 0, to: 2, label: 'a' }, { from: 2, to: 4, label: 'b' }, { from: 5, to: 6, label: 'c' }];
   for (const [t, label] of [[0, 'a'], [1.999, 'a'], [2, 'b'], [4, undefined], [4.5, undefined], [5, 'c'], [6, 'c'], [6.01, undefined], [-1, undefined]]) assert.equal(chapterAt(t, chapters)?.label, label, `t=${t}`);
   assert.equal(chapterAt(1, []), null);
 });
 
-test('revealPos : de 0 à 1, monotone, avec montée et freinage', () => {
+test('revealPos: from 0 to 1, monotonic, with ramp-up and braking', () => {
   assert.equal(revealPos(0), 0); assert.equal(revealPos(1), 1); assert.equal(revealPos(-1), 0); assert.equal(revealPos(2), 1);
   let previous = 0;
   for (let i = 1; i <= 1000; i++) { const v = revealPos(i / 1000); assert.ok(v >= previous && v - previous < 0.002, `x=${i / 1000}`); previous = v; }
@@ -36,7 +36,7 @@ test('revealPos : de 0 à 1, monotone, avec montée et freinage', () => {
   assert.ok(speed(0) < speed(0.4) / 5); assert.ok(speed(0.99) < speed(0.4) / 5);
 });
 
-test('shouldLoadVideo : jamais en mouvement réduit, en économie de données ni en 2G', () => {
+test('shouldLoadVideo: never with reduced motion, data saver or 2G', () => {
   assert.equal(shouldLoadVideo({ reducedMotion: true }), false);
   assert.equal(shouldLoadVideo({ saveData: true }), false);
   assert.equal(shouldLoadVideo({ effectiveType: '2g' }), false);
@@ -45,7 +45,7 @@ test('shouldLoadVideo : jamais en mouvement réduit, en économie de données ni
   assert.equal(shouldLoadVideo({}), true);
 });
 
-// DOM simulé : juste ce que initFilm utilise.
+// Simulated DOM: just what initFilm uses.
 function dom({ media = [], connection, top = 0 } = {}) {
   const frames = [], listeners = {}, created = [];
   const node = tag => {
@@ -75,7 +75,7 @@ function dom({ media = [], connection, top = 0 } = {}) {
 }
 const OPTIONS = { src: 'f.mp4', srcMobile: 'm.mp4', poster: 'p.jpg', speedmap: MAP, chapters: [{ from: 0, to: 0.2, label: 'a', text: 'A' }, { from: 0.2, to: 0.4, label: 'b', text: 'B' }] };
 
-test('initFilm : sans film, aucune vidéo créée donc aucune requête', () => {
+test('initFilm: without the film, no video is created, hence no request', () => {
   for (const [env, options] of [[{ media: ['reduced-motion'] }, OPTIONS], [{ connection: { saveData: true } }, OPTIONS], [{ connection: { effectiveType: '2g' } }, OPTIONS], [{}, { ...OPTIONS, src: '', srcMobile: '' }]]) {
     const d = dom(env), f = initFilm(d.root, options);
     assert.equal(d.videos().length, 0); assert.equal(d.root.dataset.film, 'static'); assert.equal(d.frames.length, 0);
@@ -83,7 +83,7 @@ test('initFilm : sans film, aucune vidéo créée donc aucune requête', () => {
   }
 });
 
-test('initFilm : vidéo directe, source mobile en portrait, défilement jamais retenu, destroy remet le contenu statique', () => {
+test('initFilm: direct video, mobile source in portrait, scrolling never held, destroy restores the static content', () => {
   const d = dom(), f = initFilm(d.root, OPTIONS);
   const [video] = d.videos();
   assert.equal(video.attrs.src, 'f.mp4'); assert.equal(video.attrs.preload, 'metadata'); assert.equal(video.attrs.poster, 'p.jpg');
@@ -92,14 +92,14 @@ test('initFilm : vidéo directe, source mobile en portrait, défilement jamais r
   video.readyState = 1; video.currentTime = 0;
   d.root.box.top = -3200; d.listeners.scroll.f(); assert.equal(video.style.willChange, 'transform'); d.flush();
   assert.ok(Math.abs(video.currentTime - 5 / 16) < 1e-6, String(video.currentTime));
-  assert.equal(video.style.willChange, '', 'will-change retiré à l\'arrêt'); assert.equal(d.frames.length, 0);
+  assert.equal(video.style.willChange, '', 'will-change removed when stopped'); assert.equal(d.frames.length, 0);
   assert.equal(d.root.dataset.filmState, 'during');
   f.destroy();
   assert.equal(d.root.dataset.film, 'static'); assert.equal(d.root.children.length, 0); assert.equal(d.listeners.scroll, undefined); assert.ok(!('src' in video.attrs));
   const mobile = dom({ media: ['portrait'] }); initFilm(mobile.root, OPTIONS); assert.equal(mobile.videos()[0].attrs.src, 'm.mp4');
 });
 
-test('initFilm : la révélation se joue seule et le défilement l\'accélère sans saut', () => {
+test('initFilm: the reveal plays on its own and scrolling speeds it up without a jump', () => {
   const steps = scrolled => {
     const d = dom(); initFilm(d.root, { ...OPTIONS, reveal: { untilFrame: 3, duration: 1 } });
     const [video] = d.videos(); video.readyState = 1; video.currentTime = 0;
@@ -113,93 +113,93 @@ test('initFilm : la révélation se joue seule et le défilement l\'accélère s
   assert.ok(free.n > 30, String(free.n)); assert.ok(fast.n < free.n / 2, `${fast.n} / ${free.n}`); assert.ok(fast.jump < 2 / 16, String(fast.jump));
 });
 
-test('source du moteur : rien qui retienne le défilement ni charge le film en mémoire ; page lisible sans JavaScript', () => {
+test('engine source: nothing holds the scroll or loads the film into memory; page readable without JavaScript', () => {
   const js = readFileSync(resolve(DIR, 'scrub-film.js'), 'utf8');
   for (const banned of ['preventDefault', 'blob:', 'createObjectURL', 'lenis.stop']) assert.ok(!js.includes(banned), banned);
   assert.doesNotMatch(js, /overflow\s*=|'wheel'|'touchmove'|^import /m);
-  const html = readFileSync(resolve(DIR, 'exemple.html'), 'utf8');
+  const html = readFileSync(resolve(DIR, 'example.html'), 'utf8');
   assert.match(html, /data-film-static/); assert.match(html, /<img [^>]*alt="[^"]+"/); assert.doesNotMatch(html, /<video/);
   const css = readFileSync(resolve(DIR, 'film.css'), 'utf8');
   assert.match(css, /position: fixed/); assert.doesNotMatch(css, /position:\s*sticky/);
 });
 
-// Déclarations de la règle CSS dont le sélecteur est exactement celui donné.
+// Declarations of the CSS rule whose selector is exactly the given one.
 const rule = selector => {
   const css = readFileSync(resolve(DIR, 'film.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(m => m[1].trim().replace(/\s+/g, ' ') === selector)?.[2] ?? '';
 };
 
-test('film.css : le contenu statique qui a le focus est réaffiché', () => {
+test('film.css: static content that has focus is shown again', () => {
   const shown = rule('[data-film="playing"] [data-film-static]:focus-within');
   for (const d of [/position: fixed/, /width: auto/, /height: auto/, /clip-path: none/, /overflow: auto/, /white-space: normal/]) assert.match(shown, d);
 });
 
-test('film.css : le menu des chapitres reste atteignable au clavier (jamais visibility ni display qui le retirent)', () => {
+test('film.css: the chapter menu stays reachable by keyboard (never removed by visibility or display)', () => {
   const css = readFileSync(resolve(DIR, 'film.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (/\.film-menu(?!-item)/.test(selector)) assert.doesNotMatch(body, /visibility\s*:|display\s*:\s*none/, selector);
   assert.match(rule('[data-film="playing"]:not([data-film-state="during"]) .film-menu:not(:focus-within)'), /opacity: 0; pointer-events: none/);
 });
 
-// film-check.mjs : fonctions pures et ligne de commande (sans navigateur).
+// film-check.mjs: pure functions and command line (no browser).
 const CHECK = resolve('skills/studio-premium/scripts/film-check.mjs');
 const check = await import(pathToFileURL(CHECK).href);
 const cli = (args, cwd) => spawnSync(process.execPath, [CHECK, ...args], { cwd, encoding: 'utf8' });
 
-test('film-check : seule une URL locale est acceptée (code 2), --dry-run n\'écrit rien, sans Playwright code 3', () => {
+test('film-check: only a local URL is accepted (code 2), --dry-run writes nothing, code 3 without Playwright', () => {
   const dir = mkdtempSync(join(tmpdir(), 'fc-'));
   try {
-    for (const url of ['https://exemple.com/', 'http://localhost.exemple.com/', 'http://127.0.0.1:80@example.com/', 'file:///etc/hosts']) {
+    for (const url of ['https://example.com/', 'http://localhost.example.com/', 'http://127.0.0.1:80@example.com/', 'file:///etc/hosts']) {
       const r = cli(['--url', url], dir);
-      assert.equal(r.status, 2, url); assert.match(r.stderr, /n'est pas local/);
+      assert.equal(r.status, 2, url); assert.match(r.stderr, /is not local/);
     }
-    for (const args of [[], ['--url', 'http://localhost/', '--dur', '0'], ['--url', 'http://localhost/', '--nimporte']]) assert.equal(cli(args, dir).status, 2, args.join(' '));
+    for (const args of [[], ['--url', 'http://localhost/', '--dur', '0'], ['--url', 'http://localhost/', '--whatever']]) assert.equal(cli(args, dir).status, 2, args.join(' '));
     for (const url of ['http://127.0.0.1:4173/', 'http://localhost:3000/a', 'http://[::1]:8080/']) {
       const r = cli(['--url', url, '--dry-run'], dir);
-      assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /bureau 1440×900@1, mobile 390×844@2/); assert.match(r.stdout, /\.audit\/film/);
+      assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /desktop 1440×900@1, mobile 390×844@2/); assert.match(r.stdout, /\.audit\/film/);
     }
     const r = cli(['--url', 'http://localhost:1/'], dir);
-    assert.equal(r.status, 3, r.stderr); assert.match(r.stderr, /Playwright introuvable/);
+    assert.equal(r.status, 3, r.stderr); assert.match(r.stderr, /Playwright not found/);
     assert.deepEqual(readdirSync(dir), []);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('film-check : écran noir seulement au-delà de 0,5 s', () => {
+test('film-check: black screen only beyond 0.5 s', () => {
   const series = lumas => lumas.map((luma, i) => ({ t: i / 3, luma }));
   assert.deepEqual(check.blackScreens(series([120, 0, 120, 0, 120])), []);
-  assert.deepEqual(check.blackScreens(series([11, 11, 11, 11])), [], 'un fond #0b0b0b n\'est pas un écran noir');
+  assert.deepEqual(check.blackScreens(series([11, 11, 11, 11])), [], 'a #0b0b0b background is not a black screen');
   const runs = check.blackScreens(series([90, 1, 2, 90, 90, 0, 0, 0]));
   assert.deepEqual(runs.map(r => [r.from, r.duration]), [[1 / 3, 0.67], [5 / 3, 1]]);
 });
 
-test('film-check : format du rapport', () => {
-  const view = over => ({ view: 'bureau', errors: [], overflow: false, consoleErrors: [], masked: { h1: 1, textLength: 40, hiddenStatic: false, overflow: false }, reducedMotion: { videoRequests: [] }, autoscroll: { black: [] }, ...over });
+test('film-check: report format', () => {
+  const view = over => ({ view: 'desktop', errors: [], overflow: false, consoleErrors: [], masked: { h1: 1, textLength: 40, hiddenStatic: false, overflow: false }, reducedMotion: { videoRequests: [] }, autoscroll: { black: [] }, ...over });
   const good = check.buildReport({ url: 'http://localhost/', dur: 20 }, [view()]);
   assert.deepEqual(Object.keys(good), ['url', 'dur', 'fps', 'ok', 'failures', 'warnings', 'views']);
   assert.equal(good.ok, true); assert.equal(good.fps, 3); assert.deepEqual(good.failures, []); assert.deepEqual(good.warnings, []);
   const warned = check.buildReport({ url: 'http://localhost/', dur: 20 }, [view({ warnings: ['404 (http://localhost/favicon.ico)'] })]);
-  assert.equal(warned.ok, true); assert.deepEqual(warned.warnings, ['bureau : 404 (http://localhost/favicon.ico)']);
+  assert.equal(warned.ok, true); assert.deepEqual(warned.warnings, ['desktop: 404 (http://localhost/favicon.ico)']);
   const bad = check.buildReport({ url: 'http://localhost/', dur: 20 }, [view({
     view: 'mobile', overflow: true, consoleErrors: ['x'], masked: { h1: 0, textLength: 0, hiddenStatic: true, overflow: true },
     reducedMotion: { videoRequests: ['http://localhost/f.mp4'] }, autoscroll: { black: [{ from: 2, to: 3, duration: 1.33 }] },
   })]);
   assert.equal(bad.ok, false); assert.equal(bad.failures.length, 7);
-  assert.ok(bad.failures.every(f => f.startsWith('mobile : ')));
+  assert.ok(bad.failures.every(f => f.startsWith('mobile: ')));
 });
 
-test('film-check : chaque erreur console porte son URL, la 404 de /favicon.ico est un avertissement', () => {
+test('film-check: each console error carries its URL, the /favicon.ico 404 is a warning', () => {
   const notFound = 'Failed to load resource: the server responded with a status of 404 (Not Found)';
   assert.deepEqual(check.consoleEntry(notFound, 'http://localhost:4173/favicon.ico'), { warning: `${notFound} (http://localhost:4173/favicon.ico)` });
   assert.deepEqual(check.consoleEntry(notFound, 'http://localhost:4173/film.mp4'), { error: `${notFound} (http://localhost:4173/film.mp4)` });
   assert.ok(check.consoleEntry('500', 'http://localhost/favicon.ico').error);
   assert.equal(check.consoleEntry('x'.repeat(300), 'http://localhost/').error, `${'x'.repeat(160)} (http://localhost/)`);
-  assert.equal(check.consoleEntry('boom', '').error, 'boom (URL inconnue)');
+  assert.equal(check.consoleEntry('boom', '').error, 'boom (unknown URL)');
 });
 
-test('film-3d.md : la commande de carte linéaire produit une carte valide', async () => {
+test('film-3d.md: the linear map command produces a valid map', async () => {
   const ref = readFileSync(resolve('skills/studio-premium/references/film-3d.md'), 'utf8');
-  for (const part of ['affiche.webp', 'ffmpeg -ss 2.5', '{fps:16, frames:N, u:i/(N-1)}']) assert.ok(ref.includes(part), part);
+  for (const part of ['poster.webp', 'ffmpeg -ss 2.5', '{fps:16, frames:N, u:i/(N-1)}']) assert.ok(ref.includes(part), part);
   const code = ref.match(/^node -e "([^"]+)" 81\r?$/m)?.[1];
-  assert.ok(code, 'commande node -e');
+  assert.ok(code, 'node -e command');
   const { checkSpeedmap } = await import(pathToFileURL(resolve('skills/studio-premium/scripts/lib/media-core.mjs')).href);
   const dir = mkdtempSync(join(tmpdir(), 'sm-'));
   try {

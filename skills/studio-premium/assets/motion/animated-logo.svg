@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Logo">
+  <!-- Animated logo model: CSS only, no script; final state readable without animation. -->
+  <style>
+    .mark { transform-origin: 60px 60px; animation: enter .9s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes enter { from { opacity: 0; transform: scale(.92); } }
+    @keyframes fade { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .mark { animation-name: fade; } }
+  </style>
+  <g class="mark">
+    <circle cx="60" cy="60" r="52" fill="#1f5eff"/>
+    <path d="M36 62l16 16 32-36" fill="none" stroke="#f4f1ea" stroke-width="10"/>
+  </g>
+</svg>
