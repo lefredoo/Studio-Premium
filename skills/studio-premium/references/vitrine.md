@@ -1,54 +1,54 @@
-# Règles vitrine
+# Showcase site rules
 
 ## Composition
-- 2 familles de polices au plus, auto-hébergées, licence vérifiée (OFL par exemple), échelle de tailles cohérente.
-- Grille et rythme réguliers.
-- Un hero avec une entrée marquée ; un ou deux moments signature par page, pas davantage.
-- Un seul H1 par page, lien d'évitement, repères (`header`, `main`, `footer`).
+- At most 2 font families, self-hosted, license checked (OFL for example), consistent size scale.
+- Regular grid and rhythm.
+- A hero with a marked entrance; one or two signature moments per page, no more.
+- A single H1 per page, skip link, landmarks (`header`, `main`, `footer`).
 
-## Mouvement et robustesse
-- Les animations (GSAP et ScrollTrigger, ou CSS) servent le contenu. GSAP est gratuit depuis le 30/04/2025, usage commercial inclus (https://gsap.com/community/standard-license/) ; version exacte, servie par le site.
-- Tokens de motion (durées, courbes) dans `DESIGN.md`, View Transitions et mouvement réduit : `motion.md`, « Mouvement web ». En mouvement réduit, un fondu à la place du déplacement.
-- Respecter `prefers-reduced-motion` et `Save-Data` : pas de vidéo ni de 3D téléchargée dans ces cas.
-- Le contenu reste lisible et utilisable sans JavaScript et sans WebGL.
-- La 3D et la vidéo ont un repli statique (image), y compris si WebGL échoue.
-- Pas de boucle d'animation permanente hors écran.
-- Polices et bibliothèques servies par le site, sans CDN tiers.
+## Motion and resilience
+- Animations (GSAP and ScrollTrigger, or CSS) serve the content. GSAP has been free since 2025-04-30, commercial use included (https://gsap.com/community/standard-license/); exact version, served by the site.
+- Motion tokens (durations, curves) in `DESIGN.md`, View Transitions and reduced motion: `motion.md`, "Web motion". With reduced motion, a fade instead of movement.
+- Respect `prefers-reduced-motion` and `Save-Data`: no video or 3D downloaded in those cases.
+- Content stays readable and usable without JavaScript and without WebGL.
+- 3D and video have a static fallback (image), including when WebGL fails.
+- No permanent animation loop off screen.
+- Fonts and libraries served by the site, without a third-party CDN.
 
-## Budgets de performance
-- LCP ≤ 2,5 s ; INP ≤ 200 ms ; CLS ≤ 0,1.
-- Images en AVIF ou WebP, dimensions déclarées.
-- En laboratoire, sur mobile (seuils « bons » de web.dev : https://web.dev/articles/fcp, https://web.dev/articles/tbt, https://web.dev/articles/ttfb) : FCP ≤ 1,8 s ; TBT ≤ 200 ms ; TTFB ≤ 0,8 s.
-- Poids et nombre, par page (valeurs de départ de design-taste-frontend, 1 Ko = 1024 octets) :
+## Performance budgets
+- LCP ≤ 2.5 s; INP ≤ 200 ms; CLS ≤ 0.1.
+- AVIF or WebP images, dimensions declared.
+- In the lab, on mobile (web.dev "good" thresholds: https://web.dev/articles/fcp, https://web.dev/articles/tbt, https://web.dev/articles/ttfb): FCP ≤ 1.8 s; TBT ≤ 200 ms; TTFB ≤ 0.8 s.
+- Weight and count, per page (design-taste-frontend starting values, 1 KB = 1024 bytes):
 
-  | Ressource | Budget |
+  | Resource | Budget |
   |---|---|
-  | Image du hero | < 400 Ko |
-  | Chaque autre photo | < 250 Ko |
-  | Toutes les images (1440 px de large) | ≤ 1200 Ko ; jamais plus de 2400 Ko |
-  | Polices | 2 familles, 4 fichiers, 160 Ko au total |
-  | Requêtes | ≤ 60 ; jamais plus de 110 |
+  | Hero image | < 400 KB |
+  | Each other photo | < 250 KB |
+  | All images (1440 px wide) | ≤ 1200 KB; never more than 2400 KB |
+  | Fonts | 2 families, 4 files, 160 KB in total |
+  | Requests | ≤ 60; never more than 110 |
 
-  Le film 3D et la vidéo ont leurs propres règles (`film-3d.md`).
-- Vidéo : `<video src>` avec `preload="metadata"`, image d'affiche et source mobile. Jamais chargée entière en blob.
+  The 3D film and video have their own rules (`film-3d.md`).
+- Video: `<video src>` with `preload="metadata"`, poster image and mobile source. Never loaded whole as a blob.
 
-## Détails de surface
-- Rayons imbriqués : rayon extérieur = rayon intérieur + padding + épaisseur de la bordure. Au-delà d'environ 24 px de padding, les deux rayons se choisissent séparément.
-- Photos : contour intérieur de 1 px, `outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px` (blanc à 10 % en thème sombre), sans teinte.
-- Survol uniquement sous `@media (hover: hover)` ; au tactile, `:hover` reste collé après un appui. La variante `hover:` de Tailwind 4 le fait déjà.
-- Fenêtres, tiroirs et menus défilants : `overscroll-behavior: contain`, pour ne pas faire défiler la page derrière.
+## Surface details
+- Nested radii: outer radius = inner radius + padding + border width. Beyond about 24 px of padding, choose the two radii separately.
+- Photos: 1 px inner outline, `outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px` (white at 10% in dark theme), untinted.
+- Hover only under `@media (hover: hover)`; on touch, `:hover` stays stuck after a tap. Tailwind 4's `hover:` variant already does this.
+- Scrolling dialogs, drawers and menus: `overscroll-behavior: contain`, so the page behind does not scroll.
 
-Idées reprises de better-ui (MIT).
+Ideas taken from better-ui (MIT).
 
-## États (communs vitrine et dashboard)
-- Tout élément interactif a survol, focus, désactivé si utile, chargement et erreur.
-- Formulaire : l'erreur s'affiche à côté de son champ, reliée par `aria-describedby`, et la saisie est conservée.
-- À l'envoi avec erreurs, le focus va au premier champ en erreur.
-- Le bouton reste actif jusqu'à l'envoi (pas grisé tant que le formulaire est incomplet) ; pendant l'envoi, il montre la progression et bloque le double envoi.
-- La confirmation n'apparaît qu'après un envoi réel, confirmé par le serveur ; jamais de succès simulé.
-- Un message d'erreur dit le problème et la reprise : « L'envoi a échoué. Vérifiez votre connexion et réessayez. »
+## States (shared by showcase and dashboard)
+- Every interactive element has hover, focus, disabled if useful, loading and error.
+- Forms: the error shows next to its field, linked with `aria-describedby`, and the input is kept.
+- On submitting with errors, focus goes to the first field in error.
+- The button stays active until submission (not greyed out while the form is incomplete); while sending, it shows progress and blocks double submission.
+- The confirmation only appears after a real submission confirmed by the server; never a simulated success.
+- An error message states the problem and the way out: "Sending failed. Check your connection and try again."
 
-## Contenu
-- Textes réels issus du brief. Aucun témoignage, logo client ou chiffre inventé.
-- Aucun texte d'attente à la mise en ligne.
-- Images d'attente (Unsplash, Pexels) seulement si nécessaire, et remplacées avant la mise en ligne.
+## Content
+- Real text from the brief. No invented testimonial, client logo or figure.
+- No placeholder text at launch.
+- Placeholder images (Unsplash, Pexels) only if needed, and replaced before going live.

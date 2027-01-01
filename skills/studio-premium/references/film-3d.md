@@ -1,96 +1,96 @@
-# Film 3D (mode optionnel)
+# 3D film (optional mode)
 
-Un film piloté par le défilement. À proposer seulement quand le sujet le justifie (marque qui veut un effet fort, objet à montrer sous plusieurs angles) et que l'utilisateur accepte une dépense sur son crédit Modal. Sinon, reste sur le mode Créer ou Refaire.
+A film driven by scrolling. Offer it only when the subject justifies it (a brand that wants a strong effect, an object to show from several angles) and the user accepts a spend on their Modal credit. Otherwise, stay in Create or Rebuild mode.
 
-## Conditions de livraison
+## Delivery conditions
 
-| Condition | Comment la tenir | Comment la vérifier |
+| Condition | How to meet it | How to check it |
 |---|---|---|
-| Défilement libre | Le moteur lit la position et ne la retient ni ne la déplace. Un passage dense (un tableau de tarifs, par exemple) obtient plus de hauteur de page. | Molette, clavier et geste tactile répondent à tout moment, dans les deux sens. |
-| Page utilisable sans la vidéo | Titres, explications, images fixes et liens sont écrits dans le HTML, le film s'ajoute par-dessus. | Coupe la vidéo : un visiteur comprend l'offre et peut toujours prendre contact. |
-| Dépense vidéo acceptée par un accord chiffré | La demande d'accord porte la somme, par exemple « lancer les plans pour 18 $ ? ». Un « oui » au plan du film ne couvre aucun débit. | La somme acceptée figure dans la conversation avant le premier appel vidéo. |
+| Free scrolling | The engine reads the position and neither holds nor moves it. A dense passage (a price table, for example) gets more page height. | Wheel, keyboard and touch respond at all times, in both directions. |
+| Page usable without the video | Headings, explanations, still images and links are written in the HTML; the film is added on top. | Turn the video off: a visitor understands the offer and can still get in touch. |
+| Video spend accepted through a priced agreement | The request for agreement carries the amount, for example "run the shots for $18?". A "yes" to the film plan covers no charge. | The accepted amount appears in the conversation before the first video call. |
 
-## Parcours Marque
-Le film part du logo que l'utilisateur fournit, jamais de celui d'un tiers. Demande à `media.mjs edit`, logo passé en `--ref`, une version en volume posée dans un décor qui sert la marque. Compare lettres et proportions à l'original avant d'aller plus loin. Compte un plan par message à faire passer, cinq au maximum.
+## Brand path
+The film starts from the logo the user provides, never a third party's. Ask `media.mjs edit`, with the logo passed as `--ref`, for a volume version placed in a setting that serves the brand. Compare letters and proportions with the original before going further. Count one shot per message to get across, five at most.
 
-## Parcours Produit
-Il faut de vraies photos du produit sous plusieurs angles : on n'invente pas un objet qui existe. Une suite possible : faire apparaître l'objet sur un fond neutre, tourner autour, puis raccorder sur des photos en situation.
+## Product path
+You need real photos of the product from several angles: an object that exists is not invented. A possible sequence: bring the object in on a neutral background, orbit it, then link to in-situation photos.
 
-`media.mjs mesh` (TRELLIS.2) ne convient qu'à une forme sans cotes, jamais à un produit dont la géométrie compte.
+`media.mjs mesh` (TRELLIS.2) only suits a shape without exact dimensions, never a product whose geometry matters.
 
-## Direction artistique
-Elle vient du `DESIGN.md` du projet. S'il ne tranche pas, pars sobre et propose-le à l'utilisateur : palette courte avec un seul accent rare, une famille de caractères, lumière dont la source reste hors champ, aucun effet coloré ajouté pour remplir.
+## Art direction
+It comes from the project's `DESIGN.md`. If that does not settle it, start restrained and propose it to the user: a short palette with a single rare accent, one type family, light whose source stays out of frame, no color effect added as filler.
 
-## Validations et devis
-**Validation 1, à coût nul** : plan de la page, palette, plan du film (plan par plan : image de début, image de fin, mouvement, chapitre, texte) et devis.
+## Approvals and quote
+**Approval 1, at zero cost**: page plan, palette, film plan (shot by shot: start image, end image, motion, chapter, text) and quote.
 
-**Validation 2** : les images clés, puis le devis du film.
+**Approval 2**: the keyframes, then the film quote.
 
-À chaque fois, arrête-toi et demande à l'utilisateur ; si tu es un sous-agent, rends la main à l'agent principal. Le devis vient du manifeste (`media.mjs plan lot.json`). Ordre de grandeur par appel Modal (réservation au timeout ; réel mesuré le 2026-12-31 : `edit` 0,14 à 0,21 $, construction de l'image comprise ; `film` 5 s 2,13 $ et 35 min de rendu) :
+Each time, stop and ask the user; if you are a sub-agent, hand back to the main agent. The quote comes from the manifest (`media.mjs plan batch.json`). Order of magnitude per Modal call (reservation at the timeout; actual measured on 2026-12-31: `edit` $0.14 to $0.21, image build included; `film` 5 s $2.13 and 35 min of rendering):
 
-| Appel | Estimation |
+| Call | Estimate |
 |---|---|
-| `edit`, une image | 0,50 $ |
-| `film`, un plan de 1 à 5 s | 3,60 $ |
+| `edit`, one image | $0.50 |
+| `film`, one shot of 1 to 5 s | $3.60 |
 
-Un film de 5 plans : 18 $ de vidéo, plus 0,50 $ par image clé, reprises comprises. Total : environ 21 $ (6 images clés à 0,50 $ + 5 plans à 3,60 $, timeouts réservés en entier). Annonce le total, les reprises prévues et le crédit restant. Si le crédit ne suffit pas, propose moins de plans.
+A 5-shot film: $18 of video, plus $0.50 per keyframe, retakes included. Total: about $21 (6 keyframes at $0.50 + 5 shots at $3.60, timeouts reserved in full). Announce the total, the planned retakes and the remaining credit. If the credit is not enough, propose fewer shots.
 
-## Contrat du film
-- **Images clés** : une par raccord. La même image sert de fin au plan n et de début au plan n+1.
-- **Raccords en plein mouvement** : la caméra ne s'arrête pas entre deux plans.
-- **Plans** : `media.mjs film` donne du 720p à 16 images par seconde, `durée × 16 + 1` images, et `<sortie>.speedmap.json` (avancement visuel cumulé, une valeur par image).
-- **Montage** : `initFilm` prend une seule vidéo et une seule carte. Assemble les plans avec `ffmpeg` s'il est installé, sans rien installer sans accord :
+## Film contract
+- **Keyframes**: one per transition. The same image is the end of shot n and the start of shot n+1.
+- **Cuts in full motion**: the camera does not stop between two shots.
+- **Shots**: `media.mjs film` produces 720p at 16 frames per second, `duration × 16 + 1` frames, and `<output>.speedmap.json` (cumulative visual progress, one value per frame).
+- **Editing**: `initFilm` takes a single video and a single map. Join the shots with `ffmpeg` if it is installed, installing nothing without agreement:
   ```text
-  ffmpeg -f concat -safe 0 -i plans.txt -an -c:v libx264 -g 4 -pix_fmt yuv420p -movflags +faststart film.mp4
+  ffmpeg -f concat -safe 0 -i shots.txt -an -c:v libx264 -g 4 -pix_fmt yuv420p -movflags +faststart film.mp4
   ```
-  Des images clés rapprochées (`-g 4`) rendent le positionnement fluide.
-- **Carte du film entier** : pour N plans de même durée, la valeur d'une image du plan k (de 0 à N-1) est `(k + u_k[i]) / N` ; `frames` est la somme des images. Les temps des chapitres suivent : un plan dure `durée + 1/16` seconde.
-- **Moteur** : copie `assets/film/scrub-film.js` et `assets/film/film.css` dans le projet, et pars de `assets/film/exemple.html`. `reveal` fait jouer seul le début du premier plan ; si on défile pendant ce temps, il se termine en accéléré, sans saut. Les chapitres s'affichent en légende fixe et un menu les liste.
-- **Mobile** : `srcMobile` en portrait, recadré avec `ffmpeg` (même durée, donc même carte), ou des plans dédiés au prix d'un second devis.
-- **Affiche et images clés statiques** : en WebP ou AVIF, avec un texte alternatif.
-- **Sans film** (mouvement réduit, `Save-Data`, 2G) : aucune requête vidéo.
+  Close keyframes (`-g 4`) make seeking smooth.
+- **Map of the whole film**: for N shots of the same duration, the value of a frame of shot k (0 to N-1) is `(k + u_k[i]) / N`; `frames` is the sum of the frames. Chapter times follow: one shot lasts `duration + 1/16` second.
+- **Engine**: copy `assets/film/scrub-film.js` and `assets/film/film.css` into the project, and start from `assets/film/exemple.html`. `reveal` plays the beginning of the first shot on its own; if someone scrolls meanwhile, it finishes faster, without a jump. Chapters show as a fixed caption and a menu lists them.
+- **Mobile**: `srcMobile` in portrait, cropped with `ffmpeg` (same duration, so same map), or dedicated shots at the cost of a second quote.
+- **Poster and static keyframes**: in WebP or AVIF, with alternative text.
+- **Without the film** (reduced motion, `Save-Data`, 2G): no video request.
 
-## Commandes ffmpeg
-Affiche (première image du film) :
+## ffmpeg commands
+Poster (first frame of the film):
 ```text
-ffmpeg -i film.mp4 -frames:v 1 -c:v libwebp -quality 80 affiche.webp
+ffmpeg -i film.mp4 -frames:v 1 -c:v libwebp -quality 80 poster.webp
 ```
-Image de chapitre, à l'instant `from` du chapitre en secondes (ici 2.5) :
+Chapter image, at the chapter's `from` time in seconds (here 2.5):
 ```text
-ffmpeg -ss 2.5 -i film.mp4 -frames:v 1 -c:v libwebp -quality 80 chapitre-2.webp
+ffmpeg -ss 2.5 -i film.mp4 -frames:v 1 -c:v libwebp -quality 80 chapter-2.webp
 ```
-Film venu d'ailleurs, sans carte : réencode-le à 16 images par seconde, compte ses images, puis écris une carte linéaire `{fps:16, frames:N, u:i/(N-1)}` (remplace `81` par le nombre compté) :
+A film from elsewhere, without a map: re-encode it at 16 frames per second, count its frames, then write a linear map `{fps:16, frames:N, u:i/(N-1)}` (replace `81` with the counted number):
 ```text
 ffmpeg -i source.mp4 -an -vf fps=16 -c:v libx264 -g 4 -pix_fmt yuv420p -movflags +faststart film.mp4
 ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 film.mp4
 node -e "const n=Number(process.argv[1]);require('fs').writeFileSync('film.speedmap.json',JSON.stringify({fps:16,frames:n,u:Array.from({length:n},(_,i)=>i/(n-1))}))" 81
 ```
 
-## Contrôles
-Sers le dossier avec `serve.mjs` (`127.0.0.1` et `::1`, requêtes `Range` pour la vidéo), puis mesure :
+## Checks
+Serve the folder with `serve.mjs` (`127.0.0.1` and `::1`, `Range` requests for video), then measure:
 ```text
-node <skill>/scripts/serve.mjs <dossier> --port 4173
+node <skill>/scripts/serve.mjs <folder> --port 4173
 node <skill>/scripts/film-check.mjs --url http://127.0.0.1:<port>/ --out .audit/film [--dur 20]
 ```
-Lancé depuis la racine du projet (Playwright du projet). Il mesure bureau 1440×900 et mobile 390×844 à DPR 2 : débordement (`scrollWidth`), console, page sans vidéo, mouvement réduit, défilement capturé sans écran noir de plus de 0,5 s. Il écrit `report.json`, `planche.png`, `bureau-masque.png` et `mobile-masque.png`. Chaque erreur console porte son URL ; une 404 sur `/favicon.ico` va dans `warnings`, sans faire échouer le contrôle.
+Run from the project root (the project's Playwright). It measures desktop 1440×900 and mobile 390×844 at DPR 2: overflow (`scrollWidth`), console, page without video, reduced motion, scrolling captured with no black screen longer than 0.5 s. It writes `report.json`, `sheet.png`, `desktop-masked.png` and `mobile-masked.png`. Each console error carries its URL; a 404 on `/favicon.ico` goes into `warnings` without failing the check.
 
-À faire en plus, à la main : regarder la planche, et comparer la dernière image de chaque plan à la première du suivant.
+Also do by hand: look at the contact sheet, and compare the last frame of each shot with the first of the next.
 
-## Pièges et parades
-| Piège | Parade |
+## Pitfalls and countermeasures
+| Pitfall | Countermeasure |
 |---|---|
-| Verrou de défilement | Aucun ; le script lit la position, il ne la retient pas |
-| Légende en `sticky` qui décroche | `position: fixed` |
-| `will-change` permanent | Seulement pendant le mouvement |
-| Serveur local injoignable selon le navigateur | `serve.mjs`, qui écoute sur `127.0.0.1` et `::1` |
-| Ancienne vidéo servie après régénération | URL versionnées (`film.mp4?v=2`) |
-| Message « envoyé » affiché à tort | Confirmation d'un formulaire seulement après une vraie réponse du serveur |
-| Film chargé en entier en mémoire | `<video src>` avec `preload="metadata"` |
-| Marque tierce dans la livraison | Ni logo ni produit d'une marque tierce en public |
+| Scroll lock | None; the script reads the position, it does not hold it |
+| A `sticky` caption that comes loose | `position: fixed` |
+| Permanent `will-change` | Only during motion |
+| Local server unreachable depending on the browser | `serve.mjs`, which listens on `127.0.0.1` and `::1` |
+| Old video served after regeneration | Versioned URLs (`film.mp4?v=2`) |
+| "Sent" message shown wrongly | Confirm a form only after a real server response |
+| Whole film loaded into memory | `<video src>` with `preload="metadata"` |
+| Third-party brand in the deliverable | No third-party logo or product in public |
 
-## Limites des outils ouverts
-- Vidéo en 720p. Le 1080p n'est pas garanti.
-- La cohérence du sujet d'une vue à l'autre (Qwen-Image-Edit) n'est pas garantie : regarde chaque image clé, et prévois des reprises.
-- Le texte et les logos fins se déforment en vidéo : mets le texte en HTML.
-- Les seuils de qualité et les coûts restent à calibrer à l'essai.
-- Le premier lancement construit l'image Modal et télécharge les poids : Modal le facture en plus de l'estimation.
+## Limits of the open tools
+- Video in 720p. 1080p is not guaranteed.
+- Subject consistency from one view to another (Qwen-Image-Edit) is not guaranteed: look at every keyframe and plan retakes.
+- Fine text and logos distort in video: put text in HTML.
+- Quality thresholds and costs still need calibrating by trial.
+- The first run builds the Modal image and downloads the weights: Modal bills that on top of the estimate.

@@ -1,49 +1,49 @@
 studio-premium
 Copyright (c) 2026 lefredoo
-Licence MIT (voir LICENSE).
+MIT License (see LICENSE).
 
-Ce dépôt ne redistribue ni poids de modèles ni code des outils listés ci-dessous.
-Chacun reste soumis à sa propre licence, à revérifier à la source avant usage.
+This repository redistributes neither model weights nor code of the tools listed below.
+Each remains subject to its own license, to be re-checked at the source before use.
 
-Bibliothèques installées par l'utilisateur
-- Remotion : licence Remotion, gratuite jusqu'à 3 personnes ; licence payante au-delà.
+Libraries installed by the user
+- Remotion: Remotion license, free for up to 3 people; paid license beyond that.
   https://www.remotion.dev/docs/license/pricing
-- GSAP : gratuit, usage commercial inclus, sous la licence standard GSAP.
+- GSAP: free, commercial use included, under the GSAP standard license.
   https://gsap.com/community/standard-license/
-- React et React DOM : MIT (dépendances du gabarit Remotion)
-- Playwright : Apache-2.0 (requis par les scripts, non redistribué)
+- React and React DOM: MIT (dependencies of the Remotion template)
+- Playwright: Apache-2.0 (required by the scripts, not redistributed)
 
-Poids de modèles (téléchargés chez le fournisseur à l'exécution)
-- Wan 2.2 : Apache-2.0
-- TRELLIS.2 : MIT
-- Qwen-Image-Edit : Apache-2.0
-- DINOv3 (utilisé par TRELLIS.2) : licence DINOv3, accès à demander
-- FLUX.1 [schnell] : Apache-2.0
-- z-image-turbo : Apache-2.0
+Model weights (downloaded from the provider at run time)
+- Wan 2.2: Apache-2.0
+- TRELLIS.2: MIT
+- Qwen-Image-Edit: Apache-2.0
+- DINOv3 (used by TRELLIS.2): DINOv3 license, access to request
+- FLUX.1 [schnell]: Apache-2.0
+- z-image-turbo: Apache-2.0
 
-Skills tiers, appelés par leur nom seulement (non inclus)
-- design-taste-frontend : MIT
-- impeccable : Apache-2.0
-- scroll-craft : MIT
-- fluid-functionalism : MIT
-- web-perf : Apache-2.0
-- accesslint-audit : MIT
-- improve-animations : MIT
-- better-ui : MIT
-- vercel-react-best-practices : MIT
+Third-party skills, referenced by name only (not included)
+- design-taste-frontend: MIT
+- impeccable: Apache-2.0
+- scroll-craft: MIT
+- fluid-functionalism: MIT
+- web-perf: Apache-2.0
+- accesslint-audit: MIT
+- improve-animations: MIT
+- better-ui: MIT
+- vercel-react-best-practices: MIT
 
-Idées reprises et reformulées (aucun texte ni code copié)
-- skills/studio-premium/references/tells.md : inspiré de unslop, par Damir Sokolovsky (@heydamir), https://heydamir.design/unslop, CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/), liste reformulée et adaptée.
-- design-taste-frontend (MIT, Leonxlnx/taste-skill) : tells de copie, valeurs de
-  motion, budgets de performance, gate à tours bornés.
-- impeccable (Apache-2.0) : défauts visuels à refuser.
-- fluid-functionalism (MIT) : valeurs de motion.
-- better-ui (MIT, jakubkrehel/skills) : détails de surface.
-- web-perf (Apache-2.0, cloudflare/skills) : métriques de performance.
-- vercel-react-best-practices (MIT, vercel-labs/agent-skills) : règles React.
+Ideas taken and reworded (no text or code copied)
+- skills/studio-premium/references/tells.md: inspired by unslop, by Damir Sokolovsky (@heydamir), https://heydamir.design/unslop, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), list reworded and adapted.
+- design-taste-frontend (MIT, Leonxlnx/taste-skill): copy tells, motion
+  values, performance budgets, gate with bounded rounds.
+- impeccable (Apache-2.0): visual defects to refuse.
+- fluid-functionalism (MIT): motion values.
+- better-ui (MIT, jakubkrehel/skills): surface details.
+- web-perf (Apache-2.0, cloudflare/skills): performance metrics.
+- vercel-react-best-practices (MIT, vercel-labs/agent-skills): React rules.
 
-Consignes d'utilisation du serveur MCP Lazyweb
-La section « Outils Lazyweb » de skills/studio-premium/references/inspiration.md
-s'inspire de LazywebHQ/lazyweb-skill (licence MIT).
+Usage instructions of the Lazyweb MCP server
+The "Lazyweb tools" section of skills/studio-premium/references/inspiration.md
+is based on LazywebHQ/lazyweb-skill (MIT license).
 https://github.com/LazywebHQ/lazyweb-skill

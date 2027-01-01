@@ -3,11 +3,11 @@ import { AbsoluteFill, Easing, Html5Audio, Sequence, continueRender, delayRender
 import { ENTREE, SORTIE, calendrier } from './formats.mjs';
 
 const BORNES = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
-const ENTRER = Easing.bezier(0.22, 1, 0.36, 1); // même courbe que --m-ease-enter
+const ENTRER = Easing.bezier(0.22, 1, 0.36, 1); // same curve as --m-ease-enter
 
-// Police locale (public/), attendue avant le rendu. Sans police : celle du système.
+// Local font (public/), awaited before rendering. Without one: the system font.
 const usePolice = chemin => {
-  const [attente] = useState(() => (chemin ? delayRender('police locale') : null));
+  const [attente] = useState(() => (chemin ? delayRender('local font') : null));
   useEffect(() => {
     if (!chemin) return;
     new FontFace('Motion', `url(${staticFile(chemin)})`).load().then(f => {
@@ -39,7 +39,7 @@ export const Motion = data => {
   const famille = usePolice(data.police);
   return (
     <AbsoluteFill style={{ backgroundColor: data.couleurs.fond, fontFamily: famille }}>
-      {/* Objet fil conducteur : il reste à l'image d'une scène à l'autre. */}
+      {/* Thread object: it stays on screen from one scene to the next. */}
       <div style={{ position: 'absolute', left: width * 0.08, bottom: height * 0.08, height: height * 0.012, width: interpolate(frame, [0, durationInFrames - 1], [width * 0.06, width * 0.84], BORNES), backgroundColor: data.couleurs.accent }} />
       {calendrier(data).map(s => (
         <Sequence key={s.from} from={s.from} durationInFrames={s.durationInFrames}>

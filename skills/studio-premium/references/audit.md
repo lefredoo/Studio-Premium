@@ -1,77 +1,77 @@
-# Mode audit
+# Audit mode
 
-**Lecture seule** : aucune modification du site ni du code. Dans `docs/`, le seul fichier écrit est le rapport d'audit. Tout le reste (captures, rapport d'inspiration) va sous `.audit/`.
+**Read-only**: no change to the site or the code. In `docs/`, the only file written is the audit report. Everything else (screenshots, inspiration report) goes under `.audit/`.
 
-## Entrée
-Une URL (locale ou publique) et, si disponible, le dépôt. Sur un site en service, ne soumets aucun formulaire, ne te connecte pas sans compte de test autorisé, ne lance aucun test de charge ni d'intrusion.
+## Input
+A URL (local or public) and, if available, the repository. On a live site, submit no form, do not log in without an authorized test account, run no load or intrusion test.
 
-## Contrôles
-1. **Captures** multi-viewport : skill `audit-design` (il n'accepte que localhost ; pour une URL publique, captures par le navigateur disponible, sinon le noter en « non vérifié »).
-2. **Comparaison** à au moins 5 références précises (`inspiration.md`). Réutilise un rapport d'inspiration du jour s'il existe (`.audit/inspiration/` ou `docs/design/`). Sinon, en mode Audit, le rapport va sous `.audit/` : `inspire.mjs … --out .audit/inspiration/inspiration-AAAA-MM-JJ-<kind>.md`.
-3. **Accessibilité** : skill `accesslint-audit`, en mode rapport.
-4. **Performance** : Lighthouse (skill `web-perf`).
-5. **En-têtes de sécurité** : réponse HTTP de la page.
-6. **SEO** : skill `seo-audit`.
-7. **Dashboard**, s'il y en a un : règles de `dashboard.md`.
-8. **Tells** : section ci-dessous.
-9. Le reste de `checklist-mise-en-ligne.md`.
+## Checks
+1. Multi-viewport **screenshots**: `audit-design` skill (it only accepts localhost; for a public URL, take screenshots with the available browser, otherwise list it as "not verified").
+2. **Comparison** with at least 5 precise references (`inspiration.md`). Reuse an inspiration report from the same day if there is one (`.audit/inspiration/` or `docs/design/`). Otherwise, in Audit mode, the report goes under `.audit/`: `inspire.mjs … --out .audit/inspiration/inspiration-YYYY-MM-DD-<kind>.md`.
+3. **Accessibility**: `accesslint-audit` skill, in report mode.
+4. **Performance**: Lighthouse (`web-perf` skill).
+5. **Security headers**: the page's HTTP response.
+6. **SEO**: `seo-audit` skill.
+7. **Dashboard**, if there is one: rules of `dashboard.md`.
+8. **Tells**: section below.
+9. The rest of `checklist-mise-en-ligne.md`.
 
-Chaque constat a une preuve : capture, mesure ou ligne de code. Ce qui n'a pas pu être contrôlé va dans « Non vérifié ».
+Every finding has evidence: screenshot, measurement or line of code. What could not be checked goes under "Not verified".
 
-## Tells visuels et de copie (obligatoire)
-Passe `tells.md` sur les captures et `copy.md` sur le texte affiché. Chaque signe trouvé devient un constat : où, le signe, la correction. Regroupe les occurrences d'un même signe. Si aucun n'est trouvé, écris-le dans le rapport.
+## Visual and copy tells (mandatory)
+Run `tells.md` on the screenshots and `copy.md` on the displayed text. Each sign found becomes a finding: where, the sign, the fix. Group the occurrences of the same sign. If none is found, say so in the report.
 
-## Repli quand un outil manque
-Annonce la commande avant de la lancer (elle télécharge depuis npm). Versions exactes, tout sous `.audit/`.
+## Fallback when a tool is missing
+Announce the command before running it (it downloads from npm). Exact versions, everything under `.audit/`.
 
-- Lighthouse, si `web-perf` n'est pas utilisable :
+- Lighthouse, if `web-perf` cannot be used:
   ```text
-  npx --yes lighthouse@13.9.1 <url> --output=html --output=json --output-path=.audit/lighthouse/rapport
+  npx --yes lighthouse@13.9.1 <url> --output=html --output=json --output-path=.audit/lighthouse/report
   ```
-- Captures et accessibilité, si Playwright manque ou si `accesslint-audit` n'est pas utilisable :
+- Screenshots and accessibility, if Playwright is missing or `accesslint-audit` cannot be used:
   ```text
-  npm i --prefix .audit/outils --save-exact playwright@1.61.1 @axe-core/playwright@4.13.0 axe-core@4.13.0
-  npx --prefix .audit/outils playwright install chromium
+  npm i --prefix .audit/tools --save-exact playwright@1.61.1 @axe-core/playwright@4.13.0 axe-core@4.13.0
+  npx --prefix .audit/tools playwright install chromium
   ```
-  `inspire.mjs` et `film-check.mjs` les trouvent avec `NODE_PATH` (chemin absolu de `.audit/outils/node_modules`) :
+  `inspire.mjs` and `film-check.mjs` find them through `NODE_PATH` (absolute path of `.audit/tools/node_modules`):
   ```text
-  PowerShell : $env:NODE_PATH = "$PWD\.audit\outils\node_modules"
-  bash       : export NODE_PATH="$PWD/.audit/outils/node_modules"
+  PowerShell : $env:NODE_PATH = "$PWD\.audit\tools\node_modules"
+  bash/zsh   : export NODE_PATH="$PWD/.audit/tools/node_modules"
   ```
 
-## Page à film
-Sur une capture pleine page, un bloc noir à l'emplacement du film est un artefact de capture, pas un constat. Lance `film-check.mjs --url http://127.0.0.1:<port>/ --out .audit/film` (URL locale seulement ; `serve.mjs` sert un dossier statique) et joins `bureau-masque.png` et `mobile-masque.png` au rapport. Sans URL locale possible, note-le dans « Non vérifié ».
+## Film pages
+On a full-page screenshot, a black block where the film sits is a capture artifact, not a finding. Run `film-check.mjs --url http://127.0.0.1:<port>/ --out .audit/film` (local URL only; `serve.mjs` serves a static folder) and attach `desktop-masked.png` and `mobile-masked.png` to the report. If no local URL is possible, list it under "Not verified".
 
-## Rapport : `docs/audits/AAAA-MM-JJ-<site>-studio-premium.md`
+## Report: `docs/audits/YYYY-MM-DD-<site>-studio-premium.md`
 
 ```markdown
-# Audit studio-premium : <site>
-- Date : AAAA-MM-JJ
-- URL : <url> ; dépôt : <chemin ou « non fourni »>
-- Périmètre : <pages, rôles, viewports>
+# studio-premium audit: <site>
+- Date: YYYY-MM-DD
+- URL: <url>; repository: <path or "not provided">
+- Scope: <pages, roles, viewports>
 
-## Synthèse
-| Gravité | Nombre |
+## Summary
+| Severity | Count |
 |---|---:|
-| Critique | 0 |
-| Élevée | 0 |
-| Moyenne | 0 |
-| Faible | 0 |
+| Critical | 0 |
+| High | 0 |
+| Medium | 0 |
+| Low | 0 |
 
-<3 lignes : état général et premières actions>
+<3 lines: overall state and first actions>
 
-## Constats (par gravité)
-### SP-001 — <titre>
-- Gravité : critique | élevée | moyenne | faible
-- Domaine : design | copie | accessibilité | performance | sécurité | SEO | RGPD | dashboard | licences
-- Preuve : <capture, mesure ou fichier:ligne>
-- Impact :
-- Recommandation :
+## Findings (by severity)
+### SP-001 — <title>
+- Severity: critical | high | medium | low
+- Domain: design | copy | accessibility | performance | security | SEO | GDPR | dashboard | licenses
+- Evidence: <screenshot, measurement or file:line>
+- Impact:
+- Recommendation:
 
-## Points positifs
-## Inspirations utilisées
-| Référence | URL | Ce qu'elle fait mieux |
+## Strengths
+## Inspirations used
+| Reference | URL | What it does better |
 |---|---|---|
 
-## Non vérifié
+## Not verified
 ```

@@ -1,36 +1,36 @@
 # Brief
 
-Lis d'abord le projet (`DESIGN.md`, `AGENTS.md`, contenus existants) et ne demande pas ce qui s'y trouve déjà. Prépare les questions avec des options proposées, puis arrête-toi et demande à l'utilisateur ; si tu es un sous-agent, rends la main à l'agent principal.
+First read the project (`DESIGN.md`, `AGENTS.md`, existing content) and do not ask what is already there. Prepare the questions with suggested options, then stop and ask the user; if you are a sub-agent, hand back to the main agent.
 
 ## Questions
-1. **Activité** : que vend ou fait l'organisation, où, depuis quand ?
-2. **Cibles** : qui visite, avec quel besoin, sur quel appareil surtout ?
-3. **But** : une action principale (demande de devis, réservation, achat, inscription, information) et au plus une secondaire.
-4. **Pages** : lesquelles, et laquelle est la plus importante après l'accueil ?
-5. **Contenus disponibles** : textes, photos, logo, témoignages réels, chiffres. Qu'est-ce qui manque ?
-6. **Ton** : trois adjectifs, et ce que le site ne doit pas évoquer.
-7. **Contraintes** : langues, pile imposée, charte existante, échéance, données personnelles, confidentialité des photos.
-8. **Dashboard** (si prévu) : rôles (user, admin), tâches de chaque rôle, données affichées, actions destructrices, volume.
-9. **Références** que l'utilisateur aime ou rejette (URL).
-10. **Médias** : photos seulement, ou images, vidéo de hero et 3D générées ?
+1. **Business**: what does the organization sell or do, where, since when?
+2. **Audience**: who visits, with what need, mostly on which device?
+3. **Goal**: one primary action (quote request, booking, purchase, sign-up, information) and at most one secondary.
+4. **Pages**: which ones, and which matters most after the home page?
+5. **Available content**: text, photos, logo, real testimonials, figures. What is missing?
+6. **Tone**: three adjectives, and what the site must not evoke.
+7. **Constraints**: languages, imposed stack, existing brand guidelines, deadline, personal data, photo confidentiality.
+8. **Dashboard** (if planned): roles (user, admin), tasks of each role, data shown, destructive actions, volume.
+9. **References** the user likes or rejects (URLs).
+10. **Media**: photos only, or generated images, hero video and 3D?
 
-## Gabarit de `docs/design/brief.md`
+## Template for `docs/design/brief.md`
 
 ```markdown
-# Brief : <nom>
-- Date : AAAA-MM-JJ
-- Mode : Créer | Refaire | Dashboard
-- Validé par l'utilisateur : non | oui (date)
+# Brief: <name>
+- Date: YYYY-MM-DD
+- Mode: Create | Rebuild | Dashboard
+- Approved by the user: no | yes (date)
 
-## Activité
-## Cibles
-## But (action principale, action secondaire)
+## Business
+## Audience
+## Goal (primary action, secondary action)
 ## Pages
-## Contenus disponibles et manquants
-## Ton
-## Contraintes
-## Dashboard (rôles, tâches, données)
-## Références aimées et rejetées
-## Médias
-## Hypothèses à confirmer
+## Available and missing content
+## Tone
+## Constraints
+## Dashboard (roles, tasks, data)
+## Liked and rejected references
+## Media
+## Assumptions to confirm
 ```

@@ -1,4 +1,4 @@
-/* film.css : habillage de scrub-film.js. Sans JavaScript, aucune de ces règles de film ne s'applique : le contenu statique s'affiche. */
+/* film.css: styling for scrub-film.js. Without JavaScript, none of these film rules apply: the static content shows. */
 [data-film-static] figure { margin: 0; }
 [data-film-static] img { display: block; width: 100%; height: auto; }
 
@@ -9,7 +9,7 @@
   color: #fff;
 }
 
-/* Contenu statique : masqué à l'écran, gardé pour les lecteurs d'écran et les moteurs. */
+/* Static content: hidden on screen, kept for screen readers and search engines. */
 [data-film="playing"] [data-film-static] {
   position: absolute;
   width: 1px;
@@ -19,7 +19,7 @@
   white-space: nowrap;
 }
 
-/* Un élément du contenu statique qui reçoit le focus n'est jamais invisible : le bloc entier s'affiche par-dessus la scène. */
+/* A static content element that receives focus is never invisible: the whole block shows on top of the stage. */
 [data-film="playing"] [data-film-static]:focus-within {
   position: fixed;
   inset: 0;
@@ -33,7 +33,7 @@
 }
 [data-film="playing"] [data-film-static] a { color: inherit; }
 
-/* Scène épinglée sans « sticky » : en haut de la section, fixe pendant, en bas après. */
+/* Pinned stage without "sticky": at the top of the section before, fixed during, at the bottom after. */
 .film-stage { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; }
 [data-film-state="during"] .film-stage { position: fixed; }
 [data-film-state="after"] .film-stage { inset: auto 0 0; }
@@ -43,7 +43,7 @@
 .film-menu { position: fixed; }
 .film-caption { visibility: hidden; }
 [data-film-state="during"] .film-caption { visibility: visible; }
-/* Le menu reste dans l'ordre de tabulation : hors de la section, il est seulement transparent, et le focus le montre. */
+/* The menu stays in the tab order: outside the section it is only transparent, and focus shows it. */
 .film-menu { z-index: 1; }
 [data-film="playing"]:not([data-film-state="during"]) .film-menu:not(:focus-within) { opacity: 0; pointer-events: none; }
 .film-menu:focus-within { background: rgb(0 0 0 / 80%); color: #fff; }

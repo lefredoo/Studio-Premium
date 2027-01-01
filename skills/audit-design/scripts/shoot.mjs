@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// shoot.mjs — captures d'écran multi-viewports + métriques DOM objectives pour l'audit design.
-// Usage : node shoot.mjs --url http://localhost:3000 [--url http://localhost:3000/pricing] [--out .audit/screens] [--dark] [--wait 800]
-// Prérequis : playwright (npm i -D playwright) et un navigateur (npx playwright install chromium). Lecture seule : ne remplit aucun formulaire.
+// shoot.mjs — multi-viewport screenshots + objective DOM metrics for the design audit.
+// Usage: node shoot.mjs --url http://localhost:3000 [--url http://localhost:3000/pricing] [--out .audit/screens] [--dark] [--wait 800]
+// Requirements: playwright (npm i -D playwright) and a browser (npx playwright install chromium). Read-only: fills in no form.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -13,20 +13,20 @@ for (let i = 0; i < a.length; i++) {
   else if (a[i] === '--dark') dark = true;
   else if (a[i] === '--wait') wait = Number(a[++i]);
 }
-if (!urls.length) { console.error('Usage : node shoot.mjs --url <url> [--url ...] [--out dir] [--dark]'); process.exit(2); }
-for (const u of urls) if (!/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(u)) { console.error(`Refusé : ${u} n'est pas local. L'audit design ne touche que localhost.`); process.exit(2); }
+if (!urls.length) { console.error('Usage: node shoot.mjs --url <url> [--url ...] [--out dir] [--dark]'); process.exit(2); }
+for (const u of urls) if (!/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(u)) { console.error(`Refused: ${u} is not local. The design audit only touches localhost.`); process.exit(2); }
 
 let chromium;
 try {
-  // Résolution depuis le PROJET (cwd), pas depuis l'emplacement du script (installé dans ~/.kiro ou ~/.claude).
+  // Resolved from the PROJECT (cwd), not from the script location (installed in ~/.kiro or ~/.claude).
   const { createRequire } = await import('node:module'); const { pathToFileURL } = await import('node:url');
   const req = createRequire(join(process.cwd(), 'noop.js'));
   const pw = await import(pathToFileURL(req.resolve('playwright')).href);
   chromium = pw.chromium || pw.default?.chromium;
-  if (!chromium) throw new Error('chromium absent');
-} catch { console.error('Playwright introuvable. Installer : npm i -D playwright puis npx playwright install chromium'); process.exit(3); }
+  if (!chromium) throw new Error('chromium missing');
+} catch { console.error('Playwright not found. Install: npm i -D playwright then npx playwright install chromium'); process.exit(3); }
 
-const VIEWS = [['mobile', 375, 812], ['tablette', 768, 1024], ['bureau', 1280, 800]];
+const VIEWS = [['mobile', 375, 812], ['tablet', 768, 1024], ['desktop', 1280, 800]];
 const schemes = dark ? ['light', 'dark'] : ['light'];
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
@@ -42,7 +42,7 @@ for (const url of urls) {
     try { await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); } catch (e) { errors.push('navigation: ' + String(e).slice(0, 120)); }
     await page.waitForTimeout(wait);
     const file = join(out, `${slug}-${vn}-${scheme}.png`);
-    await page.screenshot({ path: file, fullPage: true }).catch(e => errors.push('capture: ' + e.message.slice(0, 100)));
+    await page.screenshot({ path: file, fullPage: true }).catch(e => errors.push('screenshot: ' + e.message.slice(0, 100)));
     const m = await page.evaluate(() => {
       const vw = document.documentElement.clientWidth;
       const els = [...document.querySelectorAll('body *')];
@@ -64,8 +64,8 @@ for (const url of urls) {
 }
 await browser.close();
 writeFileSync(join(out, 'metrics.json'), JSON.stringify(report, null, 2));
-console.log(`Captures : ${report.length} dans ${out}/ ; métriques : ${out}/metrics.json`);
+console.log(`Screenshots: ${report.length} in ${out}/; metrics: ${out}/metrics.json`);
 for (const r of report) {
-  const flags = [r.pageWidthOverflow && 'DÉBORDEMENT HORIZONTAL', r.imagesWithoutAlt && `${r.imagesWithoutAlt} img sans alt`, r.h1 !== 1 && `${r.h1} h1`, r.smallTapTargets && `${r.smallTapTargets} cibles <44px`, r.buttonsWithoutLabel && `${r.buttonsWithoutLabel} bouton(s) sans libellé`, r.consoleErrors?.length && `${r.consoleErrors.length} erreur(s) console`].filter(Boolean);
-  console.log(`- ${r.url} ${r.view}/${r.scheme} : ${flags.join(' ; ') || 'rien à signaler'} ; polices : ${(r.fontFamilies || []).join(', ')}`);
+  const flags = [r.pageWidthOverflow && 'HORIZONTAL OVERFLOW', r.imagesWithoutAlt && `${r.imagesWithoutAlt} img without alt`, r.h1 !== 1 && `${r.h1} h1`, r.smallTapTargets && `${r.smallTapTargets} targets <44px`, r.buttonsWithoutLabel && `${r.buttonsWithoutLabel} button(s) without a label`, r.consoleErrors?.length && `${r.consoleErrors.length} console error(s)`].filter(Boolean);
+  console.log(`- ${r.url} ${r.view}/${r.scheme}: ${flags.join('; ') || 'nothing to report'}; fonts: ${(r.fontFamilies || []).join(', ')}`);
 }

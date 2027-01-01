@@ -1,4 +1,4 @@
-# Versions figées des images Modal (les *_app.py du dossier les installent). CLI locale attendue : modal 1.2.x ou plus récente.
+# Locked versions of the Modal images (the *_app.py files of this folder install them). Expected local CLI: modal 1.2.x or newer.
 torch==2.6.0
 torchvision==0.21.0
 diffusers==0.37.0

@@ -1,10 +1,10 @@
-// Fonctions pures du gabarit : formats, calendrier des scènes et textes à contrôler.
+// Pure functions of the template: formats, scene schedule and texts to check.
 export const FORMATS = {
   '16x9': { width: 1920, height: 1080 },
   '9x16': { width: 1080, height: 1920 },
   '1x1': { width: 1080, height: 1080 },
 };
-export const ENTREE = 0.4; // secondes avant que le texte soit entièrement visible
+export const ENTREE = 0.4; // seconds before the text is fully visible
 export const SORTIE = 0.3;
 
 export function calendrier({ fps, scenes }) {
@@ -19,7 +19,7 @@ export function calendrier({ fps, scenes }) {
 
 export const dureeTotale = data => calendrier(data).reduce((n, s) => n + s.durationInFrames, 0);
 
-// Fenêtre où chaque texte est entièrement visible, au format lu par motion-check.mjs.
+// Window in which each text is fully visible, in the format read by motion-check.mjs.
 export const textes = data => calendrier(data).map(({ texte, from, durationInFrames }) => ({
   texte,
   debut: Math.round((from / data.fps + ENTREE) * 1000) / 1000,

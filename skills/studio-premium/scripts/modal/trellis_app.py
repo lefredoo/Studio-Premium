@@ -1,10 +1,10 @@
-# trellis_app.py : objet 3D (GLB) depuis une image détourée, TRELLIS.2-4B (MIT) sur Modal. Lancé par media.mjs :
-#   modal run trellis_app.py::main --image objet.png --out objet.glb --seed 0
-# Deux dépendances non commerciales de l'amont sont écartées :
-#  - briaai/RMBG-2.0 (détourage, CC BY-NC) : remplacé par un refus, l'image doit déjà avoir un fond transparent ;
-#  - nvdiffrast (cuisson des textures, licence NVIDIA non commerciale) : non installé. Le GLB porte des couleurs par sommet.
-# DINOv3 (licence DINOv3, accès à demander) se télécharge avec le secret Modal « studio-premium-hf » (HF_TOKEN), créé par l'utilisateur sur Modal.
-# Le timeout borne la dépense : timeout, GPU et mémoire doivent rester égaux à ESTIMATES.mesh (media-core.mjs).
+# trellis_app.py: 3D object (GLB) from a cut-out image, TRELLIS.2-4B (MIT) on Modal. Run by media.mjs:
+#   modal run trellis_app.py::main --image object.png --out object.glb --seed 0
+# Two non-commercial upstream dependencies are left out:
+#  - briaai/RMBG-2.0 (background removal, CC BY-NC): replaced by a refusal, the image must already have a transparent background;
+#  - nvdiffrast (texture baking, non-commercial NVIDIA license): not installed. The GLB carries vertex colors.
+# DINOv3 (DINOv3 license, access to request) downloads with the Modal secret "studio-premium-hf" (HF_TOKEN), created by the user on Modal.
+# The timeout bounds the spend: timeout, GPU and memory must stay equal to ESTIMATES.mesh (media-core.mjs).
 from pathlib import Path
 
 import modal
@@ -30,7 +30,7 @@ def download():
     snapshot_download(TRELLIS_REPO, revision=TRELLIS_REVISION, local_dir=TRELLIS_DIR, allow_patterns=["pipeline.json", "ckpts/*.json", "ckpts/*.safetensors"])
     snapshot_download(DECODER_REPO, revision=DECODER_REVISION, local_dir=DECODER_DIR, allow_patterns=["ckpts/ss_dec_conv3d_16l8_fp16.*"])
     snapshot_download(DINO_REPO, revision=DINO_REVISION, local_dir=DINO_DIR, allow_patterns=["*.json", "*.safetensors"])
-    # pipeline.json désigne d'autres dépôts sans révision : on le fait pointer sur les copies locales figées.
+    # pipeline.json names other repositories without a revision: point it at the pinned local copies.
     path = Path(TRELLIS_DIR, "pipeline.json")
     config = json.loads(path.read_text())
     config["args"]["models"]["sparse_structure_decoder"] = f"{DECODER_DIR}/ckpts/ss_dec_conv3d_16l8_fp16"
@@ -39,7 +39,7 @@ def download():
 
 
 LOCK = Path(__file__).with_name("requirements.lock.txt")
-# Dans le conteneur le fichier n'est pas présent : l'image est déjà construite.
+# The file is absent inside the container: the image is already built.
 pins = [l.strip() for l in LOCK.read_text().splitlines() if l.strip() and not l.startswith("#")] if LOCK.exists() else []
 torch_pins = [p for p in pins if p.split("==")[0] in ("torch", "torchvision")]
 late_pins = [p for p in pins if p.startswith("flash-attn==")]
@@ -69,7 +69,7 @@ class _NoBackgroundRemoval:
         pass
 
     def __call__(self, *args, **kwargs):
-        raise RuntimeError("image sans fond transparent : détourage non commercial désactivé")
+        raise RuntimeError("image without a transparent background: non-commercial background removal is disabled")
 
     def to(self, *args, **kwargs):
         return self
@@ -85,7 +85,7 @@ def generate(picture: bytes, seed: int) -> bytes:
     import time
     import types
 
-    # o_voxel importe nvdiffrast au chargement : module vide, rien de non commercial n'est exécuté.
+    # o_voxel imports nvdiffrast on load: empty module, nothing non-commercial is executed.
     stub = types.ModuleType("nvdiffrast")
     stub.torch = types.ModuleType("nvdiffrast.torch")
     sys.modules["nvdiffrast"], sys.modules["nvdiffrast.torch"] = stub, stub.torch
@@ -106,11 +106,11 @@ def generate(picture: bytes, seed: int) -> bytes:
     mesh.simplify(200000)
 
     colors = mesh.query_attrs(mesh.vertices)[:, mesh.layout["base_color"]].clamp(0, 1).cpu().numpy()
-    colors = np.where(colors <= 0.04045, colors / 12.92, ((colors + 0.055) / 1.055) ** 2.4)  # sRGB vers linéaire (COLOR_0 du glTF)
-    vertices = mesh.vertices.cpu().numpy()[:, [0, 2, 1]] * np.array([1, 1, -1])  # Z vers Y en haut
+    colors = np.where(colors <= 0.04045, colors / 12.92, ((colors + 0.055) / 1.055) ** 2.4)  # sRGB to linear (glTF COLOR_0)
+    vertices = mesh.vertices.cpu().numpy()[:, [0, 2, 1]] * np.array([1, 1, -1])  # Z-up to Y-up
     result = trimesh.Trimesh(vertices=vertices, faces=mesh.faces.cpu().numpy(), vertex_colors=(colors * 255).round().astype(np.uint8), process=False)
-    print(f"mesures : chargement {t1 - t0:.0f} s, calcul {time.monotonic() - t1:.0f} s, VRAM {torch.cuda.max_memory_allocated() / 2**30:.2f} Gio alloués, "
-          f"{torch.cuda.max_memory_reserved() / 2**30:.2f} réservés, RAM {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.2f} Gio", flush=True)
+    print(f"metrics: load {t1 - t0:.0f} s, compute {time.monotonic() - t1:.0f} s, VRAM {torch.cuda.max_memory_allocated() / 2**30:.2f} GiB allocated, "
+          f"{torch.cuda.max_memory_reserved() / 2**30:.2f} reserved, RAM {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.2f} GiB", flush=True)
     return result.export(file_type="glb")
 
 

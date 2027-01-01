@@ -1,43 +1,43 @@
-# Tells de copie
+# Copy tells
 
-Ce qui fait lire un texte comme écrit par un modèle. À passer **avant la validation de la home** et **pendant un audit**, sur le texte affiché, micro-textes et messages d'erreur compris.
+What makes a text read as written by a model. Run it **before the home page approval** and **during an audit**, on the displayed text, microcopy and error messages included. The examples are in English; apply the same rules in the site's language.
 
-Chaque interdit a son remplacement : interdire seul pousse vers le tic voisin. La matière vient du brief ; un fait absent se demande, il ne s'invente pas.
+Every ban has its replacement: banning alone pushes toward the neighbouring tic. The material comes from the brief; a missing fact is asked for, never invented.
 
 ## Tics
-| À éviter | À faire |
+| Avoid | Do |
 |---|---|
-| Mots creux (« révolutionnez », « libérez le potentiel », « solution innovante », « sans effort », *seamless*, *unlock*) | Dire ce que fait le produit, pour qui, avec un verbe courant |
-| Formules passe-partout (« dans un monde où », « que vous soyez… ou… », « dites adieu à ») | Commencer par le fait propre à cette organisation |
-| « Ce n'est pas X, c'est Y » et ses variantes (« plutôt que », « sans les ») | Affirmer Y seul |
-| Vertus proclamées (« authentique », « honnête », « vraiment », « avec soin ») | Un détail vérifiable qui le montre |
-| Chiffres et détails inventés (« +38 % », « 10 000 clients », « 6 h 12 ») | Les chiffres du brief, avec leur unité et leur source ; sinon une phrase plus sobre |
-| Témoignages, prénoms et entreprises fictifs | Citations fournies, mot pour mot ; sinon pas de section avis |
-| Participe ou proposition collés à un fait (« …, garantissant ainsi ») | Terminer la phrase ; une seconde si le bénéfice est réel |
-| Question suivie de sa réponse, annonce par deux-points | Donner la réponse directement |
-| Tout par trois | Autant d'éléments qu'il en existe |
-| Phrase de clôture spirituelle à chaque paragraphe | Finir sur une information |
-| Page qui parle d'elle-même (« découvrez ci-dessous ») | Donner le contenu |
-| Tirets longs en série, points d'exclamation, emoji en puces | Point, virgule, parenthèses ; liste simple |
-| Restes de génération (lorem ipsum, `[Nom]`, `**` ou `##` visibles) | Relire la page rendue et les retirer |
+| Hollow words ("revolutionize", "unleash the potential", "innovative solution", "effortless", *seamless*, *unlock*) | Say what the product does, for whom, with an everyday verb |
+| Stock phrases ("in a world where", "whether you're… or…", "say goodbye to") | Start with the fact specific to this organization |
+| "It's not X, it's Y" and its variants ("rather than", "without the") | State Y alone |
+| Proclaimed virtues ("authentic", "honest", "truly", "with care") | A checkable detail that shows it |
+| Invented figures and details ("+38%", "10,000 customers", "6:12 am") | The brief's figures, with their unit and source; otherwise a plainer sentence |
+| Fictional testimonials, first names and companies | Quotes provided, word for word; otherwise no reviews section |
+| A participle or clause glued to a fact ("…, thereby ensuring") | End the sentence; a second one if the benefit is real |
+| A question followed by its answer, a colon announcement | Give the answer directly |
+| Everything in threes | As many items as there are |
+| A witty closing line on every paragraph | End on information |
+| A page talking about itself ("discover below") | Give the content |
+| Chains of long dashes, exclamation marks, emoji bullets | Period, comma, parentheses; plain list |
+| Generation leftovers (lorem ipsum, `[Name]`, visible `**` or `##`) | Re-read the rendered page and remove them |
 
-## Formes de titre
-| À éviter | À faire |
+## Headline patterns
+| Avoid | Do |
 |---|---|
-| Deux fragments (« Douze chambres. Trois façons de dormir. ») | Une phrase simple : « Douze chambres au-dessus du port » |
-| Paire de nombres (« Quatre projets, quatre défis ») | Dire ce que contient la section : « Projets livrés en 2025 » |
-| Slogan valable pour n'importe quelle entreprise | Nommer le métier, le lieu ou l'objet |
-| « La confiance, notre métier » et autres abstractions | Un verbe et la chose : « Réparer un vélo en une journée » |
-| Surtitre qui répète le titre | Le titre seul |
+| Two fragments ("Twelve rooms. Three ways to sleep.") | A plain sentence: "Twelve rooms above the harbour" |
+| A pair of numbers ("Four projects, four challenges") | Say what the section holds: "Projects delivered in 2025" |
+| A slogan that fits any company | Name the trade, the place or the object |
+| "Trust is our business" and other abstractions | A verb and the thing: "Get your bike repaired in a day" |
+| A kicker that repeats the headline | The headline alone |
 
-## Micro-textes
-- Un bouton nomme son action : « Demander un devis », pas « Commencer ».
-- Une erreur dit le problème et la reprise (`vitrine.md`, « États »).
-- La confirmation dit ce qui s'est passé et la suite attendue.
+## Microcopy
+- A button names its action: "Request a quote", not "Get started".
+- An error states the problem and the way out (`vitrine.md`, "States").
+- The confirmation says what happened and what comes next.
 
-## Ne pas surcorriger
-« est », « a », une liste de trois quand il y a trois choses, un argument de vente prouvé et le texte écrit par le client restent tels quels. Après correction, relis : pas de chapelet de fragments ni de nouveau tic.
+## Do not overcorrect
+"is", "has", a list of three when there are three things, a proven selling point and text written by the client stay as they are. After fixing, re-read: no string of fragments and no new tic.
 
 ---
 
-Idées reprises et reformulées de design-taste-frontend (MIT, Leonxlnx/taste-skill).
+Ideas taken from and reworded from design-taste-frontend (MIT, Leonxlnx/taste-skill).

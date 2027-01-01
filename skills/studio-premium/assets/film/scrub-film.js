@@ -1,19 +1,19 @@
-// scrub-film.js : film piloté par le défilement, sans dépendance. La page défile toujours librement : le script lit la position, il ne la retient jamais.
+// scrub-film.js: scroll-driven film, no dependency. The page always scrolls freely: the script reads the position, it never holds it.
 //
 // initFilm(root, { src, srcMobile, poster, speedmap, chapters: [{ from, to, label, text }], reveal: { untilFrame, duration } }) -> { destroy() }
-//   root     : section qui contient le contenu statique ([data-film-static] : titres, textes, images clés), lisible sans JavaScript.
-//   speedmap : objet { fps, frames, u } de media.mjs film, ou son adresse. from et to des chapitres sont en secondes.
-// Sans film (mouvement réduit, économie de données, réseau 2G, pas de source, erreur de lecture) : le contenu statique reste, aucune requête vidéo.
+//   root     : section holding the static content ([data-film-static]: headings, text, keyframes), readable without JavaScript.
+//   speedmap : { fps, frames, u } object from media.mjs film, or its address. Chapter from and to are in seconds.
+// Without the film (reduced motion, data saver, 2G network, no source, playback error): the static content stays, no video request.
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
-// Avancement du défilement (0 à 1) au temps t (secondes) : interpolation de la carte de vitesse.
+// Scroll progress (0 to 1) at time t (seconds): interpolation of the speed map.
 export function scrollAtTime(t, { fps, u }) {
   const at = clamp(t * fps, 0, u.length - 1), i = Math.floor(at), j = Math.min(i + 1, u.length - 1);
   return u[i] + (u[j] - u[i]) * (at - i);
 }
 
-// Temps (secondes) correspondant à l'avancement s : l'inverse de scrollAtTime.
+// Time (seconds) matching progress s: the inverse of scrollAtTime.
 export function timeAtScroll(s, { fps, u }) {
   const v = clamp(s);
   if (v >= u[u.length - 1]) return (u.length - 1) / fps;
@@ -23,12 +23,12 @@ export function timeAtScroll(s, { fps, u }) {
   return (lo + (span > 0 ? clamp((v - u[lo]) / span) : 0)) / fps;
 }
 
-// Chapitre au temps t : [from, to[, et le dernier chapitre comprend sa fin.
+// Chapter at time t: [from, to), and the last chapter includes its end.
 export function chapterAt(t, chapters) {
   return chapters.find((c, i) => t >= c.from && (t < c.to || (i === chapters.length - 1 && t <= c.to))) ?? null;
 }
 
-// Position (0 à 1) de la révélation au temps x (0 à 1) : montée, plateau, freinage.
+// Reveal position (0 to 1) at time x (0 to 1): ramp-up, plateau, braking.
 export function revealPos(x) {
   const up = 0.2, down = 0.35, top = 1 / (1 - up / 2 - down / 2), v = clamp(x);
   if (v < up) return (top * v * v) / (2 * up);
@@ -59,19 +59,19 @@ export function initFilm(root, { src, srcMobile, poster, speedmap, chapters = []
   for (const [name, value] of [['muted', ''], ['playsinline', ''], ['preload', 'metadata'], ['aria-hidden', 'true'], ['tabindex', '-1']]) video.setAttribute(name, value);
   if (poster) video.setAttribute('poster', poster);
   video.setAttribute('src', source);
-  // Le texte des chapitres est déjà dans le contenu statique : la légende n'est pas relue par les lecteurs d'écran.
+  // The chapter text is already in the static content: screen readers do not read the caption again.
   caption.setAttribute('aria-hidden', 'true');
   caption.append(title, body);
-  menu.setAttribute('aria-label', 'Chapitres du film');
+  menu.setAttribute('aria-label', 'Film chapters');
 
   let map = null, start = 0, time = 0, revealAt = 1, frame = 0, last = 0, visible = true, alive = true, shown;
   const revealEnd = () => reveal ? reveal.untilFrame / map.fps : 0;
-  // Avancement de la section (0 à 1), lu dans la page.
+  // Section progress (0 to 1), read from the page.
   const progress = () => {
     const r = root.getBoundingClientRect(), run = r.height - win.innerHeight;
     return run > 0 ? clamp(-r.top / run) : 0;
   };
-  // Le haut de la section montre la fin de la révélation, le bas la fin du film.
+  // The top of the section shows the end of the reveal, the bottom the end of the film.
   const target = () => timeAtScroll(start + progress() * (1 - start), map);
 
   const paint = () => {
@@ -95,13 +95,13 @@ export function initFilm(root, { src, srcMobile, poster, speedmap, chapters = []
   const tick = now => {
     frame = 0;
     if (!alive) return;
-    // Rien à montrer avant les métadonnées : « loadedmetadata » relance la boucle.
+    // Nothing to show before the metadata: "loadedmetadata" restarts the loop.
     if (video.readyState < 1) return stop();
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
     last = now;
     let moving;
     if (revealAt < 1) {
-      // Défiler pendant la révélation la termine cinq fois plus vite, sans saut.
+      // Scrolling during the reveal finishes it five times faster, without a jump.
       revealAt = clamp(revealAt + (dt * (progress() > 0 ? 5 : 1)) / reveal.duration);
       time = revealEnd() * revealPos(revealAt);
       moving = true;
@@ -111,7 +111,7 @@ export function initFilm(root, { src, srcMobile, poster, speedmap, chapters = []
       moving = Math.abs(goal - time) > 0.5 / map.fps;
       if (!moving) time = goal;
     }
-    // Pendant un saut en cours, « seeked » relance la boucle.
+    // While a seek is in progress, "seeked" restarts the loop.
     if (!video.seeking && Math.abs(video.currentTime - time) > 0.5 / map.fps) video.currentTime = time;
     paint();
     if (moving) frame = win.requestAnimationFrame(tick);
@@ -163,7 +163,7 @@ export function initFilm(root, { src, srcMobile, poster, speedmap, chapters = []
       });
       menu.append(button);
     }
-    // Page rouverte au milieu (position restaurée) : pas de révélation.
+    // Page reopened in the middle (restored position): no reveal.
     revealAt = reveal && reveal.duration > 0 && progress() === 0 ? 0 : 1;
     time = revealAt < 1 ? 0 : target();
     wake();

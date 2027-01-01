@@ -1,7 +1,7 @@
-# qwen_edit_app.py : image retouchée ou recomposée depuis 1 à 4 références, Qwen-Image-Edit-2511 (Apache-2.0) sur Modal. Lancé par media.mjs :
+# qwen_edit_app.py: image edited or recomposed from 1 to 4 references, Qwen-Image-Edit-2511 (Apache-2.0) on Modal. Run by media.mjs:
 #   modal run qwen_edit_app.py::main --images '["a.png","b.png"]' --prompt "..." --out out.png --width 1344 --height 768 --seed 0
-# Poids safetensors à une révision figée (57,7 Go, d'où l'A100 de 80 Go), aucun code distant.
-# Le timeout borne la dépense : timeout, GPU et mémoire doivent rester égaux à ESTIMATES.edit (media-core.mjs).
+# Safetensors weights at a pinned revision (57.7 GB, hence the 80 GB A100), no remote code.
+# The timeout bounds the spend: timeout, GPU and memory must stay equal to ESTIMATES.edit (media-core.mjs).
 import json
 from pathlib import Path
 
@@ -18,13 +18,13 @@ def download():
     snapshot_download(REPO, revision=REVISION, local_dir=MODEL_DIR, allow_patterns=["*.json", "*.safetensors", "tokenizer/*", "processor/*"])
 
 
-# Les versions sont celles de requirements.lock.txt.
+# Versions are those of requirements.lock.txt.
 PINNED = (
     "torch", "torchvision", "diffusers", "transformers", "huggingface_hub", "accelerate", "safetensors",
     "sentencepiece", "pillow", "numpy",
 )
 LOCK = Path(__file__).with_name("requirements.lock.txt")
-# Dans le conteneur le fichier n'est pas présent : l'image est déjà construite.
+# The file is absent inside the container: the image is already built.
 pins = [l.strip() for l in LOCK.read_text().splitlines() if l.split("==")[0] in PINNED] if LOCK.exists() else []
 
 image = modal.Image.debian_slim(python_version="3.11").pip_install(*pins).run_function(download, timeout=3600)
@@ -57,8 +57,8 @@ def generate(pictures: list, prompt: str, width: int, height: int, seed: int) ->
     ).images[0]
     out = io.BytesIO()
     result.save(out, format="PNG")
-    print(f"mesures : chargement {t1 - t0:.0f} s, calcul {time.monotonic() - t1:.0f} s, VRAM {torch.cuda.max_memory_allocated() / 2**30:.2f} Gio alloués, "
-          f"{torch.cuda.max_memory_reserved() / 2**30:.2f} réservés, RAM {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.2f} Gio", flush=True)
+    print(f"metrics: load {t1 - t0:.0f} s, compute {time.monotonic() - t1:.0f} s, VRAM {torch.cuda.max_memory_allocated() / 2**30:.2f} GiB allocated, "
+          f"{torch.cuda.max_memory_reserved() / 2**30:.2f} reserved, RAM {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.2f} GiB", flush=True)
     return out.getvalue()
 
 

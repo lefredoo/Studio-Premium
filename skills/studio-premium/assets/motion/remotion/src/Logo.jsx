@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
-// Logo animé : mêmes durées et courbe que assets/motion/logo-anime.svg (0,9 s, puis tenu).
+// Animated logo: same durations and curve as assets/motion/logo-anime.svg (0.9 s, then held).
 export const Logo = data => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();

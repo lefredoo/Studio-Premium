@@ -1,25 +1,25 @@
-# Bibliothèques et ressources UI
+# UI libraries and resources
 
-Statut : **[vérifié]** = confirmé sur la source officielle ; **[à confirmer]** = non revérifié ; **[à tester]** = pas encore essayé.
+Status: **[verified]** = confirmed on the official source; **[to confirm]** = not re-checked; **[to try]** = not tried yet.
 
-| Ressource | Rôle | Usage | Statut |
+| Resource | Role | Use | Status |
 |---|---|---|---|
-| shadcn/ui | Composants de base (code copié dans le projet) | Toujours, base | [vérifié] |
-| Tailwind CSS | Style, tokens | Toujours | [vérifié] |
-| Motion (ex-Framer Motion) | Animations d'interface React | Transitions, layout, gestes | [vérifié] |
-| GSAP (+ ScrollTrigger) | Animations complexes, défilement | Sites scroll-driven (avec `scroll-craft`) | [à confirmer] |
-| 21st.dev | Catalogue de composants à copier | Inspiration / blocs prêts, à adapter aux tokens | [à confirmer] |
-| Magic UI | Composants animés (React/Tailwind) | 1–2 épices | [à confirmer] |
-| React Bits | Effets et composants animés, **React uniquement** | 1–2 épices | [vérifié] |
-| Uiverse | Micro-éléments (boutons, loaders…) | Détail ponctuel | [à confirmer] |
-| design-taste-frontend (Taste Skill) | Direction visuelle, création de DESIGN.md ; Node 22+ et Chrome requis | Début de projet / page | [vérifié] |
-| fluid-functionalism | Interfaces fonctionnelles fluides | Applications | [vérifié] |
-| unslop | Détection/correction du look « IA » | Audit et finition | [vérifié] |
-| impeccable | Qualité et finitions de design (support Kiro non officiel) | Finitions | [vérifié] |
-| better-ui, improve-animations | Détails d'interface, animations | Finitions | [à tester] |
-| scroll-craft | Sites à défilement animé | Sites scroll-driven | [vérifié] |
+| shadcn/ui | Base components (code copied into the project) | Always, base | [verified] |
+| Tailwind CSS | Style, tokens | Always | [verified] |
+| Motion (formerly Framer Motion) | React interface animations | Transitions, layout, gestures | [verified] |
+| GSAP (+ ScrollTrigger) | Complex animations, scrolling | Scroll-driven sites (with `scroll-craft`) | [to confirm] |
+| 21st.dev | Catalog of copyable components | Inspiration / ready blocks, to adapt to the tokens | [to confirm] |
+| Magic UI | Animated components (React/Tailwind) | 1–2 spices | [to confirm] |
+| React Bits | Animated effects and components, **React only** | 1–2 spices | [verified] |
+| Uiverse | Micro-elements (buttons, loaders…) | Occasional detail | [to confirm] |
+| design-taste-frontend (Taste Skill) | Visual direction, DESIGN.md creation; Node 22+ and Chrome required | Start of a project / page | [verified] |
+| fluid-functionalism | Fluid functional interfaces | Applications | [verified] |
+| unslop | Detecting/fixing the "AI" look | Audit and finishing | [verified] |
+| impeccable | Design quality and finishing (unofficial Kiro support) | Finishing | [verified] |
+| better-ui, improve-animations | Interface details, animations | Finishing | [to try] |
+| scroll-craft | Scroll-animated sites | Scroll-driven sites | [verified] |
 
-## Règles d'usage
-- Une bibliothèque d'effets = copier le composant, le rebrancher sur **nos tokens** (couleurs, rayon, durées), supprimer le reste.
-- Vérifier la licence avant de copier un composant d'un catalogue.
-- Peser le coût : chaque effet ajoute du JS ; contrôler le poids de la page après ajout.
+## Rules of use
+- An effects library = copy the component, rewire it to **our tokens** (colors, radius, durations), delete the rest.
+- Check the license before copying a component from a catalog.
+- Weigh the cost: every effect adds JS; check the page weight after adding it.

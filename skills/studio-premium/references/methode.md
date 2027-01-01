@@ -1,69 +1,69 @@
-# Méthode
+# Method
 
-Comment passer d'un brief validé à des pages finies.
+How to go from an approved brief to finished pages.
 
-## Avant la première ligne de code
-Vérifie que tu as sous la main :
-- le brief : ce que fait l'organisation, ses visiteurs, l'action attendue d'eux ;
-- les faits réels à afficher : offre, coordonnées, références, chiffres ;
-- le `DESIGN.md`, qui décide des couleurs, des caractères, des espacements et de la mise en page ;
-- les références retenues et le détail qui rendra ce site reconnaissable.
+## Before the first line of code
+Check that you have at hand:
+- the brief: what the organization does, its visitors, the action expected from them;
+- the real facts to display: offer, contact details, references, figures;
+- the `DESIGN.md`, which decides colors, typefaces, spacing and layout;
+- the chosen references and the detail that will make this site recognizable.
 
-Un fait absent se demande. Ne fabrique ni témoignage, ni client, ni statistique : laisse un repère visible et liste-le à la livraison. Sans indication sur les pages, propose accueil, à propos, services et contact.
+A missing fact is asked for. Fabricate no testimonial, client or statistic: leave a visible marker and list it at delivery. With no indication about pages, propose home, about, services and contact.
 
-## Ordre de construction
-1. L'accueil seul, en commençant par le premier écran : il donne le ton et le niveau de finition du reste.
-2. Captures bureau et mobile, puis accord de l'utilisateur.
-3. Les autres pages, avec les mêmes tokens et les mêmes composants.
+## Build order
+1. The home page alone, starting with the first screen: it sets the tone and the level of finish for the rest.
+2. Desktop and mobile screenshots, then the user's agreement.
+3. The other pages, with the same tokens and the same components.
 
-## Ce qui sépare un site tenu d'un gabarit
-- Une typographie choisie et une hiérarchie qu'on lit d'un coup d'œil.
-- Des blocs dont la forme suit le contenu. L'enchaînement « bandeau, trois cartes, avis, questions » n'est pas un plan par défaut.
-- Des fonds et des compositions qui varient d'une section à la suivante, dans les limites du `DESIGN.md`.
-- Des états soignés : survol, focus, chargement, erreur.
-- Des pages légères, confortables au téléphone.
+## What separates a crafted site from a template
+- A chosen typography and a hierarchy read at a glance.
+- Blocks whose shape follows the content. The "banner, three cards, reviews, questions" sequence is not a default plan.
+- Backgrounds and compositions that vary from one section to the next, within the limits of `DESIGN.md`.
+- Careful states: hover, focus, loading, error.
+- Light pages, comfortable on a phone.
 
 ## Animation
-Chaque mouvement doit avoir un rôle : guider l'œil, confirmer une action, relier deux états. S'il n'en a pas, retire-le. CSS suffit souvent ; GSAP et ScrollTrigger servent aux séquences liées au défilement. Le contenu reste visible et lisible sans animation.
+Every movement must have a role: guide the eye, confirm an action, link two states. If it has none, remove it. CSS is often enough; GSAP and ScrollTrigger serve scroll-linked sequences. Content stays visible and readable without animation.
 
-Les photos provisoires de banques libres sont permises faute de mieux : note chacune et remplace-les avant la mise en ligne.
+Temporary photos from free stock libraries are allowed for lack of better: note each one and replace them before going live.
 
-## Corriger
-- Pars d'une capture et d'un défaut précis, par exemple « à 375 px, le titre de la section Contact sort de son cadre ».
-- Une section à la fois, avec une nouvelle capture après chaque correction.
-- Quand les ajouts décoratifs s'accumulent, reviens au `DESIGN.md` et enlève.
+## Fixing
+- Start from a screenshot and a precise defect, for example "at 375 px, the Contact section heading overflows its frame".
+- One section at a time, with a new screenshot after each fix.
+- When decorative additions pile up, go back to `DESIGN.md` and remove.
 
-## Largeurs à contrôler
-375, 768 et 1280 px sur chaque page : marges, débordements, chevauchements, taille des zones tactiles, défilement horizontal non voulu.
+## Widths to check
+375, 768 and 1280 px on every page: margins, overflow, overlaps, size of touch areas, unwanted horizontal scrolling.
 
-## Gate de fin, à tours bornés
-Avant de déclarer un site ou un dashboard terminé, passe `checklist-mise-en-ligne.md` et consigne le résultat dans `docs/design/gate.md` du projet. Le mode Audit, en lecture seule, n'a pas de gate.
+## Final gate, with bounded rounds
+Before declaring a site or a dashboard finished, go through `checklist-mise-en-ligne.md` and record the result in the project's `docs/design/gate.md`. Audit mode, being read-only, has no gate.
 
-- **Tour** : un passage des contrôles sur une version des pages ou des dérogations qui a changé. **3 tours au plus** ; corrige entre deux tours.
-- **Dérogation** : un écart assumé ou un faux positif, écrit avec le point visé, où il se trouve et un motif d'au moins 12 caractères. **5 au plus** ; au-delà, corrige au lieu de déroger.
-- **Statut** :
-  - `PASS` : chaque point est conforme, sans objet, dérogé, « à faire par l'utilisateur » ou « à mesurer après la mise en ligne » (par exemple l'INP terrain). Ces deux derniers cas sont listés à part, avec leur raison, et ne comptent ni comme écart ni comme dérogation ;
-  - `OPEN` : il reste des écarts ou des points non vérifiés et au moins un tour ;
-  - `FAIL` : des écarts restent après le 3e tour, ou il y a plus de 5 dérogations.
-- Sur `FAIL`, arrête de corriger, liste ce qui reste et demande à l'utilisateur. Ne présente jamais un `OPEN` ou un `FAIL` comme terminé.
+- **Round**: one pass of the checks over a version of the pages or of the waivers that has changed. **At most 3 rounds**; fix between two rounds.
+- **Waiver**: an accepted gap or a false positive, written with the item concerned, where it is and a reason of at least 12 characters. **At most 5**; beyond that, fix instead of waiving.
+- **Status**:
+  - `PASS`: every item is compliant, not applicable, waived, "to be done by the user" or "to be measured after launch" (field INP, for example). These last two cases are listed separately, with their reason, and count neither as a gap nor as a waiver;
+  - `OPEN`: gaps or unverified items remain and at least one round is left;
+  - `FAIL`: gaps remain after the 3rd round, or there are more than 5 waivers.
+- On `FAIL`, stop fixing, list what remains and ask the user. Never present an `OPEN` or a `FAIL` as finished.
 
 ```markdown
 # Gate
-Statut : OPEN ; tour 1 sur 3
-| Tour | Date | Écarts ouverts |
+Status: OPEN; round 1 of 3
+| Round | Date | Open gaps |
 |---|---|---|
-## Dérogations (0 sur 5)
-| Point | Où | Motif |
+## Waivers (0 of 5)
+| Item | Where | Reason |
 |---|---|---|
-## Écarts ouverts et non vérifiés
+## Open and unverified gaps
 ```
 
-Principe repris de design-taste-frontend (MIT).
+Principle taken from design-taste-frontend (MIT).
 
-## Limites
-- Une référence donne un registre. On ne reproduit ni la page ni l'identité d'une marque.
-- Ne promets ni valeur marchande du résultat ni origine humaine.
-- Ne désactive aucune protection de l'outil pour aller plus vite.
-- Hébergement, nom de domaine et mise en production restent à l'utilisateur.
-- Les mentions légales que tu rédiges sont des brouillons à faire relire.
-- Préfère des adresses sans `.html`.
+## Limits
+- A reference gives a register. Reproduce neither the page nor the identity of a brand.
+- Promise neither market value for the result nor human origin.
+- Disable no protection of the tool to go faster.
+- Hosting, domain name and production release stay with the user.
+- The legal notices you write are drafts to be reviewed.
+- Prefer addresses without `.html`.

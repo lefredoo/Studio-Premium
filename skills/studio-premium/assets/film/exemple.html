@@ -1,30 +1,30 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Exemple : film piloté par le défilement</title>
+  <title>Example: scroll-driven film</title>
   <link rel="stylesheet" href="film.css">
   <style>body { margin: 0; font-family: system-ui, sans-serif; background: #0b0b0b; color: #f2f2f2; } main > header, main > footer, [data-film-static] { padding: 2rem; }</style>
 </head>
 <body>
-  <!-- Servir le dossier en HTTP local (module ES). Fichiers à fournir :
+  <!-- Serve the folder over local HTTP (ES module). Files to provide:
        film.mp4
        film-mobile.mp4
        film.speedmap.json
-       affiche.jpg
-       chapitre-1.jpg
-       chapitre-2.jpg
+       poster.jpg
+       chapter-1.jpg
+       chapter-2.jpg
   -->
   <main>
-    <header><h1>Titre de la page</h1><p>La page reste complète si le film est masqué.</p></header>
+    <header><h1>Page heading</h1><p>The page stays complete if the film is hidden.</p></header>
     <section id="film">
       <div data-film-static>
-        <figure><img src="chapitre-1.jpg" alt="Image clé du premier chapitre" width="1280" height="720" loading="lazy"><figcaption><h2>Premier chapitre</h2><p>Texte du premier chapitre.</p></figcaption></figure>
-        <figure><img src="chapitre-2.jpg" alt="Image clé du second chapitre" width="1280" height="720" loading="lazy"><figcaption><h2>Second chapitre</h2><p>Texte du second chapitre.</p></figcaption></figure>
+        <figure><img src="chapter-1.jpg" alt="Keyframe of the first chapter" width="1280" height="720" loading="lazy"><figcaption><h2>First chapter</h2><p>Text of the first chapter.</p></figcaption></figure>
+        <figure><img src="chapter-2.jpg" alt="Keyframe of the second chapter" width="1280" height="720" loading="lazy"><figcaption><h2>Second chapter</h2><p>Text of the second chapter.</p></figcaption></figure>
       </div>
     </section>
-    <footer><p>Suite de la page.</p></footer>
+    <footer><p>Rest of the page.</p></footer>
   </main>
   <script type="module">
     import { initFilm } from './scrub-film.js';
@@ -32,11 +32,11 @@
     initFilm(document.getElementById('film'), {
       src: 'film.mp4',
       srcMobile: 'film-mobile.mp4',
-      poster: 'affiche.jpg',
+      poster: 'poster.jpg',
       speedmap: 'film.speedmap.json',
       chapters: [
-        { from: 0, to: 2.5, label: 'Premier chapitre', text: 'Texte du premier chapitre.' },
-        { from: 2.5, to: 5, label: 'Second chapitre', text: 'Texte du second chapitre.' },
+        { from: 0, to: 2.5, label: 'First chapter', text: 'Text of the first chapter.' },
+        { from: 2.5, to: 5, label: 'Second chapter', text: 'Text of the second chapter.' },
       ],
       reveal: { untilFrame: 24, duration: 2 },
     });

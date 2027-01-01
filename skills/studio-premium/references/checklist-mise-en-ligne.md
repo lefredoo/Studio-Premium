@@ -1,48 +1,48 @@
-# Check-list avant mise en ligne
+# Pre-launch checklist
 
-Note chaque point : fait (avec la preuve), à faire par l'utilisateur, à mesurer après la mise en ligne (par exemple l'INP terrain), ou sans objet (avec la raison). Les points « à faire par l'utilisateur » et « à mesurer après la mise en ligne » sont listés à part, avec leur raison : ils ne comptent ni comme écart ni comme dérogation.
+Mark each item: done (with the evidence), to be done by the user, to be measured after launch (field INP, for example), or not applicable (with the reason). Items "to be done by the user" and "to be measured after launch" are listed separately, with their reason: they count neither as a gap nor as a waiver.
 
-Consigne les tours, les dérogations et le statut `PASS`, `FAIL` ou `OPEN` dans `docs/design/gate.md` (`methode.md`, « Gate de fin » : 3 tours au plus, 5 dérogations au plus, motif d'au moins 12 caractères).
+Record the rounds, the waivers and the `PASS`, `FAIL` or `OPEN` status in `docs/design/gate.md` (`methode.md`, "Final gate": at most 3 rounds, at most 5 waivers, reason of at least 12 characters).
 
-## Sécurité
-- [ ] En-têtes : `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`.
-- [ ] Formulaires en POST vers une fonction serveur du site, avec validation côté serveur, anti-spam et limite de débit.
-- [ ] Aucune clé côté navigateur.
-- [ ] Si le JavaScript échoue, le formulaire ne met aucune donnée dans l'URL.
+## Security
+- [ ] Headers: `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`.
+- [ ] Forms POST to a server function of the site, with server-side validation, anti-spam and rate limiting.
+- [ ] No key in the browser.
+- [ ] If JavaScript fails, the form puts no data in the URL.
 
-## RGPD
-- [ ] Mentions légales et politique de confidentialité, relues par l'utilisateur.
-- [ ] Consentement si un outil de mesure dépose des cookies.
-- [ ] Finalité et durée de conservation des données des formulaires.
+## GDPR
+- [ ] Legal notice and privacy policy, reviewed by the user.
+- [ ] Consent if a measurement tool sets cookies.
+- [ ] Purpose and retention period of form data.
 
 ## SEO
-- [ ] `title`, description, canonical, Open Graph, JSON-LD utile.
-- [ ] `sitemap.xml` et `robots.txt`.
-- [ ] `noindex` en préproduction, retiré en production.
-- [ ] Aucun texte d'attente.
+- [ ] `title`, description, canonical, Open Graph, useful JSON-LD.
+- [ ] `sitemap.xml` and `robots.txt`.
+- [ ] `noindex` in staging, removed in production.
+- [ ] No placeholder text.
 
-## Accessibilité (WCAG 2.2 AA, skill `accesslint-audit`)
-- [ ] Contraste, navigation au clavier, focus visible.
-- [ ] Lien d'évitement, un seul H1, textes alternatifs.
-- [ ] Mouvement réduit respecté.
-- [ ] `:focus-visible` sur chaque élément interactif, jamais de `outline: none` sans remplacement (WCAG 2.4.7).
-- [ ] Messages d'état (envoi, résultats, erreurs) annoncés sans déplacer le focus : `role="status"` ou `aria-live` (WCAG 4.1.3).
-- [ ] Chiffres comparés ou qui changent en `font-variant-numeric: tabular-nums` ; titres en `text-wrap: balance`.
-- [ ] Formulaires : `vitrine.md`, « États ».
+## Accessibility (WCAG 2.2 AA, `accesslint-audit` skill)
+- [ ] Contrast, keyboard navigation, visible focus.
+- [ ] Skip link, a single H1, alternative text.
+- [ ] Reduced motion respected.
+- [ ] `:focus-visible` on every interactive element, never `outline: none` without a replacement (WCAG 2.4.7).
+- [ ] Status messages (sending, results, errors) announced without moving focus: `role="status"` or `aria-live` (WCAG 4.1.3).
+- [ ] Compared or changing figures in `font-variant-numeric: tabular-nums`; headings in `text-wrap: balance`.
+- [ ] Forms: `vitrine.md`, "States".
 
 ## Performance
-- [ ] Lighthouse (skill `web-perf`), mobile et bureau.
-- [ ] LCP ≤ 2,5 s ; INP ≤ 200 ms ; CLS ≤ 0,1.
-- [ ] Budgets de poids, polices, requêtes, FCP, TBT et TTFB de `vitrine.md`.
-- [ ] Images AVIF ou WebP ; vidéo avec `preload="metadata"`, affiche et source mobile.
+- [ ] Lighthouse (`web-perf` skill), mobile and desktop.
+- [ ] LCP ≤ 2.5 s; INP ≤ 200 ms; CLS ≤ 0.1.
+- [ ] Weight, font, request, FCP, TBT and TTFB budgets of `vitrine.md`.
+- [ ] AVIF or WebP images; video with `preload="metadata"`, poster and mobile source.
 
-## Licences
-- [ ] Polices (OFL ou licence achetée).
-- [ ] Images, vidéos, modèles et sorties d'IA (`docs/design/medias.md`).
-- [ ] Bibliothèques, dont la licence GSAP du moment.
-- [ ] Images d'attente remplacées.
+## Licenses
+- [ ] Fonts (OFL or purchased license).
+- [ ] Images, videos, models and AI outputs (`docs/design/medias.md`).
+- [ ] Libraries, including the current GSAP license.
+- [ ] Placeholder images replaced.
 
-## Finitions
-- [ ] Tells visuels (`tells.md`) et de copie (`copy.md`) passés ; chaque exception a sa raison.
-- [ ] Liens valides, page 404, URL sans `.html`.
-- [ ] 375, 768 et 1280 px vérifiés page par page.
+## Finishing
+- [ ] Visual tells (`tells.md`) and copy tells (`copy.md`) checked; every exception has its reason.
+- [ ] Valid links, 404 page, URLs without `.html`.
+- [ ] 375, 768 and 1280 px checked page by page.

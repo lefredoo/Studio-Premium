@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// serve.mjs : serveur statique local pour vérifier une page (film compris). Aucune dépendance, rien n'est écrit.
-//   node serve.mjs [dossier] [--port 4173]
-// Écoute sur 127.0.0.1 et ::1 seulement ; requêtes Range (206, 416) ; pas de listing de dossier.
-// Refusés : « .. », fichiers et dossiers cachés, liens qui sortent du dossier, en-tête Host non local.
+// serve.mjs: local static server to check a page (film included). No dependency, nothing is written.
+//   node serve.mjs [folder] [--port 4173]
+// Listens on 127.0.0.1 and ::1 only; Range requests (206, 416); no directory listing.
+// Refused: "..", hidden files and folders, links leading out of the folder, non-local Host header.
 import { createServer } from 'node:http';
 import { createReadStream, realpathSync, statSync } from 'node:fs';
 import { realpath, stat } from 'node:fs/promises';
@@ -10,7 +10,7 @@ import { extname, join, relative, resolve, sep, isAbsolute } from 'node:path';
 import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
-const USAGE = 'usage : serve.mjs [dossier] [--port 4173]';
+const USAGE = 'usage: serve.mjs [folder] [--port 4173]';
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -21,7 +21,7 @@ const MIME = {
 };
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 
-// Plage « bytes=a-b », « a- » ou « -n ». null : en-tête ignoré (réponse complète) ; false : hors du fichier (416).
+// Range "bytes=a-b", "a-" or "-n". null: header ignored (full response); false: outside the file (416).
 export function parseRange(header, size) {
   const m = /^bytes=(\d*)-(\d*)$/.exec(header ?? '');
   if (!m || (!m[1] && !m[2])) return null;
@@ -37,16 +37,16 @@ const send = (res, status, headers = {}) => { res.writeHead(status, { 'Content-T
 async function handle(root, req, res) {
   if (!LOCAL_HOST.test(req.headers.host ?? '')) return send(res, 403);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { Allow: 'GET, HEAD' });
-  // Le chemin brut est contrôlé avant toute normalisation, qui effacerait les « .. ».
+  // The raw path is checked before any normalization, which would erase "..".
   const raw = req.url.split(/[?#]/)[0];
   let path;
   try { path = decodeURIComponent(raw); } catch { return send(res, 400); }
   if (!path.startsWith('/') || path.includes('\0')) return send(res, 400);
   const parts = path.split(/[/\\]/).filter(Boolean);
   if (parts.includes('..')) return send(res, 403);
-  // « : » désigne un flux ou un lecteur sous Windows.
+  // ":" denotes a stream or a drive on Windows.
   if (hidden(parts) || parts.some(p => p.includes(':'))) return send(res, 404);
-  // Fichier réel, liens résolus : il doit rester dans le dossier servi et hors des dossiers cachés.
+  // Real file, links resolved: it must stay inside the served folder and outside hidden folders.
   const inside = async candidate => {
     const real = await realpath(candidate);
     const rel = relative(root, real);
@@ -56,7 +56,7 @@ async function handle(root, req, res) {
   if (!file) return send(res, 404);
   let info = await stat(file);
   if (info.isDirectory()) {
-    // Sans la barre finale, les liens relatifs de la page seraient faux. La cible est reconstruite : jamais « //hôte ».
+    // Without the trailing slash, the page's relative links would be wrong. The target is rebuilt: never "//host".
     if (!raw.endsWith('/')) return send(res, 301, { Location: `/${parts.map(encodeURIComponent).join('/')}/` });
     file = await inside(join(file, 'index.html'));
     if (!file) return send(res, 404);
@@ -70,7 +70,7 @@ async function handle(root, req, res) {
   headers['Content-Length'] = range ? range.end - range.start + 1 : info.size;
   res.writeHead(range ? 206 : 200, headers);
   if (req.method === 'HEAD') return res.end();
-  // Le navigateur coupe souvent une requête vidéo : pipeline ferme le fichier sans faire tomber le serveur.
+  // Browsers often abort a video request: pipeline closes the file without bringing the server down.
   pipeline(createReadStream(file, range ?? {}), res, () => {});
 }
 
@@ -88,9 +88,9 @@ export async function serve(dir = '.', port = 0) {
   const warnings = [];
   try { servers.push(await listen(handler, actual, '::1')); }
   catch (e) {
-    // Machine sans IPv6 : on continue en IPv4. Un port déjà pris sur ::1 reste une erreur.
+    // Machine without IPv6: carry on with IPv4. A port already taken on ::1 is still an error.
     if (e.code !== 'EADDRNOTAVAIL' && e.code !== 'EAFNOSUPPORT') { servers[0].close(); throw e; }
-    warnings.push('::1 indisponible sur cette machine : écoute sur 127.0.0.1 seulement');
+    warnings.push('::1 unavailable on this machine: listening on 127.0.0.1 only');
   }
   const close = () => Promise.all(servers.map(s => new Promise(done => { s.close(done); s.closeAllConnections(); })));
   return { port: actual, root, warnings, close };
@@ -101,20 +101,20 @@ export async function main(argv = process.argv.slice(2)) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--port') port = Number(argv[++i]);
     else if (!argv[i].startsWith('-') && dir === undefined) dir = argv[i];
-    else { console.error(`argument inconnu : ${argv[i]}\n${USAGE}`); return 2; }
+    else { console.error(`unknown argument: ${argv[i]}\n${USAGE}`); return 2; }
   }
-  if (!Number.isInteger(port) || port < 0 || port > 65535) { console.error(`--port : de 0 à 65535\n${USAGE}`); return 2; }
-  try { if (!statSync(dir ?? '.').isDirectory()) throw new Error(); } catch { console.error(`dossier introuvable : ${dir}\n${USAGE}`); return 2; }
+  if (!Number.isInteger(port) || port < 0 || port > 65535) { console.error(`--port: from 0 to 65535\n${USAGE}`); return 2; }
+  try { if (!statSync(dir ?? '.').isDirectory()) throw new Error(); } catch { console.error(`folder not found: ${dir}\n${USAGE}`); return 2; }
   const server = await serve(dir ?? '.', port);
   for (const w of server.warnings) console.error(w);
-  console.log(`${server.root} servi sur http://127.0.0.1:${server.port}/ (Ctrl+C pour arrêter)`);
+  console.log(`serving ${server.root} on http://127.0.0.1:${server.port}/ (Ctrl+C to stop)`);
   return 0;
 }
 
-// Chemins réels des deux côtés : le script peut être lancé à travers une jonction ou un lien.
+// Real paths on both sides: the script may be run through a junction or a link.
 const isMain = () => {
   try { return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; }
 };
 if (isMain()) {
-  main().then(code => { process.exitCode = code; }, e => { console.error(`serve : ${String(e.message ?? e).split('\n')[0]}`); process.exitCode = 1; });
+  main().then(code => { process.exitCode = code; }, e => { console.error(`serve: ${String(e.message ?? e).split('\n')[0]}`); process.exitCode = 1; });
 }

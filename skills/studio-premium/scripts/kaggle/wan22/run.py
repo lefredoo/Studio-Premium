@@ -1,5 +1,5 @@
-# run.py : vidéo image-vers-vidéo Wan 2.2 TI2V-5B (Apache-2.0) sur un T4 Kaggle. Gabarit : media.mjs remplace les deux marqueurs base64.
-# Dépôt au format diffusers : le dépôt d'origine contient des poids .pth, ici seuls des safetensors sont chargés. Aucun code distant n'est exécuté.
+# run.py: Wan 2.2 TI2V-5B (Apache-2.0) image-to-video on a Kaggle T4. Template: media.mjs replaces the two base64 markers.
+# Diffusers-format repository: the original repository holds .pth weights, here only safetensors are loaded. No remote code is executed.
 import base64
 import gc
 import glob
@@ -30,29 +30,29 @@ local = snapshot_download(REPO, revision=REVISION, allow_patterns=["*.json", "*.
 vae = AutoencoderKLWan.from_pretrained(local, subfolder="vae", torch_dtype=torch.float32, use_safetensors=True)
 pipe = WanImageToVideoPipeline.from_pretrained(local, vae=vae, torch_dtype=torch.float16, use_safetensors=True)
 pipe.enable_model_cpu_offload()
-# Pas de VAE en tuiles : avec diffusers 0.35.1, tiled_encode saute le découpage 2x2 du VAE 2.2 (erreur « 12 channels », essai réel).
+# No tiled VAE: with diffusers 0.35.1, tiled_encode skips the 2x2 patching of the 2.2 VAE ("12 channels" error, real test).
 
 image = Image.open(glob.glob("/kaggle/input/**/input.png", recursive=True)[0]).convert("RGB")
-# 480p : surface d'environ 832x480, au ratio de l'image de départ, dimensions multiples de 32.
+# 480p: area of about 832x480, at the start image's ratio, dimensions multiple of 32.
 ratio = image.height / image.width
 height = round((480 * 832 * ratio) ** 0.5 / 32) * 32
 width = round((480 * 832 / ratio) ** 0.5 / 32) * 32
 image = image.resize((width, height), Image.LANCZOS)
 
-# Le prompt est encodé d'abord, puis l'encodeur de texte (environ 11 Gio) quitte le GPU : la chaîne d'offload de diffusers
-# le laisserait en place pendant que le VAE encode l'image (mémoire insuffisante sur T4, essai réel).
-with torch.no_grad():  # sans lui, l'encodage hors pipeline garde le graphe et sature le T4
+# The prompt is encoded first, then the text encoder (about 11 GiB) leaves the GPU: diffusers' offload chain
+# would keep it there while the VAE encodes the image (out of memory on a T4, real test).
+with torch.no_grad():  # without it, encoding outside the pipeline keeps the graph and saturates the T4
     prompt_embeds, negative_prompt_embeds = pipe.encode_prompt(prompt=PARAMS["prompt"], negative_prompt="", device=torch.device("cuda"))
-# L'encodeur de texte (11 Gio) ne sert plus. Il est retiré avant de reposer les crochets d'offload, sinon ceux-ci le gardent en RAM
-# et le noyau est tué faute de mémoire au décodage (essai réel).
+# The text encoder (11 GiB) is no longer needed. It is removed before re-setting the offload hooks, otherwise they keep it in RAM
+# and the kernel is killed for lack of memory at decoding (real test).
 pipe.text_encoder = None
 pipe.maybe_free_model_hooks()
 gc.collect()
 torch.cuda.empty_cache()
 print("SPM_RAM " + " ".join(l for l in open("/proc/meminfo").read().splitlines() if l.startswith(("MemTotal", "MemAvailable"))), flush=True)
 
-# La chaîne d'offload ne sort pas le VAE (environ 3 Gio en float32) après l'encodage de l'image : sans ce crochet, le débruitage
-# sature le T4 (essai réel). Le décodage le ramène sur le GPU.
+# The offload chain does not move the VAE out (about 3 GiB in float32) after encoding the image: without this hook, denoising
+# saturates the T4 (real test). Decoding brings it back onto the GPU.
 def free_vae(module, args):
     if pipe.vae.device.type == "cuda":
         pipe.vae.to("cpu")
@@ -73,6 +73,6 @@ frames = pipe(
     generator=torch.Generator("cpu").manual_seed(PARAMS["seed"]),
 ).frames[0]
 export_to_video(frames, "/kaggle/working/out.mp4", fps=FPS)
-# Mesure lue dans le journal du noyau : mémoire GPU maximale, taille réelle et durée depuis le début du script.
+# Measurement read from the kernel log: peak GPU memory, actual size and time since the script started.
 print(f"SPM_METRICS vram_alloc_gio={torch.cuda.max_memory_allocated() / 2**30:.2f} vram_reserved_gio={torch.cuda.max_memory_reserved() / 2**30:.2f} "
-      f"taille={width}x{height} secondes={time.time() - START:.0f} ram_max_gio={resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.2f}", flush=True)
+      f"size={width}x{height} seconds={time.time() - START:.0f} ram_max_gio={resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.2f}", flush=True)

@@ -1,13 +1,13 @@
 [
-  { "id": "lazyweb", "name": "Lazyweb (MCP)", "url": "https://www.lazyweb.com/mcp", "kinds": ["vitrine", "dashboard"], "access": "mcp", "note": "MCP à jeton (LAZYWEB_MCP_TOKEN), facultatif. 5 à 10 références ciblées." },
-  { "id": "kombai", "name": "Kombai", "url": "https://kombai.com/gallery/", "urlByKind": { "dashboard": "https://kombai.com/gallery/web/dashboard/" }, "kinds": ["vitrine", "dashboard"], "access": "public", "note": "Galerie publique ; catégorie dashboard à part." },
-  { "id": "land-book", "name": "Land-book", "url": "https://land-book.com", "kinds": ["vitrine"], "access": "manual", "note": "Landing pages et sites vitrines ; consultation à la main." },
-  { "id": "godly", "name": "Godly", "url": "https://godly.design", "kinds": ["vitrine"], "access": "public", "note": "Sites à forte direction artistique. CGU introuvables (/terms en 404)." },
-  { "id": "awwwards", "name": "Awwwards", "url": "https://www.awwwards.com", "kinds": ["vitrine"], "access": "public", "note": "Sites primés ; ne pas reprendre les effets gadget." },
-  { "id": "saasframe", "name": "SaaSFrame", "url": "https://www.saasframe.io", "kinds": ["dashboard"], "access": "mcp", "note": "15 appels MCP gratuits, une seule fois." },
-  { "id": "shadcn-blocks", "name": "shadcn blocks", "url": "https://ui.shadcn.com/blocks/dashboard", "kinds": ["dashboard"], "access": "public", "note": "Blocs de composants réutilisables." },
-  { "id": "dribbble", "name": "Dribbble", "url": "https://dribbble.com", "searchUrl": "https://dribbble.com/search/{topic}", "kinds": ["vitrine", "dashboard"], "access": "public", "note": "Maquettes, pas des sites en service : vérifier la faisabilité." },
-  { "id": "behance", "name": "Behance", "url": "https://www.behance.net", "searchUrl": "https://www.behance.net/search/projects?search={topic}", "kinds": ["vitrine", "dashboard"], "access": "public", "note": "Études de cas et identités." },
-  { "id": "refero-styles", "name": "Refero Styles", "url": "https://refero.design/styles", "kinds": ["vitrine", "dashboard"], "access": "manual", "note": "Copier une fiche DESIGN.md à la main ; scraping interdit." },
-  { "id": "mobbin", "name": "Mobbin", "url": "https://mobbin.com", "kinds": ["vitrine", "dashboard"], "access": "manual", "blocked": true, "note": "Exclu : les CGU interdisent le scraping et les dérivés générés par IA." }
+  { "id": "lazyweb", "name": "Lazyweb (MCP)", "url": "https://www.lazyweb.com/mcp", "kinds": ["vitrine", "dashboard"], "access": "mcp", "note": "MCP with token (LAZYWEB_MCP_TOKEN), optional. 5 to 10 targeted references." },
+  { "id": "kombai", "name": "Kombai", "url": "https://kombai.com/gallery/", "urlByKind": { "dashboard": "https://kombai.com/gallery/web/dashboard/" }, "kinds": ["vitrine", "dashboard"], "access": "public", "note": "Public gallery; separate dashboard category." },
+  { "id": "land-book", "name": "Land-book", "url": "https://land-book.com", "kinds": ["vitrine"], "access": "manual", "note": "Landing pages and showcase sites; consult by hand." },
+  { "id": "godly", "name": "Godly", "url": "https://godly.design", "kinds": ["vitrine"], "access": "public", "note": "Sites with strong art direction. Terms of use not found (/terms returns 404)." },
+  { "id": "awwwards", "name": "Awwwards", "url": "https://www.awwwards.com", "kinds": ["vitrine"], "access": "public", "note": "Award-winning sites; do not copy gimmick effects." },
+  { "id": "saasframe", "name": "SaaSFrame", "url": "https://www.saasframe.io", "kinds": ["dashboard"], "access": "mcp", "note": "15 free MCP calls, one time only." },
+  { "id": "shadcn-blocks", "name": "shadcn blocks", "url": "https://ui.shadcn.com/blocks/dashboard", "kinds": ["dashboard"], "access": "public", "note": "Reusable component blocks." },
+  { "id": "dribbble", "name": "Dribbble", "url": "https://dribbble.com", "searchUrl": "https://dribbble.com/search/{topic}", "kinds": ["vitrine", "dashboard"], "access": "public", "note": "Mock-ups, not live sites: check feasibility." },
+  { "id": "behance", "name": "Behance", "url": "https://www.behance.net", "searchUrl": "https://www.behance.net/search/projects?search={topic}", "kinds": ["vitrine", "dashboard"], "access": "public", "note": "Case studies and identities." },
+  { "id": "refero-styles", "name": "Refero Styles", "url": "https://refero.design/styles", "kinds": ["vitrine", "dashboard"], "access": "manual", "note": "Copy a DESIGN.md sheet by hand; scraping forbidden." },
+  { "id": "mobbin", "name": "Mobbin", "url": "https://mobbin.com", "kinds": ["vitrine", "dashboard"], "access": "manual", "blocked": true, "note": "Excluded: the terms of use forbid scraping and AI-generated derivatives." }
 ]

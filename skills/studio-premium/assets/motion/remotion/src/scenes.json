@@ -5,8 +5,8 @@
   "logo": "logo.svg",
   "son": null,
   "scenes": [
-    { "texte": "Un geste.", "duree": 2.5 },
-    { "texte": "C'est commandé.", "duree": 2.5 },
-    { "texte": "Vous arrivez.", "duree": 2.5 }
+    { "texte": "One tap.", "duree": 2.5 },
+    { "texte": "It's ordered.", "duree": 2.5 },
+    { "texte": "Come on in.", "duree": 2.5 }
   ]
 }
