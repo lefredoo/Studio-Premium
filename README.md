@@ -1,98 +1,137 @@
-# studio-premium
+# Studio-Premium
 
-Des skills pour agents de code (Kiro, Claude Code) qui conçoivent, refont et auditent des sites soignés, avec inspiration obligatoire, `DESIGN.md`, accueil validé avant le reste et contrôles mesurés.
+Agent skills for Kiro and Claude Code that design, rebuild and audit polished websites: mandatory references, a project `DESIGN.md`, the home page approved before anything else, measured checks, and optional open-model media generation (images, video, 3D) and motion design. Nothing is sent to a generation provider without `--yes`. MIT licensed.
 
-**English summary.** Agent skills for Kiro and Claude Code to design, rebuild and audit polished websites: mandatory references, a project `DESIGN.md`, the home page approved before anything else, measured checks, and optional open-model media generation (images, video, 3D) and motion design. Nothing is sent to a generation provider without `--yes`. The skills and their messages are written in French. MIT licensed.
+## Contents
 
-## Contenu
-
-| Skill | Rôle |
+| Skill | Role |
 |---|---|
-| `studio-premium` | Pilote le travail : brief, inspiration, style, pages, médias, contrôles |
-| `ui-stack` | Choisit la pile UI et le skill de direction |
-| `audit-design` | Captures multi-écrans et métriques d'une interface locale, en lecture seule |
+| `studio-premium` | Drives the work: brief, inspiration, style, pages, media, checks |
+| `ui-stack` | Picks the UI stack and the direction skill |
+| `audit-design` | Multi-viewport screenshots and metrics of a local interface, read-only |
 
-### Modes de `studio-premium`
+### `studio-premium` modes
 
-- **Créer** : nouveau site vitrine.
-- **Refaire** : site existant repensé.
-- **Dashboard** : espace utilisateur ou admin.
-- **Audit** : lecture seule et rapport.
-- **Film 3D** : film piloté par le défilement (dépense Modal soumise à accord).
-- **Motion** : vidéo, logo animé, mouvement des pages.
+- **Create**: new showcase site.
+- **Rebuild**: an existing site, redesigned.
+- **Dashboard**: user or admin area.
+- **Audit**: read-only, with a report.
+- **3D film**: scroll-driven film (Modal spend requires your agreement).
+- **Motion**: video, animated logo, page motion.
 
 ## Installation
 
-Clone le dépôt, puis copie les trois dossiers de `skills/` dans le dossier des skills de ton outil. La copie remplace les fichiers du même nom.
-
-Kiro (`~/.kiro/skills`) :
+Works on Windows, Linux and macOS. You need Git and Node.js 22 or newer.
 
 ```bash
-mkdir -p ~/.kiro/skills && cp -R skills/* ~/.kiro/skills/
+git clone https://github.com/lefredoo/studio-premium.git
+cd studio-premium
+node scripts/install.mjs
 ```
 
-Claude Code (`~/.claude/skills`) :
+The installer copies the skills into `~/.kiro/skills` and `~/.claude/skills` (`~` is your home folder). A skill that is already there is first moved to `skills-backup/<timestamp>/`, next to the `skills` folder.
+
+| Option | Effect |
+|---|---|
+| `--target kiro\|claude\|both` | Which tool to install for (default: `both`) |
+| `--dest <dir>` | Install into this folder instead (not with `--target`) |
+| `--skill <name>` | Only this skill; repeatable |
+| `--dry-run` | Show what would be written, write nothing |
+
+Then ask your agent for a "premium site", a redesign, an audit or a motion design.
+
+## Prerequisites
+
+Only Node.js 22 or newer is required. Everything else is optional and serves some features only.
+
+### Node.js and ffmpeg
+
+`ffmpeg` and `ffprobe` are used to check videos and to edit the film.
+
+| OS | Node.js | ffmpeg |
+|---|---|---|
+| Windows | `winget install OpenJS.NodeJS.LTS` | `winget install Gyan.FFmpeg` |
+| macOS | `brew install node` | `brew install ffmpeg` |
+| Linux (Debian, Ubuntu) | [nodejs.org](https://nodejs.org/en/download) or a version manager (distribution packages may be older than 22) | `sudo apt install ffmpeg` |
+
+Open a new terminal after installing, then check with `node -v` and `ffmpeg -version`.
+
+### Playwright (screenshots, audit, film check)
+
+Install it in the project you work on, not globally:
 
 ```bash
-mkdir -p ~/.claude/skills && cp -R skills/* ~/.claude/skills/
+npm i -D playwright
+npx playwright install chromium
 ```
 
-Sous PowerShell, remplace `.kiro` par `.claude` selon l'outil :
+On Linux, `npx playwright install --with-deps chromium` also installs the system libraries.
+
+### Kaggle and Modal CLIs (video, 3D, image editing)
+
+Install them in a Python virtual environment.
+
+Windows (PowerShell):
 
 ```powershell
-New-Item -ItemType Directory -Force "$HOME\.kiro\skills" | Out-Null
-Copy-Item -Recurse -Force skills\* "$HOME\.kiro\skills\"
+py -m venv "$HOME\.venvs\studio-premium"
+& "$HOME\.venvs\studio-premium\Scripts\Activate.ps1"
+pip install kaggle modal
 ```
 
-Demande ensuite un « site premium », une refonte, un audit ou un motion design.
+macOS and Linux (on Debian or Ubuntu, `sudo apt install python3-venv` first if needed):
 
-## Prérequis
+```bash
+python3 -m venv ~/.venvs/studio-premium
+source ~/.venvs/studio-premium/bin/activate
+pip install kaggle modal
+```
 
-Node.js 22 ou plus. Tout le reste est facultatif et ne sert qu'à certaines fonctions.
+Start your agent tool from the terminal where the environment is active, so that `kaggle` and `modal` are found.
 
-| Outil ou compte | Sert à |
+### Accounts and services
+
+| Tool or account | Used for |
 |---|---|
-| Playwright (installé dans ton projet) | captures d'inspiration, audit, contrôle du film |
-| ffmpeg et ffprobe | contrôle des vidéos, montage du film |
-| Cloudflare Workers AI, derrière un proxy compatible OpenAI (LiteLLM, par exemple) exposant `flux-1-schnell` | images |
-| Compte Kaggle et CLI `kaggle` | vidéo courte |
-| Compte Modal et CLI `modal` | 3D, retouche d'images, plans de film |
-| Lazyweb (serveur MCP) | références d'interface |
+| Cloudflare Workers AI, behind an OpenAI-compatible proxy (LiteLLM, for example) exposing `flux-1-schnell` | images |
+| Kaggle account and `kaggle` CLI | short video |
+| Modal account and `modal` CLI | 3D, image editing, film shots |
+| Lazyweb (MCP server) | interface references |
 
-Les skills tiers cités (`design-taste-frontend`, `impeccable`, `fluid-functionalism`, `scroll-craft`, `improve-animations`, `better-ui`, `unslop`, `web-perf`, `accesslint-audit`) ne sont pas inclus. Installe ceux que tu veux utiliser.
+The third-party skills mentioned (`design-taste-frontend`, `impeccable`, `fluid-functionalism`, `scroll-craft`, `improve-animations`, `better-ui`, `unslop`, `web-perf`, `accesslint-audit`) are not included. Install the ones you want to use.
 
-## Variables d'environnement
+## Environment variables
 
-| Variable | Rôle |
+| Variable | Role |
 |---|---|
-| `MEDIA_LLM_BASE_URL` | adresse du proxy compatible OpenAI, finit par `/v1` |
-| `MEDIA_LLM_KEY` | clé de ce proxy |
-| `MEDIA_LLM_HTTP_HOSTS` | noms d'hôte admis en HTTP, séparés par des virgules, sans schéma, port, joker ni espace (la boucle locale l'est déjà). Vers un hôte http listé, la clé part en clair : réserve-le à un réseau que tu contrôles |
+| `MEDIA_LLM_BASE_URL` | address of the OpenAI-compatible proxy, ends in `/v1` |
+| `MEDIA_LLM_KEY` | key of that proxy |
+| `MEDIA_LLM_HTTP_HOSTS` | host names allowed over HTTP, comma-separated, without scheme, port, wildcard or space (the loopback already is). Toward a listed http host the key travels in clear text: reserve it for a network you control |
 | `KAGGLE_USERNAME`, `KAGGLE_KEY` | Kaggle |
 | `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET` | Modal |
-| `MODAL_MONTHLY_CREDIT_USD` | plafond mensuel local, 30 par défaut |
-| `LAZYWEB_MCP_TOKEN` | jeton du serveur MCP Lazyweb |
+| `MODAL_MONTHLY_CREDIT_USD` | local monthly cap, 30 by default |
+| `LAZYWEB_MCP_TOKEN` | token of the Lazyweb MCP server |
 
-Pour la 3D, crée sur Modal un secret nommé `studio-premium-hf` contenant `HF_TOKEN`, avec un accès à DINOv3 accordé sur Hugging Face. Les applications Modal sont préfixées `studio-premium-`.
+For 3D, create on Modal a secret named `studio-premium-hf` holding `HF_TOKEN`, with DINOv3 access granted on Hugging Face. The Modal apps are prefixed `studio-premium-`.
 
-## Sécurité
+## Security
 
-- `media.mjs` n'envoie rien à un fournisseur sans `--yes`. `media.mjs plan` affiche d'abord les fichiers, les textes, la destination et le coût estimé.
-- `media.mjs` refuse un lot Modal qui dépasserait `MODAL_MONTHLY_CREDIT_USD`. Ce compteur est propre à la machine : fixe aussi une limite de dépense dans le tableau de bord Modal.
-- `inspire.mjs` accède au réseau pour capturer des pages publiques (`--dry-run` ne capture rien).
-- `serve.mjs` n'écoute que sur la boucle locale ; `audit-design` refuse les adresses distantes.
-- Garde les clés dans ton environnement ou un gestionnaire de secrets, jamais dans le dépôt.
+- `media.mjs` sends nothing to a provider without `--yes`. `media.mjs plan` first shows the files, texts, destination and estimated cost.
+- `media.mjs` refuses a Modal batch that would exceed `MODAL_MONTHLY_CREDIT_USD`. That counter is per machine: also set a spending limit in the Modal dashboard.
+- `inspire.mjs` accesses the network to capture public pages (`--dry-run` captures nothing).
+- `serve.mjs` only listens on the loopback; `audit-design` refuses remote addresses.
+- Keep keys in your environment or a secrets manager, never in the repository.
 
-Les consignes d'un skill orientent un agent sans le contraindre : relis les commandes qu'il te propose.
+A skill's instructions guide an agent without constraining it: review the commands it proposes.
 
-## Limites
+## Limits
 
-- Skills, messages et documentation sont en français.
-- Vidéo générée en 480p (vidéo de hero) ou 720p (plans de film) ; la cohérence d'un sujet d'une vue à l'autre n'est pas garantie.
-- La 3D sort en couleurs par sommet, sans textures PBR.
-- Les estimations de coût et les quotas des fournisseurs changent : vérifie-les.
-- La protection réseau de `inspire.mjs` ne couvre pas le DNS rebinding.
-- Hébergement, déploiement et back-end sont hors périmètre.
+- Some command-line options, values and data keys of the scripts are French words (`--textes`, `--planche`, `--marge`, `--kind vitrine`, `texte`/`debut`/`fin`), as are several file names (`references/pieges.md`, `medias.md`…).
+- Generated video is 480p (hero video) or 720p (film shots); consistency of a subject from one view to another is not guaranteed.
+- 3D output has vertex colors, without PBR textures.
+- Provider cost estimates and quotas change: check them.
+- The network protection of `inspire.mjs` does not cover DNS rebinding.
+- Hosting, deployment and back end are out of scope.
 
 ## Tests
 
@@ -100,13 +139,13 @@ Les consignes d'un skill orientent un agent sans le contraindre : relis les comm
 npm test
 ```
 
-Aucun appel réseau réel : les fournisseurs sont simulés.
+No real network call: providers are simulated. CI runs them on Ubuntu, Windows and macOS.
 
-## Licences
+## Licenses
 
-Le code de ce dépôt est sous licence MIT (`LICENSE`). Les dépendances gardent la leur (`NOTICE`) :
+The code of this repository is under the MIT license (`LICENSE`). Dependencies keep theirs (`NOTICE`):
 
-- Remotion : gratuit jusqu'à 3 personnes, payant au-delà.
-- GSAP : gratuit, usage commercial inclus.
-- Modèles : Wan 2.2 (Apache-2.0), TRELLIS.2 (MIT), Qwen-Image-Edit (Apache-2.0), DINOv3 (licence propre), FLUX.1 [schnell] (Apache-2.0).
-- Skills tiers, appelés par leur nom : design-taste-frontend (MIT), impeccable (Apache-2.0), scroll-craft (MIT), fluid-functionalism (MIT), web-perf (Apache-2.0), accesslint-audit (MIT), improve-animations (MIT).
+- Remotion: free for up to 3 people, paid beyond that.
+- GSAP: free, commercial use included.
+- Models: Wan 2.2 (Apache-2.0), TRELLIS.2 (MIT), Qwen-Image-Edit (Apache-2.0), DINOv3 (own license), FLUX.1 [schnell] (Apache-2.0).
+- Third-party skills, referenced by name: design-taste-frontend (MIT), impeccable (Apache-2.0), scroll-craft (MIT), fluid-functionalism (MIT), web-perf (Apache-2.0), accesslint-audit (MIT), improve-animations (MIT).
