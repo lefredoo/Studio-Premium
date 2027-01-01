@@ -55,7 +55,7 @@ https://github.com/lefredoo/Studio-Premium/tree/main/skills/audit-design
 Works on Windows, Linux and macOS. You need Git and Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/lefredoo/studio-premium.git
+git clone https://github.com/lefredoo/Studio-Premium.git
 cd studio-premium
 node scripts/install.mjs
 ```
