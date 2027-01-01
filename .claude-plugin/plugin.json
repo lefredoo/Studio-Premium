@@ -1,0 +1,8 @@
+{
+  "name": "studio-premium",
+  "version": "0.3.0",
+  "description": "Skills to design, rebuild and audit polished websites: mandatory references, a project DESIGN.md, home page approved first, measured checks.",
+  "author": { "name": "lefredoo", "url": "https://github.com/lefredoo" },
+  "repository": "https://github.com/lefredoo/Studio-Premium",
+  "license": "MIT"
+}
