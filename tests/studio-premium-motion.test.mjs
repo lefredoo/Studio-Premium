@@ -30,7 +30,7 @@ test('black screen: detected from one frame, a fade tolerated with a duration', 
 });
 
 test('texts: at least 1.5 s on screen per the timestamps, margin and overflow', () => {
-  const t = (debut, fin, boite) => ({ texte: 'x', debut, fin, ...(boite && { boite }) });
+  const t = (start, end, box) => ({ text: 'x', start, end, ...(box && { box }) });
   assert.deepEqual(checkTexts([t(0.4, 1.9), t(2, 4, [0.1, 0.4, 0.8, 0.2])], { duration: 5 }), []);
   assert.match(checkTexts([t(1, 2.4)])[0], /shown 1\.40 s, less than 1\.5 s/);
   assert.match(checkTexts([t(4, 6)], { duration: 5 }).join('|'), /after the video.*shown 1\.00 s/);
@@ -46,14 +46,14 @@ test('motion-check: usage (code 2) and clear message without ffmpeg (code 3, or 
   const log = console.log, err = console.error; const lines = [];
   console.log = console.error = l => lines.push(String(l));
   try {
-    const video = join(dir, 'v.mp4'), textes = join(dir, 't.json');
-    writeFileSync(video, 'x'); writeFileSync(textes, JSON.stringify([{ texte: 'a', debut: 0, fin: 2 }]));
+    const video = join(dir, 'v.mp4'), texts = join(dir, 't.json');
+    writeFileSync(video, 'x'); writeFileSync(texts, JSON.stringify([{ text: 'a', start: 0, end: 2 }]));
     const noTools = { has: () => false };
-    assert.equal(await main([video, '--textes', textes], noTools), 3);
+    assert.equal(await main([video, '--texts', texts], noTools), 3);
     assert.match(lines.join('\n'), /ffmpeg and ffprobe not found/);
-    writeFileSync(textes, JSON.stringify([{ texte: 'a', debut: 0, fin: 1 }]));
-    assert.equal(await main([video, '--textes', textes], noTools), 1);
-    assert.equal(await main([join(dir, 'absente.mp4')], noTools), 2);
+    writeFileSync(texts, JSON.stringify([{ text: 'a', start: 0, end: 1 }]));
+    assert.equal(await main([video, '--texts', texts], noTools), 1);
+    assert.equal(await main([join(dir, 'absent.mp4')], noTools), 2);
   } finally { console.log = log; console.error = err; rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -63,7 +63,7 @@ test('content: Motion mode, 5 steps, 3 approvals, comparison with the model, lic
   for (const n of [1, 2, 3]) assert.ok(motion.includes(`(approval ${n})`), `approval ${n}`);
   assert.deepEqual([...motion.matchAll(/^### (\d)\. /gm)].map(m => m[1]), ['1', '2', '3', '4', '5']);
   for (const s of ['Re-read the set before submitting it', 'remotion@<version> @remotion/cli@<version>', '4.0.553', 'https://www.remotion.dev/docs/license/pricing', 'at most 3 employees', 'https://gsap.com/community/standard-license/', '@view-transition', 'a fade instead of movement', '../design-taste-frontend/references/motion.md']) assert.ok(motion.includes(s), s);
-  assert.match(read('references/vitrine.md'), /GSAP.*free.*commercial use/i);
+  assert.match(read('references/showcase.md'), /GSAP.*free.*commercial use/i);
   for (const f of walk(SKILL).filter(f => /\.(md|json|mjs|jsx)$/.test(f))) assert.doesNotMatch(readFileSync(f, 'utf8'), /@latest/, f);
 });
 
@@ -76,7 +76,7 @@ test('Remotion template: exact and equal versions, files present, no network URL
   const data = JSON.parse(read(`${dir}/src/scenes.json`));
   read(`${dir}/public/${data.logo}`);
   for (const f of walk(join(SKILL, dir, 'src')).filter(f => f.endsWith('.jsx'))) for (const [, rel] of readFileSync(f, 'utf8').matchAll(/from '(\.[^']+)'/g)) assert.ok(statSync(join(f, '..', rel)).isFile(), rel);
-  const { FORMATS, textes, dureeTotale } = await load(`${dir}/src/formats.mjs`);
+  const { FORMATS, texts, totalDuration } = await load(`${dir}/src/formats.mjs`);
   assert.deepEqual(Object.values(FORMATS).map(s => formatOf(s.width, s.height)), ['16:9', '9:16', '1:1']);
-  assert.deepEqual(checkTexts(textes(data), { duration: dureeTotale(data) / data.fps }), []);
+  assert.deepEqual(checkTexts(texts(data), { duration: totalDuration(data) / data.fps }), []);
 });

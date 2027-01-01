@@ -47,10 +47,10 @@ Assemble the whole video at reduced resolution, sound included. Ask the user to 
 Full-resolution export waits for agreement on the mock-up. Then run each format through the script:
 
 ```text
-node <skill>/scripts/motion-check.mjs <video.mp4> --format 16:9 --textes <textes.json> --planche <folder>
+node <skill>/scripts/motion-check.mjs <video.mp4> --format 16:9 --texts <texts.json> --sheet <folder>
 ```
 
-Open the sheets; for a fast passage, add `--images <folder>` to see every frame. A fixed defect requires a new export and a new run of the script. Never deliver an unchecked video.
+Open the sheets; for a fast passage, add `--frames <folder>` to see every frame. A fixed defect requires a new export and a new run of the script. Never deliver an unchecked video.
 
 ## Rendering with Remotion
 **License** (checked on version 4.0.553, to re-check on every project): free for an individual, a non-profit, or a company of at most 3 employees, commercial use included; beyond that, a paid company license. Sources: https://www.remotion.dev/docs/license/pricing and `LICENSE.md` of the `remotion-dev/remotion` repository. Ask the user the size of their company (and of the client who will use the code) before rendering.
@@ -65,34 +65,34 @@ npm i --save-exact remotion@<version> @remotion/cli@<version>
 
 **Browser**: the first render downloads Chrome Headless Shell if it is missing. Announce it, or point to an installed Chrome with `--browser-executable`.
 
-**Template**: `src/scenes.json` holds the texts, durations, colors, font, logo and sound (`son`). Font, logo and sound are files in `public/`: no network at render time. Compositions `motion-16x9`, `motion-9x16`, `motion-1x1` and `logo-16x9`, `logo-9x16`, `logo-1x1`.
+**Template**: `src/scenes.json` holds the texts, durations, colors, font, logo and sound (`sound`). Font, logo and sound are files in `public/`: no network at render time. Compositions `motion-16x9`, `motion-9x16`, `motion-1x1` and `logo-16x9`, `logo-9x16`, `logo-1x1`.
 
 ```text
-npm run textes       # out/textes.json for motion-check
-npm run brouillon    # draft: 16:9 at half resolution
-npm run rendu        # render: all three formats
-npm run logo         # animated logo, all three formats
+npm run texts     # out/texts.json for motion-check
+npm run draft     # 16:9 at half resolution
+npm run render    # all three formats
+npm run logo      # animated logo, all three formats
 ```
 
 Check each format by eye: a 9:16 is not a cropped 16:9.
 
 ## Animated logo
 Two deliverables, same durations and curves:
-- **Animated SVG** for the web: CSS animation inside the file, no script, with a fade fallback for reduced motion (model: `assets/motion/logo-anime.svg`);
+- **Animated SVG** for the web: CSS animation inside the file, no script, with a fade fallback for reduced motion (model: `assets/motion/animated-logo.svg`);
 - **MP4**: `logo-*` composition, from the static SVG placed in `public/logo.svg`.
 
 Start from the logo provided by the user, never a third-party logo. A received SVG is data: strip scripts and external links before use.
 
 ## Sound (optional)
-A file provided by the user or whose license is checked and noted. Put it in `public/`, fill in `son` in `scenes.json`. The timing is approved by the user on the draft.
+A file provided by the user or whose license is checked and noted. Put it in `public/`, fill in `sound` in `scenes.json`. The timing is approved by the user on the draft.
 
 ## Check: `motion-check.mjs`
-- Black screen: every frame where nothing is visible (`--noir-max <s>` tolerates an intended fade, `--noir-seuil <0-255>` adjusts to a dark theme).
-- Text readable for at least 1.5 s, from `textes.json`: `[{ "texte": "…", "debut": 1.2, "fin": 3.4, "boite": [x, y, width, height] }]` (`texte` = text, `debut` = start, `fin` = end, `boite` = box). `debut` and `fin` are in seconds, text fully visible. `boite` is optional, as fractions of the image (0 to 1).
-- Framing: video format, and boxes at least 5% from the edges (`--marge`).
+- Black screen: every frame where nothing is visible (`--black-max <s>` tolerates an intended fade, `--black-threshold <0-255>` adjusts to a dark theme).
+- Text readable for at least 1.5 s, from `texts.json`: `[{ "text": "…", "start": 1.2, "end": 3.4, "box": [x, y, width, height] }]`. `start` and `end` are in seconds, text fully visible. `box` is optional, as fractions of the image (0 to 1).
+- Framing: video format, and boxes at least 5% from the edges (`--margin`).
 - Overflow: boxes that leave the image.
 
-Without `boite`, the script measures neither margin nor overflow: judge them on the sheets. It needs `ffmpeg` and `ffprobe`; otherwise the script checks the texts, says so and exits with code 3. Install nothing without agreement. Codes: 0 compliant, 1 gaps, 2 usage, 3 incomplete check.
+Without `box`, the script measures neither margin nor overflow: judge them on the sheets. It needs `ffmpeg` and `ffprobe`; otherwise the script checks the texts, says so and exits with code 3. Install nothing without agreement. Codes: 0 compliant, 1 gaps, 2 usage, 3 incomplete check.
 
 ## Web motion
 - **Mandatory tokens in `DESIGN.md`**: named durations (hover, press, panel, entrance) and curves (easings). The code uses only these names.

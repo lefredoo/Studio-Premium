@@ -67,7 +67,7 @@ async function proxy() {
   return { calls, env: { MEDIA_LLM_BASE_URL: `http://${address}:${server.address().port}/v1`, MEDIA_LLM_KEY: KEY }, close: () => new Promise(r => server.close(r)) };
 }
 // realpath: on macOS the temporary folder is a symlink, and the child process reports the resolved path.
-const world = () => { const dir = realpathSync(mkdtempSync(join(tmpdir(), 'spm-'))); return { dir, log: join(dir, 'docs/design/medias.md'), cleanup: () => rmSync(dir, { recursive: true, force: true }) }; };
+const world = () => { const dir = realpathSync(mkdtempSync(join(tmpdir(), 'spm-'))); return { dir, log: join(dir, 'docs/design/media.md'), cleanup: () => rmSync(dir, { recursive: true, force: true }) }; };
 // A made-up host name resolved to the loopback inside the child process: same behaviour on every OS, no real DNS.
 const FAKE_HOST = 'llm.test';
 const RESOLVER = 'data:text/javascript,' + encodeURIComponent(`import dns from 'node:dns'; const real = dns.lookup;

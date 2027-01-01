@@ -126,7 +126,6 @@ A skill's instructions guide an agent without constraining it: review the comman
 
 ## Limits
 
-- Some command-line options, values and data keys of the scripts are French words (`--textes`, `--planche`, `--marge`, `--kind vitrine`, `texte`/`debut`/`fin`), as are several file names (`references/pieges.md`, `medias.md`…).
 - Generated video is 480p (hero video) or 720p (film shots); consistency of a subject from one view to another is not guaranteed.
 - 3D output has vertex colors, without PBR textures.
 - Provider cost estimates and quotas change: check them.

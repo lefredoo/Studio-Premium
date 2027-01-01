@@ -45,7 +45,7 @@ A 5-shot film: $18 of video, plus $0.50 per keyframe, retakes included. Total: a
   ```
   Close keyframes (`-g 4`) make seeking smooth.
 - **Map of the whole film**: for N shots of the same duration, the value of a frame of shot k (0 to N-1) is `(k + u_k[i]) / N`; `frames` is the sum of the frames. Chapter times follow: one shot lasts `duration + 1/16` second.
-- **Engine**: copy `assets/film/scrub-film.js` and `assets/film/film.css` into the project, and start from `assets/film/exemple.html`. `reveal` plays the beginning of the first shot on its own; if someone scrolls meanwhile, it finishes faster, without a jump. Chapters show as a fixed caption and a menu lists them.
+- **Engine**: copy `assets/film/scrub-film.js` and `assets/film/film.css` into the project, and start from `assets/film/example.html`. `reveal` plays the beginning of the first shot on its own; if someone scrolls meanwhile, it finishes faster, without a jump. Chapters show as a fixed caption and a menu lists them.
 - **Mobile**: `srcMobile` in portrait, cropped with `ffmpeg` (same duration, so same map), or dedicated shots at the cost of a second quote.
 - **Poster and static keyframes**: in WebP or AVIF, with alternative text.
 - **Without the film** (reduced motion, `Save-Data`, 2G): no video request.

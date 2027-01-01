@@ -240,7 +240,7 @@ async function execute(m) {
       const path = await HANDLERS[item.provider](item);
       const note = item.kind === 'still' ? formatNote(readFileSync(path), item.ar) : '';
       if (note) process.stderr.write(`${label}${note}. Exact ratio: "edit --ref <image> --ar ${item.ar}" (Modal)\n`);
-      appendMediaLog(resolve('docs/design/medias.md'), { model: item.model, prompt: item.prompt, out: relative(process.cwd(), path).replace(/\\/g, '/') + (note ? ` (${note})` : '') });
+      appendMediaLog(resolve('docs/design/media.md'), { model: item.model, prompt: item.prompt, out: relative(process.cwd(), path).replace(/\\/g, '/') + (note ? ` (${note})` : '') });
       process.stdout.write(path + '\n');
     } catch (e) {
       failed++; if (e.quota) exhausted.add(item.provider);
@@ -251,7 +251,7 @@ async function execute(m) {
   return failed === 0 ? 0 : m.items.length === 1 ? last : 1;
 }
 
-function readLot(path) {
+function readBatch(path) {
   if (!path) throw new MediaError(USAGE, 2);
   try { return JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, '')); } catch { throw new MediaError(`unreadable batch or invalid JSON: ${path}`, 2); }
 }
@@ -260,7 +260,7 @@ async function main(argv) {
   const [command, ...rest] = argv;
   const { pos, opts } = parseArgs(rest);
   let m;
-  if (command === 'plan' || command === 'run') m = manifest(readLot(pos[0]), { provider: opts.provider, estimates: ESTIMATED });
+  if (command === 'plan' || command === 'run') m = manifest(readBatch(pos[0]), { provider: opts.provider, estimates: ESTIMATED });
   else if (command === 'still') {
     if (pos.length !== 2) throw new MediaError(USAGE, 2);
     m = manifest({ items: [{ kind: 'still', prompt: pos[0], out: pos[1], ar: opts.ar, seed: num(opts.seed), model: opts.model }] });

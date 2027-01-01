@@ -4,24 +4,24 @@ export const FORMATS = {
   '9x16': { width: 1080, height: 1920 },
   '1x1': { width: 1080, height: 1080 },
 };
-export const ENTREE = 0.4; // seconds before the text is fully visible
-export const SORTIE = 0.3;
+export const ENTER_SECONDS = 0.4; // seconds before the text is fully visible
+export const EXIT_SECONDS = 0.3;
 
-export function calendrier({ fps, scenes }) {
+export function schedule({ fps, scenes }) {
   let from = 0;
-  return scenes.map(({ texte, duree }) => {
-    const durationInFrames = Math.round(duree * fps);
-    const scene = { texte, from, durationInFrames };
+  return scenes.map(({ text, duration }) => {
+    const durationInFrames = Math.round(duration * fps);
+    const scene = { text, from, durationInFrames };
     from += durationInFrames;
     return scene;
   });
 }
 
-export const dureeTotale = data => calendrier(data).reduce((n, s) => n + s.durationInFrames, 0);
+export const totalDuration = data => schedule(data).reduce((n, s) => n + s.durationInFrames, 0);
 
 // Window in which each text is fully visible, in the format read by motion-check.mjs.
-export const textes = data => calendrier(data).map(({ texte, from, durationInFrames }) => ({
-  texte,
-  debut: Math.round((from / data.fps + ENTREE) * 1000) / 1000,
-  fin: Math.round(((from + durationInFrames) / data.fps - SORTIE) * 1000) / 1000,
+export const texts = data => schedule(data).map(({ text, from, durationInFrames }) => ({
+  text,
+  start: Math.round((from / data.fps + ENTER_SECONDS) * 1000) / 1000,
+  end: Math.round(((from + durationInFrames) / data.fps - EXIT_SECONDS) * 1000) / 1000,
 }));

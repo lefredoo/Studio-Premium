@@ -14,7 +14,7 @@ A URL (local or public) and, if available, the repository. On a live site, submi
 6. **SEO**: `seo-audit` skill.
 7. **Dashboard**, if there is one: rules of `dashboard.md`.
 8. **Tells**: section below.
-9. The rest of `checklist-mise-en-ligne.md`.
+9. The rest of `launch-checklist.md`.
 
 Every finding has evidence: screenshot, measurement or line of code. What could not be checked goes under "Not verified".
 

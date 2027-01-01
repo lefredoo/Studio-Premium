@@ -117,7 +117,7 @@ test('engine source: nothing holds the scroll or loads the film into memory; pag
   const js = readFileSync(resolve(DIR, 'scrub-film.js'), 'utf8');
   for (const banned of ['preventDefault', 'blob:', 'createObjectURL', 'lenis.stop']) assert.ok(!js.includes(banned), banned);
   assert.doesNotMatch(js, /overflow\s*=|'wheel'|'touchmove'|^import /m);
-  const html = readFileSync(resolve(DIR, 'exemple.html'), 'utf8');
+  const html = readFileSync(resolve(DIR, 'example.html'), 'utf8');
   assert.match(html, /data-film-static/); assert.match(html, /<img [^>]*alt="[^"]+"/); assert.doesNotMatch(html, /<video/);
   const css = readFileSync(resolve(DIR, 'film.css'), 'utf8');
   assert.match(css, /position: fixed/); assert.doesNotMatch(css, /position:\s*sticky/);
@@ -148,7 +148,7 @@ const cli = (args, cwd) => spawnSync(process.execPath, [CHECK, ...args], { cwd, 
 test('film-check: only a local URL is accepted (code 2), --dry-run writes nothing, code 3 without Playwright', () => {
   const dir = mkdtempSync(join(tmpdir(), 'fc-'));
   try {
-    for (const url of ['https://exemple.com/', 'http://localhost.exemple.com/', 'http://127.0.0.1:80@example.com/', 'file:///etc/hosts']) {
+    for (const url of ['https://example.com/', 'http://localhost.example.com/', 'http://127.0.0.1:80@example.com/', 'file:///etc/hosts']) {
       const r = cli(['--url', url], dir);
       assert.equal(r.status, 2, url); assert.match(r.stderr, /is not local/);
     }

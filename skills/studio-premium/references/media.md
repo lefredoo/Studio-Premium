@@ -58,7 +58,7 @@ Values are never displayed or written.
 - Provide these variables through the process environment (the secrets manager of your choice). Write them neither in the repository nor on the command line.
 
 ## After generation
-- Every successful visual is logged in `docs/design/medias.md` (date, model, license, prompt, file).
+- Every successful visual is logged in `docs/design/media.md` (date, model, license, prompt, file).
 - Look at the result before integrating it. Optimize (AVIF or WebP, poster image, mobile video source).
 - Exit codes: 0 success, 1 failure or partial batch, 2 usage, 3 agreement or configuration missing.
 - Fallback if everything fails: an animated hero in GSAP from images, 3D in Three.js.

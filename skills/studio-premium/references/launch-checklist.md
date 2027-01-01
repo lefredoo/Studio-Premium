@@ -2,7 +2,7 @@
 
 Mark each item: done (with the evidence), to be done by the user, to be measured after launch (field INP, for example), or not applicable (with the reason). Items "to be done by the user" and "to be measured after launch" are listed separately, with their reason: they count neither as a gap nor as a waiver.
 
-Record the rounds, the waivers and the `PASS`, `FAIL` or `OPEN` status in `docs/design/gate.md` (`methode.md`, "Final gate": at most 3 rounds, at most 5 waivers, reason of at least 12 characters).
+Record the rounds, the waivers and the `PASS`, `FAIL` or `OPEN` status in `docs/design/gate.md` (`method.md`, "Final gate": at most 3 rounds, at most 5 waivers, reason of at least 12 characters).
 
 ## Security
 - [ ] Headers: `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`.
@@ -28,17 +28,17 @@ Record the rounds, the waivers and the `PASS`, `FAIL` or `OPEN` status in `docs/
 - [ ] `:focus-visible` on every interactive element, never `outline: none` without a replacement (WCAG 2.4.7).
 - [ ] Status messages (sending, results, errors) announced without moving focus: `role="status"` or `aria-live` (WCAG 4.1.3).
 - [ ] Compared or changing figures in `font-variant-numeric: tabular-nums`; headings in `text-wrap: balance`.
-- [ ] Forms: `vitrine.md`, "States".
+- [ ] Forms: `showcase.md`, "States".
 
 ## Performance
 - [ ] Lighthouse (`web-perf` skill), mobile and desktop.
 - [ ] LCP ≤ 2.5 s; INP ≤ 200 ms; CLS ≤ 0.1.
-- [ ] Weight, font, request, FCP, TBT and TTFB budgets of `vitrine.md`.
+- [ ] Weight, font, request, FCP, TBT and TTFB budgets of `showcase.md`.
 - [ ] AVIF or WebP images; video with `preload="metadata"`, poster and mobile source.
 
 ## Licenses
 - [ ] Fonts (OFL or purchased license).
-- [ ] Images, videos, models and AI outputs (`docs/design/medias.md`).
+- [ ] Images, videos, models and AI outputs (`docs/design/media.md`).
 - [ ] Libraries, including the current GSAP license.
 - [ ] Placeholder images replaced.
 

@@ -17,7 +17,7 @@ Common mistakes of pipelines that generate sites and media, with what to do.
 - The video is fully loaded before playing: use `<video src>` with `preload="metadata"`.
 - It is downloaded despite reduced motion or `Save-Data`: issue no request in those cases.
 - The page has no main heading and no skip link: lay the accessibility foundation from the start.
-- SEO and security headers are forgotten, or `noindex` stays in place: follow `checklist-mise-en-ligne.md`.
+- SEO and security headers are forgotten, or `noindex` stays in place: follow `launch-checklist.md`.
 - WebGL fails and the screen stays empty: provide a still image, and keep the main content outside the 3D.
 - An animation loop runs off screen: stop it when the element is no longer visible.
 

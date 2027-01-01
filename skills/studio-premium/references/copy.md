@@ -32,7 +32,7 @@ Every ban has its replacement: banning alone pushes toward the neighbouring tic.
 
 ## Microcopy
 - A button names its action: "Request a quote", not "Get started".
-- An error states the problem and the way out (`vitrine.md`, "States").
+- An error states the problem and the way out (`showcase.md`, "States").
 - The confirmation says what happened and what comes next.
 
 ## Do not overcorrect

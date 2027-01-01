@@ -33,9 +33,9 @@ const DESTINATIONS = { litellm: 'LiteLLM proxy (Cloudflare Workers AI)', kaggle:
 export const KAGGLE_NOTE = 'Kaggle: the head image (private dataset) and the private kernel stay on the Kaggle account; the dataset is deleted after a successful retrieval if the CLI allows it, the kernel stays.';
 export const providerOf = (kind, provider) => kind === 'still' ? 'litellm' : kind === 'shot' ? (provider || 'kaggle') : 'modal';
 
-export function manifest(lot, { provider, estimates = {} } = {}) {
-  if (!lot || !Array.isArray(lot.items) || !lot.items.length) throw new MediaError('invalid batch: "items" must be a non-empty array', 2);
-  const items = lot.items.map((it, i) => {
+export function manifest(batch, { provider, estimates = {} } = {}) {
+  if (!batch || !Array.isArray(batch.items) || !batch.items.length) throw new MediaError('invalid batch: "items" must be a non-empty array', 2);
+  const items = batch.items.map((it, i) => {
     const n = `batch, item ${i + 1}`;
     if (!it || typeof it !== 'object') throw new MediaError(`${n}: object expected`, 2);
     const model = assertModel(it.kind, it.model ?? ALLOWED_MODELS[it.kind]?.[0]);

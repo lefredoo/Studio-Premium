@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // inspire.mjs: targeted screenshots of public galleries and precise references, and skeleton of the studio-premium inspiration report.
-//   node inspire.mjs --kind vitrine|dashboard --topic "<subject>" [--out <report.md>] [--shots .audit/inspiration] [--max 8] [--source <id>]… [--ref <url>]… [--dry-run]
+//   node inspire.mjs --kind showcase|dashboard --topic "<subject>" [--out <report.md>] [--shots .audit/inspiration] [--max 8] [--source <id>]… [--ref <url>]… [--dry-run]
 // Galleries: only the sources in sources.json are visited; "mcp" and "manual" ones are listed without being opened.
 // --ref: precise page over public https (no IP, no local host, no credentials, no Mobbin), re-checked after redirection.
 // Network: every request, and every redirect hop, is re-checked before being made: public https, not Mobbin,
@@ -8,7 +8,7 @@
 //         Not covered: DNS rebinding (the name changes address between our resolution and the browser's request).
 //         With --ref and without --source, no gallery is added.
 // --out: defaults to docs/design/inspiration-YYYY-MM-DD-<kind>[-refs].md (-refs if --ref without --source).
-// Screenshots require playwright in the current project (this script installs nothing). --kind vitrine = showcase site.
+// Screenshots require playwright in the current project (this script installs nothing).
 // Exit codes: 0 success (warning if some screenshots fail), 1 all screenshots failed, 2 usage or refused source, 3 Playwright missing.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -18,10 +18,10 @@ import { BlockList, isIPv6 } from 'node:net';
 import { pathToFileURL } from 'node:url';
 
 const MAX_SHOTS = 8;
-const USAGE = 'usage: inspire.mjs --kind vitrine|dashboard --topic "<subject>" [--out <report.md>] [--shots .audit/inspiration] [--max 8] [--source <id>]… [--ref <url>]… [--dry-run]';
+const USAGE = 'usage: inspire.mjs --kind showcase|dashboard --topic "<subject>" [--out <report.md>] [--shots .audit/inspiration] [--max 8] [--source <id>]… [--ref <url>]… [--dry-run]';
 const INSTALL = 'Playwright not found in the project. Install: npm i -D playwright then npx playwright install chromium';
 // Without --source: only a few galleries. Dribbble and Behance stay on explicit request.
-const DEFAULTS = { vitrine: ['godly', 'awwwards', 'kombai'], dashboard: ['shadcn-blocks', 'kombai', 'saasframe'] };
+const DEFAULTS = { showcase: ['godly', 'awwwards', 'kombai'], dashboard: ['shadcn-blocks', 'kombai', 'saasframe'] };
 const SOURCES = JSON.parse(readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
 const hostOf = s => new URL(s.url).hostname.replace(/^www\./, '');
 const BLOCKED_HOSTS = SOURCES.filter(s => s.blocked).map(hostOf);
@@ -46,7 +46,7 @@ function checkRef(raw) {
 
 // Addresses never contacted. BlockList also applies the IPv4 ranges to "::ffff:a.b.c.d" addresses.
 const PRIVATE = new BlockList();
-for (const [net, bits] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.168.0.0', 16], ['224.0.0.0', 3]]) PRIVATE.addSubnet(net, bits, 'ipv4'); // ip-voulue (intended IP): standard reserved ranges
+for (const [net, bits] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.168.0.0', 16], ['224.0.0.0', 3]]) PRIVATE.addSubnet(net, bits, 'ipv4'); // intended-ip: standard reserved ranges
 for (const [net, bits] of [['::', 127], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]]) PRIVATE.addSubnet(net, bits, 'ipv6');
 
 const resolved = new Map();
@@ -104,7 +104,7 @@ function parseArgs(argv) {
     if (!['kind', 'topic', 'out', 'shots', 'max', 'source', 'ref'].includes(name) || i + 1 >= argv.length) fail(`unknown option or missing value.\n${USAGE}`);
     if (name === 'source' || name === 'ref') o[name].push(argv[++i]); else o[name] = argv[++i];
   }
-  if (!['vitrine', 'dashboard'].includes(o.kind) || !o.topic?.trim() || o.out === '') fail(USAGE);
+  if (!['showcase', 'dashboard'].includes(o.kind) || !o.topic?.trim() || o.out === '') fail(USAGE);
   const max = Number(o.max);
   if (!Number.isInteger(max) || max < 1) fail('--max must be a positive integer');
   o.max = Math.min(max, MAX_SHOTS);

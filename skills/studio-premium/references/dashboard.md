@@ -14,10 +14,10 @@ NN/g guide (https://www.nngroup.com/articles/data-tables/). A table must let peo
 - On mobile: priority columns or explicit horizontal scrolling.
 
 ## States
-Every view has its empty state (with the next action), loading state (skeleton in the shape of the content) and error state (cause and way out). Design them with the view, not after. Forms and messages: `vitrine.md`, "States".
+Every view has its empty state (with the next action), loading state (skeleton in the shape of the content) and error state (cause and way out). Design them with the view, not after. Forms and messages: `showcase.md`, "States".
 
 ## Surface details
-The rules of `vitrine.md`, "Surface details", apply: nested radius (outer = inner + padding + border), thin outline on photos, hover under `@media (hover: hover)`, `overscroll-behavior: contain` in dialogs, drawers and menus.
+The rules of `showcase.md`, "Surface details", apply: nested radius (outer = inner + padding + border), thin outline on photos, hover under `@media (hover: hover)`, `overscroll-behavior: contain` in dialogs, drawers and menus.
 
 ## If the stack is React or Next.js
 - Import from the precise module, without "barrel" files (`index`) that pull in everything.

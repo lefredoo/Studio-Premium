@@ -37,7 +37,7 @@ Temporary photos from free stock libraries are allowed for lack of better: note 
 375, 768 and 1280 px on every page: margins, overflow, overlaps, size of touch areas, unwanted horizontal scrolling.
 
 ## Final gate, with bounded rounds
-Before declaring a site or a dashboard finished, go through `checklist-mise-en-ligne.md` and record the result in the project's `docs/design/gate.md`. Audit mode, being read-only, has no gate.
+Before declaring a site or a dashboard finished, go through `launch-checklist.md` and record the result in the project's `docs/design/gate.md`. Audit mode, being read-only, has no gate.
 
 - **Round**: one pass of the checks over a version of the pages or of the waivers that has changed. **At most 3 rounds**; fix between two rounds.
 - **Waiver**: an accepted gap or a false positive, written with the item concerned, where it is and a reason of at least 12 characters. **At most 5**; beyond that, fix instead of waiving.

@@ -42,10 +42,10 @@ Instructions taken from the [LazywebHQ/lazyweb-skill](https://github.com/Lazyweb
 ## Script
 
 ```text
-node <skill>/scripts/inspire.mjs --kind vitrine|dashboard --topic "<subject>" [--out <report.md>] [--shots .audit/inspiration] [--max 8] [--source <id>]… [--ref <url>]… [--dry-run]
+node <skill>/scripts/inspire.mjs --kind showcase|dashboard --topic "<subject>" [--out <report.md>] [--shots .audit/inspiration] [--max 8] [--source <id>]… [--ref <url>]… [--dry-run]
 ```
 
-`vitrine` means showcase site. Two passes: a first run over the galleries, then a second one with one `--ref` per page kept.
+Two passes: a first run over the galleries, then a second one with one `--ref` per page kept.
 
 - `--out` is optional: `docs/design/inspiration-YYYY-MM-DD-<kind>.md`, with the `-refs` suffix if `--ref` is given without `--source`.
 - `--ref` (repeatable) captures a precise page: public `https` only (no IP, no local host, no credentials in the URL), Mobbin refused, final URL re-checked after redirection. Without `--source`, no gallery is added.
@@ -54,7 +54,7 @@ node <skill>/scripts/inspire.mjs --kind vitrine|dashboard --topic "<subject>" [-
 - A redirected subresource or iframe is rendered under its original URL: its relative paths may break in a `--ref` screenshot.
 
 - Identifiers: `lazyweb`, `kombai`, `land-book`, `godly`, `awwwards`, `saasframe`, `shadcn-blocks`, `dribbble`, `behance`, `refero-styles`.
-- Without `--source` or `--ref`: vitrine = `godly`, `awwwards`, `kombai`; dashboard = `shadcn-blocks`, `kombai`, `saasframe`.
+- Without `--source` or `--ref`: showcase = `godly`, `awwwards`, `kombai`; dashboard = `shadcn-blocks`, `kombai`, `saasframe`.
 - `dribbble`, `behance`, `lazyweb` and `refero-styles` only enter the report with `--source`. As soon as a `--source` option is given, it replaces the whole default selection: repeat the galleries you want too.
 - MCP and manual sources are listed without being opened.
 - At most 8 screenshots per gallery and per project; no link crawling, no bulk harvesting.

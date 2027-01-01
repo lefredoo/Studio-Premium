@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // motion-check.mjs: measured checks of a motion video (black screen, text duration, format, margin, overflow).
-//   node motion-check.mjs <video> [--format 16:9|9:16|1:1] [--textes textes.json] [--planche <folder>] [--images <folder>]
-//                         [--out report.json] [--marge 0.05] [--noir-seuil 40] [--noir-max 0]
-// --textes = texts, --planche = contact sheets, --marge = margin, --noir-seuil / --noir-max = black threshold / tolerated seconds.
+//   node motion-check.mjs <video> [--format 16:9|9:16|1:1] [--texts texts.json] [--sheet <folder>] [--frames <folder>]
+//                         [--out report.json] [--margin 0.05] [--black-threshold 40] [--black-max 0]
+// --sheet: contact sheets; --frames: every frame as an image; --black-max: tolerated seconds of black.
 // Exit codes: 0 compliant, 1 gaps, 2 usage, 3 incomplete check (ffmpeg or ffprobe missing). No network.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
@@ -16,8 +16,8 @@ const W = 160, H = 90;          // analysis size of each frame
 const PER_SHEET = 30;           // thumbnails per sheet
 
 export function parseArgs(argv) {
-  const o = { video: '', format: '', textes: '', planche: '', images: '', out: '', marge: 0.05, seuil: 40, noirMax: 0 };
-  const keys = { '--format': 'format', '--textes': 'textes', '--planche': 'planche', '--images': 'images', '--out': 'out', '--marge': 'marge', '--noir-seuil': 'seuil', '--noir-max': 'noirMax' };
+  const o = { video: '', format: '', texts: '', sheet: '', frames: '', out: '', margin: 0.05, threshold: 40, blackMax: 0 };
+  const keys = { '--format': 'format', '--texts': 'texts', '--sheet': 'sheet', '--frames': 'frames', '--out': 'out', '--margin': 'margin', '--black-threshold': 'threshold', '--black-max': 'blackMax' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (Object.hasOwn(keys, a)) {
@@ -29,9 +29,9 @@ export function parseArgs(argv) {
   }
   if (!o.video) return { error: 'missing video' };
   if (o.format && !Object.hasOwn(FORMATS, o.format)) return { error: '--format: 16:9, 9:16 or 1:1' };
-  if (!(o.marge >= 0 && o.marge < 0.5)) return { error: '--marge: from 0 to less than 0.5' };
-  if (!(o.seuil >= 0 && o.seuil <= 255)) return { error: '--noir-seuil: from 0 to 255' };
-  if (!(o.noirMax >= 0)) return { error: '--noir-max: seconds, 0 or more' };
+  if (!(o.margin >= 0 && o.margin < 0.5)) return { error: '--margin: from 0 to less than 0.5' };
+  if (!(o.threshold >= 0 && o.threshold <= 255)) return { error: '--black-threshold: from 0 to 255' };
+  if (!(o.blackMax >= 0)) return { error: '--black-max: seconds, 0 or more' };
   return o;
 }
 
@@ -53,15 +53,15 @@ export function checkTexts(list, { duration = Infinity, margin = 0.05, tolerance
   if (!Array.isArray(list) || !list.length) return ['texts: empty or invalid list'];
   const out = [], e = 1e-6;
   list.forEach((t, i) => {
-    const name = `text ${i + 1}${t?.texte ? ` "${String(t.texte).slice(0, 40)}"` : ''}`;
-    const { debut, fin, boite } = t ?? {};
-    if (!Number.isFinite(debut) || !Number.isFinite(fin) || debut < 0 || fin <= debut) { out.push(`${name}: invalid timestamps`); return; }
-    if (fin > duration + tolerance) out.push(`${name}: ends after the video (${fin} s)`);
-    const seen = Math.min(fin, duration) - debut;
+    const name = `text ${i + 1}${t?.text ? ` "${String(t.text).slice(0, 40)}"` : ''}`;
+    const { start, end, box } = t ?? {};
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start) { out.push(`${name}: invalid timestamps`); return; }
+    if (end > duration + tolerance) out.push(`${name}: ends after the video (${end} s)`);
+    const seen = Math.min(end, duration) - start;
     if (seen < MIN_TEXT_SECONDS - e) out.push(`${name}: shown ${Math.max(0, seen).toFixed(2)} s, less than ${MIN_TEXT_SECONDS} s`);
-    if (boite === undefined) return;
-    if (!Array.isArray(boite) || boite.length !== 4 || !boite.every(Number.isFinite)) { out.push(`${name}: invalid box`); return; }
-    const [x, y, w, h] = boite;
+    if (box === undefined) return;
+    if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isFinite)) { out.push(`${name}: invalid box`); return; }
+    const [x, y, w, h] = box;
     if (x < -e || y < -e || x + w > 1 + e || y + h > 1 + e) out.push(`${name}: overflows the image`);
     else if (x < margin - e || y < margin - e || x + w > 1 - margin + e || y + h > 1 - margin + e) out.push(`${name}: framing, closer than ${Math.round(margin * 100)}% to the edge`);
   });
@@ -103,16 +103,16 @@ export async function main(argv = process.argv.slice(2), { has = available } = {
   const o = parseArgs(argv);
   if (o.error) { console.error(`motion-check: ${o.error}`); return 2; }
   const video = resolve(o.video);
-  let textes = null;
+  let texts = null;
   try {
     readFileSync(video, { flag: 'r', encoding: null });
-    if (o.textes) textes = JSON.parse(readFileSync(resolve(o.textes), 'utf8'));
+    if (o.texts) texts = JSON.parse(readFileSync(resolve(o.texts), 'utf8'));
   } catch (e) { console.error(`motion-check: ${e.message}`); return 2; }
 
   const missing = ['ffmpeg', 'ffprobe'].filter(b => !has(b));
   const report = { video, failures: [], notes: [] };
   if (missing.length) {
-    if (textes) report.failures.push(...checkTexts(textes, { margin: o.marge }));
+    if (texts) report.failures.push(...checkTexts(texts, { margin: o.margin }));
     report.notes.push(`${missing.join(' and ')} not found in PATH: black screen, format and sheets not checked. Install nothing without agreement.`);
   } else {
     const info = probe(video);
@@ -120,18 +120,18 @@ export async function main(argv = process.argv.slice(2), { has = available } = {
     report.failures.push(...checkFormat(info, o.format));
     const peaks = peaksOf(video);
     report.frames = peaks.length;
-    for (const r of darkRuns(peaks, { fps: info.fps, threshold: o.seuil, maxSeconds: o.noirMax })) report.failures.push(`black screen of ${r.duration} s at ${r.from.toFixed(2)} s`);
-    if (textes) report.failures.push(...checkTexts(textes, { duration: info.duration, margin: o.marge, tolerance: 1 / info.fps }));
+    for (const r of darkRuns(peaks, { fps: info.fps, threshold: o.threshold, maxSeconds: o.blackMax })) report.failures.push(`black screen of ${r.duration} s at ${r.from.toFixed(2)} s`);
+    if (texts) report.failures.push(...checkTexts(texts, { duration: info.duration, margin: o.margin, tolerance: 1 / info.fps }));
     const name = parse(video).name;
-    if (o.planche) {
+    if (o.sheet) {
       // Two thumbnails per second, with a 4 px margin.
-      extract(video, resolve(o.planche), `fps=2,scale=320:-2,tile=5x${PER_SHEET / 5}:padding=4:color=gray`, `${name}-sheet-%02d.jpg`);
-      report.notes.push(`sheets: ${resolve(o.planche)}`);
+      extract(video, resolve(o.sheet), `fps=2,scale=320:-2,tile=5x${PER_SHEET / 5}:padding=4:color=gray`, `${name}-sheet-%02d.jpg`);
+      report.notes.push(`sheets: ${resolve(o.sheet)}`);
     }
-    if (o.images) { extract(video, resolve(o.images), 'null', `${name}-%05d.jpg`); report.notes.push(`images: ${resolve(o.images)}`); }
+    if (o.frames) { extract(video, resolve(o.frames), 'null', `${name}-%05d.jpg`); report.notes.push(`frames: ${resolve(o.frames)}`); }
   }
-  if (!textes) report.notes.push('--textes absent: on-screen duration of texts not checked.');
-  else if (textes.some?.(t => t?.boite === undefined)) report.notes.push('text(s) without a box: judge margin and overflow on the sheets.');
+  if (!texts) report.notes.push('--texts absent: on-screen duration of texts not checked.');
+  else if (texts.some?.(t => t?.box === undefined)) report.notes.push('text(s) without a box: judge margin and overflow on the sheets.');
   report.ok = !report.failures.length && !missing.length;
 
   if (o.out) { mkdirSync(dirname(resolve(o.out)), { recursive: true }); writeFileSync(resolve(o.out), JSON.stringify(report, null, 2) + '\n'); }

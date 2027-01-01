@@ -45,12 +45,12 @@ Not for: hosting and deployment, back end without an interface.
 2. **Inspiration** (`references/inspiration.md`) → `docs/design/inspiration-YYYY-MM-DD-<kind>.md`, with 2 or 3 directions. Choice of direction.
 3. **Style**: write the project's `DESIGN.md` from the chosen direction, with motion tokens (durations, curves), which are mandatory.
 4. **Stack and direction**: the `ui-stack` skill, which picks the stack and a single direction skill (design-taste-frontend, impeccable, fluid-functionalism or scroll-craft). Take only the recipe for the deliverable: `ui-stack` does not send you back here.
-5. **Home page only** (`references/methode.md`, `references/vitrine.md`), desktop and mobile screenshots with `audit-design`. **Before asking for approval**, go through `references/tells.md` and `references/copy.md` and fix. Approval.
+5. **Home page only** (`references/method.md`, `references/showcase.md`), desktop and mobile screenshots with `audit-design`. **Before asking for approval**, go through `references/tells.md` and `references/copy.md` and fix. Approval.
 6. **Other pages**.
 7. **Dashboard**, if planned (`references/dashboard.md`).
 8. **Mobile and tablet**, page by page.
-9. **Media** (`references/medias.md`). Approval of the batch.
-10. **Pre-launch checklist** (`references/checklist-mise-en-ligne.md`).
+9. **Media** (`references/media.md`). Approval of the batch.
+10. **Pre-launch checklist** (`references/launch-checklist.md`).
 11. **Final audit** (`references/audit.md`) and delivery: files, licenses, items left for the user to do.
 
 ## Scripts
@@ -62,16 +62,16 @@ Paths relative to this skill's folder; run them from the project root.
 - `scripts/motion-check.mjs`: black screen, text duration, format, margin and overflow of a video; image sheets (Motion mode).
 
 ## References
-- `references/methode.md`: build method.
+- `references/method.md`: build method.
 - `references/brief.md`: questions and brief template.
 - `references/inspiration.md`: sources, access, terms of use, report.
-- `references/vitrine.md`: rules for a showcase site.
+- `references/showcase.md`: rules for a showcase site.
 - `references/dashboard.md`: rules for a dashboard.
-- `references/medias.md`: models, licenses, costs, consent.
-- `references/checklist-mise-en-ligne.md`: checks before going live.
+- `references/media.md`: models, licenses, costs, consent.
+- `references/launch-checklist.md`: checks before going live.
 - `references/audit.md`: audit mode and report template.
 - `references/film-3d.md`: 3D film mode, quote, film contract, pitfalls.
-- `references/pieges.md`: pitfalls to avoid.
+- `references/pitfalls.md`: pitfalls to avoid.
 - `references/tells.md`: visual "AI" tells and their fixes.
 - `references/copy.md`: copy tells, headline patterns, microcopy.
 - `references/motion.md`: Motion mode, Remotion and GSAP licenses, web motion.

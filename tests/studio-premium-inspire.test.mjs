@@ -12,9 +12,9 @@ const SOURCES = JSON.parse(readFileSync(join(SKILL, 'scripts/sources.json'), 'ut
 const world = () => { const dir = mkdtempSync(join(tmpdir(), 'spi-')); return { dir, cleanup: () => rmSync(dir, { recursive: true, force: true }) }; };
 // Resolver injected into the tested process: no real DNS. A host absent from the table gets a public address.
 const DNS = {
-  'loop.example.com': ['127.0.0.1'], 'ten.example.com': ['10.1.2.3'], 'twelve.example.com': ['172.31.0.1'], 'home.example.com': ['192.168.1.1'], // ip-voulue
-  'link.example.com': ['169.254.169.254'], 'tailnet.example.com': ['100.100.1.1'], 'v6.example.com': ['::1'], 'ula.example.com': ['fd00::1'], // ip-voulue
-  'fe80.example.com': ['fe80::1'], 'mapped.example.com': ['::ffff:127.0.0.1'], 'mixed.example.com': ['93.184.216.34', '10.0.0.1'], 'absent.example.com': [], // ip-voulue
+  'loop.example.com': ['127.0.0.1'], 'ten.example.com': ['10.1.2.3'], 'twelve.example.com': ['172.31.0.1'], 'home.example.com': ['192.168.1.1'], // intended-ip
+  'link.example.com': ['169.254.169.254'], 'tailnet.example.com': ['100.100.1.1'], 'v6.example.com': ['::1'], 'ula.example.com': ['fd00::1'], // intended-ip
+  'fe80.example.com': ['fe80::1'], 'mapped.example.com': ['::ffff:127.0.0.1'], 'mixed.example.com': ['93.184.216.34', '10.0.0.1'], 'absent.example.com': [], // intended-ip
 };
 const RESOLVER = 'data:text/javascript,' + encodeURIComponent(`import dns from 'node:dns'; import { syncBuiltinESMExports } from 'node:module';
 const table = ${JSON.stringify(DNS)};
@@ -24,7 +24,7 @@ const run = (args, cwd) => {
   const env = { ...process.env, HOME: cwd, USERPROFILE: cwd }; delete env.NODE_PATH;
   return spawnSync(process.execPath, ['--import', RESOLVER, INSPIRE, ...args], { cwd, env, encoding: 'utf8' });
 };
-const BASE = ['--kind', 'vitrine', '--topic', 'organic bakery', '--out', 'r.md'];
+const BASE = ['--kind', 'showcase', '--topic', 'organic bakery', '--out', 'r.md'];
 const titles = md => [...md.matchAll(/^### (?!Direction)(.+)$/gm)].map(m => m[1]);
 
 test('sources.json: designed sources, Mobbin blocked, Refero by hand', () => {
@@ -33,9 +33,9 @@ test('sources.json: designed sources, Mobbin blocked, Refero by hand', () => {
   assert.equal(SOURCES.find(s => s.id === 'mobbin').blocked, true); assert.equal(SOURCES.find(s => s.id === 'refero-styles').access, 'manual');
 });
 
-const DEFAULTS = { vitrine: ['godly', 'awwwards', 'kombai'], dashboard: ['shadcn-blocks', 'kombai', 'saasframe'] };
+const DEFAULTS = { showcase: ['godly', 'awwwards', 'kombai'], dashboard: ['shadcn-blocks', 'kombai', 'saasframe'] };
 test('dry-run: sections, default selection, URLs from sources.json only', () => {
-  for (const kind of ['vitrine', 'dashboard']) {
+  for (const kind of ['showcase', 'dashboard']) {
     const w = world();
     try {
       const r = run(['--kind', kind, '--topic', 'organic bakery', '--out', 'r.md', '--dry-run'], w.dir);
@@ -100,23 +100,23 @@ test('screenshots: --max 20 capped to 8 per gallery, folders with a space, ’ a
   try {
     mkdirSync(join(w.dir, 'node_modules/playwright'), { recursive: true });
     writeFileSync(join(w.dir, 'node_modules/playwright/index.js'), FAKE_PLAYWRIGHT);
-    const r = run(['--kind', 'vitrine', '--topic', 'x', '--out', 'my notes’ été/report 1.md', '--shots', 'my shots’ été', '--max', '20', '--source', 'godly', '--source', 'refero-styles'], w.dir);
+    const r = run(['--kind', 'showcase', '--topic', 'x', '--out', 'my notes’ été/report 1.md', '--shots', 'my shots’ été', '--max', '20', '--source', 'godly', '--source', 'refero-styles'], w.dir);
     assert.equal(r.status, 0, r.stderr);
-    assert.deepEqual(readdirSync(join(w.dir, 'my shots’ été')).sort(), Array.from({ length: 8 }, (_, i) => `vitrine-godly-${i + 1}.png`));
+    assert.deepEqual(readdirSync(join(w.dir, 'my shots’ été')).sort(), Array.from({ length: 8 }, (_, i) => `showcase-godly-${i + 1}.png`));
     const md = readFileSync(join(w.dir, 'my notes’ été', 'report 1.md'), 'utf8');
-    assert.ok(md.includes('![godly](<../my shots’ été/vitrine-godly-1.png>)')); assert.deepEqual(titles(md), ['Godly', 'Refero Styles']);
+    assert.ok(md.includes('![godly](<../my shots’ été/showcase-godly-1.png>)')); assert.deepEqual(titles(md), ['Godly', 'Refero Styles']);
   } finally { w.cleanup(); }
 });
 
 test('optional --out: dated name per kind, -refs suffix if --ref without --source', () => {
   const w = world();
   try {
-    const base = ['--kind', 'vitrine', '--topic', 'x', '--dry-run'];
+    const base = ['--kind', 'showcase', '--topic', 'x', '--dry-run'];
     const date = new Date().toISOString().slice(0, 10);
     for (const extra of [[], ['--ref', 'https://example.com/a']]) assert.equal(run([...base, ...extra], w.dir).status, 0);
     assert.equal(run(['--kind', 'dashboard', '--topic', 'x', '--dry-run', '--source', 'kombai', '--ref', 'https://example.com/a'], w.dir).status, 0);
-    assert.deepEqual(readdirSync(join(w.dir, 'docs/design')).sort(), [`inspiration-${date}-dashboard.md`, `inspiration-${date}-vitrine-refs.md`, `inspiration-${date}-vitrine.md`]);
-    assert.deepEqual(titles(readFileSync(join(w.dir, `docs/design/inspiration-${date}-vitrine-refs.md`), 'utf8')), ['Reference: example.com']);
+    assert.deepEqual(readdirSync(join(w.dir, 'docs/design')).sort(), [`inspiration-${date}-dashboard.md`, `inspiration-${date}-showcase-refs.md`, `inspiration-${date}-showcase.md`]);
+    assert.deepEqual(titles(readFileSync(join(w.dir, `docs/design/inspiration-${date}-showcase-refs.md`), 'utf8')), ['Reference: example.com']);
     assert.deepEqual(titles(readFileSync(join(w.dir, `docs/design/inspiration-${date}-dashboard.md`), 'utf8')), ['Kombai', 'Reference: example.com']);
   } finally { w.cleanup(); }
 });
@@ -155,7 +155,7 @@ test('videos: wait for readyState before the first screenshot, 8 s timeout ignor
   try {
     mkdirSync(join(w.dir, 'node_modules/playwright'), { recursive: true });
     writeFileSync(join(w.dir, 'node_modules/playwright/index.js'), FAKE_VIDEO);
-    const args = out => ['--kind', 'vitrine', '--topic', 'organic bakery', '--out', out, '--source', 'godly'];
+    const args = out => ['--kind', 'showcase', '--topic', 'organic bakery', '--out', out, '--source', 'godly'];
     const r = run(args('r.md'), w.dir);
     assert.equal(r.status, 0, r.stderr);
     assert.equal(readFileSync(join(w.dir, 'journal.log'), 'utf8'), 'wait {"timeout":8000}\ncapture\n');
@@ -164,7 +164,7 @@ test('videos: wait for readyState before the first screenshot, 8 s timeout ignor
     const late = run(args('r2.md'), w.dir);
     assert.equal(late.status, 0, late.stderr); assert.doesNotMatch(late.stderr, /warning/);
     assert.equal(readFileSync(join(w.dir, 'journal.log'), 'utf8'), 'wait {"timeout":8000}\ncapture\n');
-    assert.ok(existsSync(join(w.dir, '.audit/inspiration/vitrine-godly-1.png')));
+    assert.ok(existsSync(join(w.dir, '.audit/inspiration/showcase-godly-1.png')));
   } finally { w.cleanup(); }
 });
 
@@ -185,7 +185,7 @@ test('repeatable --ref: final URL re-checked, partial failure = code 0 and warni
     const r = run([...BASE, ...refs], w.dir);
     assert.equal(r.status, 0, r.stderr);
     assert.equal(r.stderr.match(/warning: screenshot failed/g).length, 3); assert.match(r.stderr, /final URL refused/);
-    assert.deepEqual(readdirSync(join(w.dir, '.audit/inspiration')), ['vitrine-ref1-example-com-1.png']);
+    assert.deepEqual(readdirSync(join(w.dir, '.audit/inspiration')), ['showcase-ref1-example-com-1.png']);
     assert.match(readFileSync(join(w.dir, 'r.md'), 'utf8'), /- Final URL: <https:\/\/elsewhere\.example\.com\/>/);
   } finally { w.cleanup(); }
 });
@@ -253,7 +253,7 @@ test('redirects: followed by hand, each hop re-checked before being requested', 
     for (const reason of [/IP address/, /Mobbin/, /https only/, /local or private address/, /too many redirects/]) assert.match(r.stderr, reason);
     assert.equal(r.stderr.match(/warning: screenshot failed/g).length, 5);
     const asked = readFileSync(join(w.dir, 'requests.log'), 'utf8').trim().split('\n');
-    for (const url of asked) assert.doesNotMatch(url, /^http:|\/\/(127\.0\.0\.1|mobbin\.com|boucle\.example)/);
+    for (const url of asked) assert.doesNotMatch(url, /^http:|\/\/(127\.0\.0\.1|mobbin\.com|loop\.example)/);
     for (const url of ['https://example.com/hop', 'https://elsewhere.example.com/end', 'https://elsewhere.example.com/img-end']) assert.ok(asked.includes(url), url);
     assert.match(readFileSync(join(w.dir, 'r.md'), 'utf8'), /- Final URL: <https:\/\/elsewhere\.example\.com\/end>/);
   } finally { w.cleanup(); }
@@ -269,8 +269,8 @@ test('skill content: frontmatter, 6 modes, key rules, references present', () =>
   const cited = [...new Set(md.match(/references\/[\w-]+\.md/g))].sort();
   assert.deepEqual(cited, readdirSync(join(SKILL, 'references')).map(f => `references/${f}`).sort());
   assert.equal(cited.length, 13);
-  const medias = readFileSync(join(SKILL, 'references/medias.md'), 'utf8');
-  for (const phrase of [/Cut-out image required/, /vertex colors, \*\*without PBR textures/, /RMBG-2\.0/, /nvdiffrast/, /DINOv3/, /spending limit in the Modal dashboard/]) assert.match(medias, phrase);
+  const media = readFileSync(join(SKILL, 'references/media.md'), 'utf8');
+  for (const phrase of [/Cut-out image required/, /vertex colors, \*\*without PBR textures/, /RMBG-2\.0/, /nvdiffrast/, /DINOv3/, /spending limit in the Modal dashboard/]) assert.match(media, phrase);
 });
 
 test('3D film mode: key rules, reference present, tools cited', () => {
