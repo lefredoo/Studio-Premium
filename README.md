@@ -1,5 +1,7 @@
 # Studio-Premium
 
+[![skills.sh](https://skills.sh/b/lefredoo/Studio-Premium)](https://skills.sh/lefredoo/Studio-Premium)
+
 Agent skills for Kiro and Claude Code that design, rebuild and audit polished websites: mandatory references, a project `DESIGN.md`, the home page approved before anything else, measured checks, and optional open-model media generation (images, video, 3D) and motion design. Nothing is sent to a generation provider without `--yes`. MIT licensed.
 
 ## Contents
@@ -19,12 +21,41 @@ Agent skills for Kiro and Claude Code that design, rebuild and audit polished we
 - **3D film**: scroll-driven film (Modal spend requires your agreement).
 - **Motion**: video, animated logo, page motion.
 
-## Installation
+## Install
+
+Pick one way. Install all three skills: `studio-premium` relies on the other two. Then ask your agent for a "premium site", a redesign, an audit or a motion design.
+
+### skills.sh
+
+```bash
+npx skills add lefredoo/Studio-Premium
+```
+
+### Claude Code plugin marketplace
+
+In Claude Code:
+
+```text
+/plugin marketplace add lefredoo/Studio-Premium
+/plugin install studio-premium@studio-premium-marketplace
+```
+
+### Kiro
+
+Import a skill from GitHub with the URL of its folder (Kiro refuses the repository root URL). Do it once per skill:
+
+```text
+https://github.com/lefredoo/Studio-Premium/tree/main/skills/studio-premium
+https://github.com/lefredoo/Studio-Premium/tree/main/skills/ui-stack
+https://github.com/lefredoo/Studio-Premium/tree/main/skills/audit-design
+```
+
+### Install script
 
 Works on Windows, Linux and macOS. You need Git and Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/lefredoo/studio-premium.git
+git clone https://github.com/lefredoo/Studio-Premium.git
 cd studio-premium
 node scripts/install.mjs
 ```
@@ -37,8 +68,6 @@ The installer copies the skills into `~/.kiro/skills` and `~/.claude/skills` (`~
 | `--dest <dir>` | Install into this folder instead (not with `--target`) |
 | `--skill <name>` | Only this skill; repeatable |
 | `--dry-run` | Show what would be written, write nothing |
-
-Then ask your agent for a "premium site", a redesign, an audit or a motion design.
 
 ## Prerequisites
 

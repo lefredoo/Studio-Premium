@@ -1,0 +1,12 @@
+{
+  "name": "studio-premium-marketplace",
+  "description": "Skills to design, rebuild and audit polished websites.",
+  "owner": { "name": "lefredoo", "url": "https://github.com/lefredoo" },
+  "plugins": [
+    {
+      "name": "studio-premium",
+      "source": "./",
+      "description": "The studio-premium, ui-stack and audit-design skills."
+    }
+  ]
+}

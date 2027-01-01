@@ -1,6 +1,6 @@
 ---
 name: audit-design
-description: Design audit of an interface running locally: multi-viewport screenshots (mobile, tablet, desktop, light/dark) and objective metrics (overflow, alt, h1, touch targets, fonts, console errors), then findings. Read-only, localhost only.
+description: Design audit of an interface running locally, with multi-viewport screenshots (mobile, tablet, desktop, light/dark) and objective metrics (overflow, alt, h1, touch targets, fonts, console errors), then findings. Read-only, localhost only.
 ---
 
 # audit-design

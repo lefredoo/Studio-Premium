@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Claude Code plugin marketplace: `.claude-plugin/marketplace.json` and `plugin.json`, one `studio-premium` plugin with the three skills.
+- README: installation with `npx skills add`, the Claude Code marketplace, Kiro folder import or `scripts/install.mjs`; skills.sh badge.
+- Fixed: the `audit-design` description was invalid YAML, so `npx skills add` skipped that skill.
+- Tests for the plugin manifests and the `SKILL.md` frontmatter.
+
 ## 0.2.0
 
 - All documentation, code comments and script messages are now in English.
